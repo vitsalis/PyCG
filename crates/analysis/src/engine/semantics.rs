@@ -219,9 +219,40 @@ pub struct Returned {
     returned: FxHashSet<ObjId>,
     sees: bool,
     pub dst: Option<NodeId>,
-    dsts: Vec<NodeId>,
+    dsts: Destinations,
     held: Vec<ObjId>,
     another: bool,
+}
+
+enum Destinations {
+    Empty,
+    One(NodeId),
+    Many(Vec<NodeId>),
+}
+
+impl Destinations {
+    fn nodes(&self) -> &[NodeId] {
+        match self {
+            Destinations::Empty => &[],
+            Destinations::One(node) => std::slice::from_ref(node),
+            Destinations::Many(nodes) => {
+                assert!(nodes.len() > 1, "many destinations hold more than one");
+                nodes
+            }
+        }
+    }
+
+    fn push(&mut self, node: NodeId) {
+        assert!(!self.nodes().contains(&node), "a destination is added once");
+        *self = match std::mem::replace(self, Destinations::Empty) {
+            Destinations::Empty => Destinations::One(node),
+            Destinations::One(first) => Destinations::Many(vec![first, node]),
+            Destinations::Many(mut nodes) => {
+                nodes.push(node);
+                Destinations::Many(nodes)
+            }
+        };
+    }
 }
 
 #[derive(Clone)]
@@ -719,7 +750,7 @@ impl State {
                 returned: FxHashSet::default(),
                 sees: false,
                 dst: None,
-                dsts: Vec::new(),
+                dsts: Destinations::Empty,
                 held: Vec::new(),
                 another: false,
             });
@@ -825,7 +856,7 @@ impl State {
 
     fn returned_add_dst(&mut self, graph: &mut Graph, id: ReturnedId, dst: NodeId) {
         let returned = &mut self.returned[id.0 as usize];
-        if returned.dsts.contains(&dst) {
+        if returned.dsts.nodes().contains(&dst) {
             return;
         }
         returned.dsts.push(dst);
@@ -840,7 +871,7 @@ impl State {
         }
         let own = self.node(graph, None);
         self.returned[id.0 as usize].dst = Some(own);
-        for dst in self.returned[id.0 as usize].dsts.clone() {
+        for dst in self.returned[id.0 as usize].dsts.nodes().to_vec() {
             self.add_edge(graph, own, dst);
         }
         let rule = self.rule(Rule::ReturnedByItsNew(id));
