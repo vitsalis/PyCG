@@ -50,32 +50,32 @@ unpacked.
 
 | Parameter | Value |
 |---|---|
-| Engine | `pycg` at commit c7fc8fb3f9 with the default cap of 1,000 objects per node |
+| Engine | `pycg` at commit bcc98bfe8b with the default cap of 1,000 objects per node |
 | Runs | One package at a time |
 | Memory cap | 13 GiB |
-| Machine | 4-core Intel Xeon at 2.3 GHz |
+| Machine | 4-core Intel Xeon at 2.1 GHz |
 
 | Package | Outcome | Seconds | Peak MiB |
 |---|---|---|---|
-| pydantic | finished | 2.3 | 192 |
-| numpy | finished | 8.7 | 494 |
-| pandas | finished | 231.9 | 6,537 |
-| fsspec | finished | 6.3 | 215 |
-| rich | finished | 1.3 | 120 |
-| pip | finished | 8.8 | 404 |
-| sqlalchemy | finished | 25.4 | 1,165 |
-| pyparsing | finished | 1.1 | 120 |
-| scipy | finished | 34.0 | 1,168 |
-| openai | finished | 7.0 | 313 |
-| dask | finished | 8.5 | 641 |
-| matplotlib | finished | 27.1 | 813 |
-| scikit-learn | finished | 31.6 | 701 |
-| sphinx | finished | 7.4 | 495 |
-| sympy | finished | 161.1 | 4,720 |
-| xarray | finished | 10.1 | 596 |
-| cerberus | finished | 1.0 | 174 |
-| python-future | finished | 4.9 | 325 |
-| graphene | finished | 0.5 | 77 |
-| elasticsearch-dsl-py | finished | 0.4 | 50 |
+| pydantic | finished | 2.5 | 193 |
+| numpy | finished | 7.0 | 492 |
+| pandas | finished | 71.0 | 6,006 |
+| fsspec | finished | 6.6 | 220 |
+| rich | finished | 1.5 | 115 |
+| pip | finished | 6.6 | 399 |
+| sqlalchemy | finished | 13.9 | 1,161 |
+| pyparsing | finished | 1.3 | 127 |
+| scipy | finished | 17.4 | 1,145 |
+| openai | finished | 4.9 | 308 |
+| dask | finished | 7.4 | 626 |
+| matplotlib | finished | 10.4 | 804 |
+| scikit-learn | finished | 9.0 | 681 |
+| sphinx | finished | 4.9 | 493 |
+| sympy | finished | 64.9 | 4,669 |
+| xarray | finished | 8.0 | 602 |
+| cerberus | finished | 1.1 | 174 |
+| python-future | finished | 5.4 | 324 |
+| graphene | finished | 0.6 | 88 |
+| elasticsearch-dsl-py | finished | 0.3 | 61 |
 
-All 20 packages finish, each in under 4 minutes and 7 GiB.
+All 20 packages finish, each in under 2 minutes and 6 GiB.
