@@ -66,5 +66,5 @@ Measured by CI on main at commit f30b608a:
 | Macro-benchmark, outside the package | 0.946 | 0.818 |
 | Macro-benchmark, outside the package, without packages with open sets | 0.958 | 0.896 |
 
-On the scale set, PyCG finishes all 20 packages, each in under 4 minutes
-and 7 GiB ([scale/README.md](scale/README.md)).
+On the scale set, PyCG finishes all 20 packages, each in under 2 minutes
+and 6 GiB ([scale/README.md](scale/README.md)).
