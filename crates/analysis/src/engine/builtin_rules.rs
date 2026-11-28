@@ -331,7 +331,7 @@ impl State {
         method: &str,
     ) {
         let details = &self.calls[call.index()];
-        if !details.star.is_empty() || details.args.is_empty() {
+        if !details.star().is_empty() || details.args.is_empty() {
             return;
         }
         let (caller, site) = (details.caller, details.site);
@@ -530,7 +530,7 @@ impl State {
         let names = ["fget", "fset", "fdel", "doc"];
         let details = &self.calls[call.index()];
         let given = details.args.len();
-        if given > names.len() + 1 || (given == 0 && details.star.is_empty()) {
+        if given > names.len() + 1 || (given == 0 && details.star().is_empty()) {
             return false;
         }
         let mut taken: Vec<&str> = names[..given.saturating_sub(1).min(names.len())].to_vec();
@@ -546,10 +546,10 @@ impl State {
 
     fn positional_call(&self, call: CallId, least: usize, most: usize) -> bool {
         let details = &self.calls[call.index()];
-        if !details.keywords.is_empty() || !details.double_star.is_empty() {
+        if !details.keywords.is_empty() || !details.double_star().is_empty() {
             return false;
         }
-        if !details.star.is_empty() {
+        if !details.star().is_empty() {
             return details.args.len() <= most;
         }
         (least..=most).contains(&details.args.len())
@@ -557,7 +557,7 @@ impl State {
 
     fn supplies(&self, call: CallId, index: usize) -> bool {
         let details = &self.calls[call.index()];
-        index < details.args.len() || !details.star.is_empty()
+        index < details.args.len() || !details.star().is_empty()
     }
 
     fn rule_property_run(
@@ -1199,10 +1199,8 @@ impl State {
         let typed = self.typed(graph, "builtins.type");
         self.add_object(graph, dst, typed);
         let details = &self.calls[call.index()];
-        let written = details.args.len() == 3
-            && details.keywords.is_empty()
-            && details.star.is_empty()
-            && details.double_star.is_empty();
+        let written =
+            details.args.len() == 3 && details.keywords.is_empty() && details.unpacked.is_none();
         if written {
             let made = [
                 self.args(graph, args, "object"),

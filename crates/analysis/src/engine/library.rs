@@ -10,7 +10,7 @@ use crate::engine::objects::{Kind, Literal, Object};
 use crate::engine::outside_calls::{Overload, abstract_iterable};
 use crate::engine::protocols::reflected_comparison;
 use crate::engine::rules::Rule;
-use crate::engine::semantics::{Call, CallId, Origin, Role, SiteKey};
+use crate::engine::semantics::{Call, CallId, Origin, Role, SiteKey, Unpacked};
 use crate::engine::symbols::Sym;
 use crate::engine::{Graph, OrderedMap, RuleId, State};
 use crate::models::{
@@ -218,7 +218,7 @@ impl State {
             self.add_edge(graph, node, argument);
         }
         let mut arity = None;
-        if self.calls[call.index()].star.is_empty() {
+        if self.calls[call.index()].star().is_empty() {
             let highest = arguments
                 .iter()
                 .filter_map(|&(position, _)| match position {
@@ -456,7 +456,7 @@ impl State {
                 if parameter.kind == ParameterKind::VarPositional
                     && let Some(varargs) = self.bound_varargs(bound)
                 {
-                    if !self.calls[call.index()].star.is_empty() {
+                    if !self.calls[call.index()].star().is_empty() {
                         let every = self.every(graph, varargs);
                         found.push((Position::Unknown, every));
                         continue;
@@ -1227,13 +1227,12 @@ impl State {
         let details = &self.calls[call.index()];
         let made = Call {
             caller: details.caller,
-            args: Vec::new(),
-            keywords: Vec::new(),
+            args: Box::default(),
+            keywords: Box::default(),
             dst: None,
             site: details.site,
             origin: details.origin,
-            star: vec![(Some(args), true)],
-            double_star: vec![Some(kwargs)],
+            unpacked: Unpacked::of(Box::new([(Some(args), true)]), Box::new([Some(kwargs)])),
             implicit: true,
             decorator: false,
             applies: false,

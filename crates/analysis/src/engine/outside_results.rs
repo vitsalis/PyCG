@@ -161,10 +161,10 @@ impl State {
     pub(super) fn make_method(&mut self, graph: &mut Graph, call: CallId) {
         let details = &self.calls[call.index()];
         let dst = details.dst.expect("a made method has a result");
-        let &[Some(function), Some(receiver)] = details.args.as_slice() else {
+        let &[Some(function), Some(receiver)] = &*details.args else {
             return;
         };
-        if !details.star.is_empty() || !details.keywords.is_empty() {
+        if !details.star().is_empty() || !details.keywords.is_empty() {
             return;
         }
         let rule = self.result_rule(OutsideResultRule::MethodFunction { receiver, dst });
