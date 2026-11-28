@@ -227,17 +227,56 @@ pub struct Returned {
 #[derive(Clone)]
 pub struct Call {
     pub caller: Sym,
-    pub args: Vec<Option<NodeId>>,
-    pub keywords: Vec<(Sym, Option<NodeId>)>,
+    pub args: Box<[Option<NodeId>]>,
+    pub keywords: Box<[(Sym, Option<NodeId>)]>,
     pub dst: Option<NodeId>,
     pub site: Sym,
     pub origin: Origin,
-    pub star: Vec<(Option<NodeId>, bool)>,
-    pub double_star: Vec<Option<NodeId>>,
+    pub unpacked: Option<Box<Unpacked>>,
     pub implicit: bool,
     pub decorator: bool,
     pub applies: bool,
     pub rule: RuleId,
+}
+
+#[derive(Clone)]
+pub struct Unpacked {
+    star: Box<[(Option<NodeId>, bool)]>,
+    double_star: Box<[Option<NodeId>]>,
+}
+
+impl Unpacked {
+    pub fn of(
+        star: Box<[(Option<NodeId>, bool)]>,
+        double_star: Box<[Option<NodeId>]>,
+    ) -> Option<Box<Unpacked>> {
+        if star.is_empty() && double_star.is_empty() {
+            return None;
+        }
+        Some(Box::new(Unpacked { star, double_star }))
+    }
+}
+
+impl Call {
+    pub fn star(&self) -> &[(Option<NodeId>, bool)] {
+        self.unpacked.as_ref().map_or(&[], |unpacked| {
+            assert!(
+                !unpacked.star.is_empty() || !unpacked.double_star.is_empty(),
+                "an unpacked tail holds an unpacked argument"
+            );
+            &unpacked.star
+        })
+    }
+
+    pub fn double_star(&self) -> &[Option<NodeId>] {
+        self.unpacked.as_ref().map_or(&[], |unpacked| {
+            assert!(
+                !unpacked.star.is_empty() || !unpacked.double_star.is_empty(),
+                "an unpacked tail holds an unpacked argument"
+            );
+            &unpacked.double_star
+        })
+    }
 }
 
 impl State {
@@ -254,13 +293,12 @@ impl State {
         let details = &self.calls[call.index()];
         let forwarded = Call {
             caller: details.caller,
-            args: details.args[1..].to_vec(),
+            args: details.args[1..].into(),
             keywords: details.keywords.clone(),
             dst: Some(dst),
             site: details.site,
             origin: Origin::Call(CallId(0)),
-            star: Vec::new(),
-            double_star: details.double_star.clone(),
+            unpacked: Unpacked::of(Box::default(), details.double_star().into()),
             implicit: true,
             decorator: false,
             applies: false,
@@ -285,13 +323,12 @@ impl State {
             .collect();
         let call = Call {
             caller,
-            args: new.args.to_vec(),
+            args: new.args.into(),
             keywords,
             dst: new.dst,
             site,
             origin: Origin::Call(CallId(0)),
-            star: new.star.to_vec(),
-            double_star: new.double_star.to_vec(),
+            unpacked: Unpacked::of(new.star.into(), new.double_star.into()),
             implicit: false,
             decorator: new.decorator,
             applies: new.applies,
@@ -461,7 +498,13 @@ impl State {
         let template = self.calls[base.index()].clone();
         args.extend(template.args.iter().copied());
         let origin = template.origin;
-        let call = self.new_call(Call { args, ..template }, Some(origin));
+        let call = self.new_call(
+            Call {
+                args: args.into(),
+                ..template
+            },
+            Some(origin),
+        );
         let group = GroupId(u32::try_from(self.group_records.len()).expect("fewer groups"));
         self.group_records.push(BoundGroup {
             callee,
@@ -521,7 +564,10 @@ impl State {
         let template = self.calls[base.index()].clone();
         args.extend(template.args.iter().copied());
         let call = self.new_call(
-            Call { args, ..template },
+            Call {
+                args: args.into(),
+                ..template
+            },
             Some(self.calls[base.index()].origin),
         );
         self.receiver_calls.insert((base, receivers), call);
@@ -605,7 +651,7 @@ impl State {
     fn may_bind(&self, function: ObjId, call: CallId, receiver: Option<ObjId>) -> bool {
         let made = self.objects.function(function);
         let details = &self.calls[call.index()];
-        if !details.star.is_empty() || !details.double_star.is_empty() || made.decorated {
+        if details.unpacked.is_some() || made.decorated {
             return true;
         }
         let base = self.prefixes.get(&call).map_or(call, |(base, _)| *base);
@@ -1044,8 +1090,8 @@ impl State {
         assert!(
             found.args == given.args
                 && found.keywords == given.keywords
-                && found.star == given.star
-                && found.double_star == given.double_star,
+                && found.star() == given.star()
+                && found.double_star() == given.double_star(),
             "a special method call keeps the arguments of its base"
         );
         let implicit = self.prefixed_call(graph, template, receivers);
@@ -1069,22 +1115,21 @@ impl State {
         let call = match self.site_calls.get(&key) {
             Some(&call) => call,
             None => {
-                let nodes: Vec<Option<NodeId>> =
+                let nodes: Box<[Option<NodeId>]> =
                     args.iter().map(|_| Some(self.node(graph, None))).collect();
-                let star = match rest {
-                    None => Vec::new(),
-                    Some(_) => vec![(None, true), (Some(self.node(graph, None)), false)],
+                let star: Box<[(Option<NodeId>, bool)]> = match rest {
+                    None => Box::default(),
+                    Some(_) => Box::new([(None, true), (Some(self.node(graph, None)), false)]),
                 };
                 let result = self.node(graph, None);
                 let details = Call {
                     caller: key.caller,
                     args: nodes,
-                    keywords: Vec::new(),
+                    keywords: Box::default(),
                     dst: Some(result),
                     site: key.site,
                     origin: Origin::Site(key),
-                    star,
-                    double_star: Vec::new(),
+                    unpacked: Unpacked::of(star, Box::default()),
                     implicit: key.implicit,
                     decorator: false,
                     applies: false,
@@ -1099,16 +1144,16 @@ impl State {
         assert_eq!(args.len(), details.args.len(), "{key:?} with another arity");
         assert_eq!(
             rest.is_none(),
-            details.star.is_empty(),
+            details.star().is_empty(),
             "{key:?} with another arity"
         );
-        for (value, node) in args.iter().zip(&details.args) {
+        for (value, node) in args.iter().zip(&*details.args) {
             if let (Some(value), Some(node)) = (value, node) {
                 self.add_edge(graph, *value, *node);
             }
         }
         if let Some(rest) = rest {
-            let node = details.star[1].0.expect("the rest of a site call");
+            let node = details.star()[1].0.expect("the rest of a site call");
             self.add_edge(graph, rest, node);
         }
         if let Some(dst) = dst {
@@ -1135,13 +1180,12 @@ impl State {
             .collect();
         let details = Call {
             caller,
-            args: Vec::new(),
+            args: Box::default(),
             keywords,
             dst: None,
             site,
             origin: Origin::InitSubclass(site),
-            star: Vec::new(),
-            double_star: double_star.to_vec(),
+            unpacked: Unpacked::of(Box::default(), double_star.into()),
             implicit: true,
             decorator: false,
             applies: false,
@@ -1305,13 +1349,12 @@ impl State {
         ];
         let details = Call {
             caller: statement.caller,
-            args: args.clone(),
-            keywords: statement.keywords.clone(),
+            args: args.clone().into(),
+            keywords: statement.keywords.clone().into(),
             dst: None,
             site,
             origin: Origin::ClassStatement(site),
-            star: Vec::new(),
-            double_star: statement.double_star.clone(),
+            unpacked: Unpacked::of(Box::default(), statement.double_star.clone().into()),
             implicit: true,
             decorator: false,
             applies: false,
@@ -1320,13 +1363,12 @@ impl State {
         let call = self.new_call(details, Some(Origin::ClassStatement(site)));
         let details = Call {
             caller: statement.caller,
-            args: args[..2].to_vec(),
-            keywords: statement.keywords.clone(),
+            args: args[..2].into(),
+            keywords: statement.keywords.clone().into(),
             dst: None,
             site,
             origin: Origin::Prepare(site),
-            star: Vec::new(),
-            double_star: statement.double_star.clone(),
+            unpacked: Unpacked::of(Box::default(), statement.double_star.clone().into()),
             implicit: true,
             decorator: false,
             applies: false,

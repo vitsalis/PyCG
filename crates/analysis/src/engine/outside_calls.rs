@@ -708,7 +708,7 @@ impl State {
                 return false;
             }
         }
-        if !details.star.is_empty() || !details.double_star.is_empty() {
+        if details.unpacked.is_some() {
             return true;
         }
         for (index, parameter) in positional.iter().enumerate() {
@@ -768,7 +768,7 @@ impl State {
             return overloads;
         }
         let details = &self.calls[call.index()];
-        let unpacked = !details.star.is_empty() || !details.double_star.is_empty();
+        let unpacked = details.unpacked.is_some();
         let origin = details.origin;
         let deferred = deferred_result(&definition.path);
         let typed_results: Vec<(Type, TypeContext)> = typed
@@ -816,7 +816,7 @@ impl State {
 
     fn deciding_arguments(&self, call: CallId, results: &[(Type, TypeContext)]) -> Vec<Deciding> {
         let details = &self.calls[call.index()];
-        if !details.star.is_empty() || !details.double_star.is_empty() {
+        if details.unpacked.is_some() {
             return Vec::new();
         }
         let Some((first, rest)) = results.split_first() else {
@@ -940,8 +940,7 @@ impl State {
         let mut distinct = keywords.clone();
         distinct.sort_unstable();
         distinct.dedup();
-        let late = details.star.is_empty()
-            && details.double_star.is_empty()
+        let late = details.unpacked.is_none()
             && signature.vararg.is_none()
             && signature.kwarg.is_none()
             && !keywords.iter().any(|name| positional.contains(name))
@@ -1013,14 +1012,14 @@ impl State {
             }
             let supplied = self.bind_arguments(graph, function, call, None);
             let mut possible = supplied.clone();
-            if !details.star.is_empty() {
+            if !details.star().is_empty() {
                 for name in
                     &signature.positional[details.args.len().min(signature.positional.len())..]
                 {
                     possible.push(self.symbols.intern(name));
                 }
             }
-            if !details.double_star.is_empty() {
+            if !details.double_star().is_empty() {
                 for name in signature.names() {
                     if signature.accepts_keyword(name) {
                         possible.push(self.symbols.intern(name));
@@ -1206,13 +1205,12 @@ impl State {
                 let details = &self.calls[call.index()];
                 let made = Call {
                     caller: details.caller,
-                    args: Vec::new(),
-                    keywords: Vec::new(),
+                    args: Box::default(),
+                    keywords: Box::default(),
                     dst: None,
                     site: details.site,
                     origin,
-                    star: Vec::new(),
-                    double_star: Vec::new(),
+                    unpacked: None,
                     implicit: true,
                     decorator: false,
                     applies: false,

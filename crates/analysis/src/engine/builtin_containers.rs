@@ -472,7 +472,7 @@ impl State {
         let made = self.lazy_made(state);
         self.result(graph, call, made);
         let details = self.calls[call.index()].clone();
-        if details.star.is_empty() {
+        if details.star().is_empty() {
             for (index, node) in details.args.iter().enumerate() {
                 if let Some(node) = *node {
                     let index = u32::try_from(index).expect("a short call");
@@ -502,7 +502,7 @@ impl State {
                 surplus.push(*node);
             }
         }
-        let starred = !details.star.is_empty();
+        let starred = !details.star().is_empty();
         let rest = starred || !surplus.is_empty();
         let applied = Applied::Map {
             function: self.bound_parameter(graph, args, "function"),

@@ -136,11 +136,11 @@ impl State {
                 );
             }
         }
-        if !details.star.is_empty() {
+        if !details.star().is_empty() {
             let start = details.args.len() + varargs_taken_by_receiver;
             self.bind_unpacked(graph, function, &positional, start, call);
         }
-        for &(name, value) in &details.keywords {
+        for &(name, value) in &*details.keywords {
             let text = self.symbols.text(name);
             if self
                 .objects
@@ -156,7 +156,7 @@ impl State {
             };
             self.bind_keyword(graph, function, name, value, call);
         }
-        for (index, mapping) in details.double_star.iter().enumerate() {
+        for (index, mapping) in details.double_star().iter().enumerate() {
             if let Some(mapping) = *mapping {
                 let spread = self.spread(graph, call, SpreadPart::DoubleStar(index), mapping);
                 self.bind_mapping(graph, spread, function, call);
@@ -258,7 +258,7 @@ impl State {
         start: usize,
         call: CallId,
     ) {
-        let star = self.calls[call.index()].star.clone();
+        let star = self.calls[call.index()].star().to_vec();
         let (first, _) = star[0];
         if let Some(first) = first {
             let spread = self.spread(graph, call, SpreadPart::Star, first);
