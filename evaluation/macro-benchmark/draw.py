@@ -1130,8 +1130,8 @@ def source(candidate, context):
     tag_object_by_tag = {}
     for line in listing.splitlines():
         oid, _, ref = line.partition("\t")
-        if ref.startswith("refs/tag_object_by_tag/"):
-            tag_object_by_tag[ref.removeprefix("refs/tag_object_by_tag/")] = oid.strip()
+        if ref.startswith("refs/tags/"):
+            tag_object_by_tag[ref.removeprefix("refs/tags/")] = oid.strip()
     forms = [form.format(version=version, name=candidate.name) for form in TAG_FORMS]
     for tag in forms:
         if tag in tag_object_by_tag:
