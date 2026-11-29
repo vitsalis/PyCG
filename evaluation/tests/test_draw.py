@@ -106,3 +106,25 @@ def test_a_round_without_a_project_left_in_an_unskipped_stratum_is_incomplete(
     assert draw.main(argv) == 1
     log = json.loads(out.read_text(encoding="utf-8"))
     assert log["complete"] is False and log["selected"] == []
+
+
+class ListingOnly:
+    def __init__(self, listing):
+        self.listing = listing
+
+    def ls_remote(self, repository):
+        return self.listing
+
+
+def test_the_source_filter_finds_the_tag_of_the_release_among_the_listed_refs():
+    candidate = draw.Candidate("example", 1)
+    candidate.filter_inputs["version"] = "1.2.0"
+    candidate.filter_inputs["info"] = {
+        "project_urls": {"Source": "https://github.com/owner/example"}
+    }
+    listing = "aaaa\trefs/heads/main\nbbbb\trefs/tags/v1.2.0\n"
+    context = draw.Context(ListingOnly(listing), None)
+
+    assert draw.source(candidate, context) is None
+    assert candidate.filter_inputs["tag"] == "v1.2.0"
+    assert candidate.filter_inputs["tag_object"] == "bbbb"
