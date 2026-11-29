@@ -1,10 +1,7 @@
 # PyCG - Practical Python Call Graphs
 
-[![CI](https://github.com/vitsalis/PyCG/actions/workflows/ci.yml/badge.svg)](https://github.com/vitsalis/PyCG/actions/workflows/ci.yml)
-
-> **PyCG is maintained again.** The repository was archived in November
-> 2023. Development restarted in 2026 with a new analysis for Python 3.12
-> and later.
+> This is the final release of the Python engine; PyCG continues as a Rust tool.
+> See the [repository](https://github.com/vitsalis/pycg) for more details.
 
 PyCG generates call graphs for Python code with a fully static analysis:
 it never imports or runs the code that it analyses. The analysis follows
@@ -24,13 +21,13 @@ containers), so it resolves
 The analysis is fast on packages that use the standard library as external
 code. It does not yet scale to programs that include large generic
 libraries such as the standard library itself: see *Open problems* in
-[docs/design.md](docs/design.md), which is the specification of the
+[docs/design.md](https://github.com/vitsalis/PyCG/blob/python-engine-final/docs/design.md), which is the specification of the
 analysis.
 
 The first version of PyCG is described in the
 [ICSE 2021 paper](https://arxiv.org/pdf/2103.00587.pdf). The analysis in
 this repository is a redesign of it; that version is the tag
-`baseline-original-engine`. [evaluation/](evaluation/README.md) measures
+`baseline-original-engine`. [evaluation/](https://github.com/vitsalis/PyCG/blob/python-engine-final/evaluation/README.md) measures
 PyCG on the micro-benchmark and on a benchmark of real packages:
 `make eval`.
 
@@ -98,7 +95,7 @@ without a cap, which may not finish on large inputs.
 
 # Output
 
-PyCG writes one JSON document, specified in [docs/format.md](docs/format.md).
+PyCG writes one JSON document, specified in [docs/format.md](https://github.com/vitsalis/PyCG/blob/python-engine-final/docs/format.md).
 It lists the analysed modules, their definitions (modules, classes with
 their MROs, functions), the names that each module exports, the outside
 names that the code calls, and the call sites of each caller: the position

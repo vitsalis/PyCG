@@ -32,15 +32,10 @@ build-backend = "hatchling.build"
 path = "pycg/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-exclude = [
-    "/evaluation/**",
-    "!/evaluation/micro-benchmark/**",
-    "/Cargo.toml",
-    "/Cargo.lock",
-    "/clippy.toml",
-    "/rust-toolchain.toml",
-    "/crates/**",
-]
+only-include = ["pycg", "docs/design.md", "docs/format.md", "README.md", "LICENCE", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["pycg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "evaluation/tests"]
