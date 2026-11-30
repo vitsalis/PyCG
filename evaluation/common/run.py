@@ -49,12 +49,14 @@ class Tool(NamedTuple):
     name: str
     checkout: Path
     python: str
+    analyse: Path
 
 
 class Job(NamedTuple):
     key: str
     entry_points: tuple
     package: Path
+    files: tuple
 
 
 def run_job(tool, job, graph_path, timeout_seconds, memory_limit_mib=None):
@@ -66,6 +68,7 @@ def run_job(tool, job, graph_path, timeout_seconds, memory_limit_mib=None):
         request = {
             "checkout": os.path.realpath(tool.checkout),
             "entry_points": [_path_with_real_directory(p) for p in job.entry_points],
+            "files": [_path_with_real_directory(p) for p in job.files],
             "package": os.path.realpath(job.package),
             "graph": str(graph_path),
             "result": os.path.join(scratch, "result.json"),
@@ -76,7 +79,12 @@ def run_job(tool, job, graph_path, timeout_seconds, memory_limit_mib=None):
         python_is_path_not_name_on_path = os.sep in python
         if python_is_path_not_name_on_path:
             python = _path_with_real_directory(python)
-        command = [python, *INTERPRETER_FLAGS_ISOLATED, str(ANALYSE), request_path]
+        command = [
+            python,
+            *INTERPRETER_FLAGS_ISOLATED,
+            str(tool.analyse),
+            request_path,
+        ]
         start = time.perf_counter()
         with open(os.path.join(scratch, "stderr"), "w+", encoding="utf-8") as stderr:
             child = subprocess.Popen(
@@ -498,7 +506,8 @@ def micro_jobs(snippets=SNIPPETS, version=sys.version_info[:3]):
             if tuple(version) < needed:
                 skipped.append(key)
                 continue
-        jobs.append(Job(key, (case / "main.py",), case))
+        files = tuple(sorted(case.rglob("*.py")))
+        jobs.append(Job(key, (case / "main.py",), case, files))
     return jobs, skipped
 
 
@@ -511,7 +520,7 @@ def macro_jobs(config=None):
         if not files:
             skipped.append(f"macro/{name}")
             continue
-        jobs.append(Job(f"macro/{name}", files, project.root))
+        jobs.append(Job(f"macro/{name}", files, project.root, files))
     return jobs, skipped
 
 
@@ -650,7 +659,7 @@ def main(argv=None):
         parser.error(
             f"{args.checkout} has no {analyse.PROGRAM}: run cargo build --release"
         )
-    tool = Tool(args.name, args.checkout.resolve(), args.python)
+    tool = Tool(args.name, args.checkout.resolve(), args.python, ANALYSE)
     jobs_and_skipped_by_benchmark = {}
     for benchmark in args.benchmark or ["micro", "macro"]:
         if benchmark == "micro":

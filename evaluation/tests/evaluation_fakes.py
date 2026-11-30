@@ -109,11 +109,12 @@ def project(tmp_path, behaviour):
         "open(__file__ + '.ran', 'w').close()\nimport os\n"
     )
     (directory / "main.py").write_text(source_that_leaves_a_file_when_run)
-    return run.Job(f"micro/demo/{behaviour}", (directory / "main.py",), directory)
+    files = (directory / "main.py",)
+    return run.Job(f"micro/demo/{behaviour}", files, directory, files)
 
 
 def tool(tmp_path):
-    return run.Tool("fake", fake_checkout(tmp_path), sys.executable)
+    return run.Tool("fake", fake_checkout(tmp_path), sys.executable, run.ANALYSE)
 
 
 def process_ends_within_five_seconds(pid):

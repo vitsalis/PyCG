@@ -19,6 +19,8 @@ PROTECTED = (
     "evaluation/micro-benchmark/snippets/**/callgraph.json",
     "tests/known_failures.txt",
     "evaluation/metrics.json",
+    "evaluation/comparison/tools.toml",
+    "evaluation/comparison/results/",
     ".github/",
 )
 COUNTS = {

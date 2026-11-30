@@ -1,0 +1,33 @@
+# The tools of the comparison (evaluation/comparison/README.md), in the
+# order of the table's rows. Read by measure.py and, through its `field`
+# command, by the Makefile.
+#
+#   image      the Docker image in which the tool runs, without network
+#   python     the interpreter of the tool's child script: an absolute path
+#              of the image (a child starts without PATH)
+#   analyse    the child script that runs the tool on one item and writes
+#              its call graph (relative to the repository)
+#   source     where the tool's code is:
+#              "repository"  this checkout, at the commit that is measured;
+#                            the Makefile builds its program first
+#              "commit"      `commit` of this repository's history, which
+#                            the Makefile checks out as a git worktree
+#              "image"       `directory` of the image, which holds the tool
+#                            at `pin`, the version that the image's build
+#                            fetched and checked
+#   commit     with source "commit": the full commit hash
+#   directory  with source "image": an absolute path of the image
+#   pin        with source "image": the tool's version, as its build pins it
+
+[pycg]
+image = "pycg-eval-runner"
+python = "/usr/local/bin/python3"
+analyse = "evaluation/common/analyse.py"
+source = "repository"
+
+[pycg-2021]
+image = "pycg-eval-runner"
+python = "/usr/local/bin/python3"
+analyse = "evaluation/comparison/original.py"
+source = "commit"
+commit = "046479ebcbc27a3ff7a7fa45cc08336726fb0bc9"

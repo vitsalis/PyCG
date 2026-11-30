@@ -5,6 +5,9 @@ INPUTS_REGISTRY := ghcr.io/vitsalis
 PROJECTS := evaluation/macro-benchmark/projects
 SCALE_PROJECTS := evaluation/scale/projects
 SCALE_MEMORY_MIB ?= 4096
+COMPARISON := evaluation/comparison
+TOOL ?=
+TOOL_MEMORY_MIB ?= 16384
 METRICS := evaluation/metrics.json
 EVAL_OUT ?= $(or $(TMPDIR),/tmp)/pycg-evaluation
 EVAL_JOBS ?= $(shell nproc)
@@ -24,8 +27,8 @@ sandbox = docker run --rm --network none --read-only --tmpfs /tmp \
 	--security-opt no-new-privileges --user $$(id -u):$$(id -g) \
 	-e HOME=/tmp -e PYTHONHASHSEED=0 \
 	-v $(CURDIR):$(CURDIR):ro -v $(GIT_COMMON):$(GIT_COMMON):ro \
-	-v $(EVAL_OUT):$(EVAL_OUT) pycg-eval-runner python3 -I
-SANDBOX = $(call sandbox,6g)
+	-v $(EVAL_OUT):$(EVAL_OUT) $(2) python3 -I
+SANDBOX = $(call sandbox,6g,pycg-eval-runner)
 RUST_IMAGE = rust:1.100.0-slim-trixie@sha256:3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2
 CARGO_CACHE ?= $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/pycg-cargo
 rust_release = mkdir -p $(CARGO_CACHE) && docker run --rm --memory 4g --memory-swap 4g \
@@ -34,7 +37,7 @@ rust_release = mkdir -p $(CARGO_CACHE) && docker run --rm --memory 4g --memory-s
 	-v $(1):$(1) -v $(CARGO_CACHE):$(CARGO_CACHE) -w $(1) \
 	$(RUST_IMAGE) cargo build --release --locked
 SCALE_CONTAINER_MIB = $(shell python3 -I evaluation/scale/measure.py container-mib $(SCALE_MEMORY_MIB))
-SCALE_SANDBOX = $(call sandbox,$(SCALE_CONTAINER_MIB)m)
+SCALE_SANDBOX = $(call sandbox,$(SCALE_CONTAINER_MIB)m,pycg-eval-runner)
 SCALE_MEASURE = $(CURDIR)/evaluation/scale/measure.py
 SCALE_RESULT = $(EVAL_OUT)/scale-$(COMMIT)
 SCALE_BASE_RESULT = $(EVAL_OUT)/scale-$(BASE_COMMIT)
@@ -57,6 +60,20 @@ measure_scale = $(call rust_release,$(1)) \
 	&& $(SCALE_SANDBOX) $(SCALE_MEASURE) run --checkout $(1) --name $(notdir $(2)) \
 	--package $(NAME) --out $(EVAL_OUT) --memory-mib $(SCALE_MEMORY_MIB)
 scale_record = $(1)/scale/$(NAME).record.json
+tool_field = $(shell python3 -I $(COMPARISON)/measure.py field $(TOOL) $(1))
+TOOL_IMAGE = $(call tool_field,image)
+TOOL_SOURCE = $(call tool_field,source)
+TOOL_COMMIT = $(call tool_field,commit)
+TOOL_TREE = $(EVAL_OUT)/tree-$(TOOL_COMMIT)
+TOOL_CHECKOUT = $(or $(call tool_field,directory),$(if $(TOOL_COMMIT),$(TOOL_TREE)),$(CURDIR))
+TOOL_CONTAINER_MIB = $(shell python3 -I evaluation/scale/measure.py container-mib $(TOOL_MEMORY_MIB))
+TOOL_SANDBOX = $(call sandbox,$(TOOL_CONTAINER_MIB)m,$(TOOL_IMAGE))
+TOOLS_MEASURE = $(CURDIR)/$(COMPARISON)/measure.py
+TOOLS_RESULT = $(EVAL_OUT)/tools-$(COMMIT)
+need_tool = $(if $(TOOL_IMAGE),,$(error $@ needs TOOL=<tool of $(COMPARISON)/tools.toml>))
+tool_checkout = $(if $(filter repository,$(TOOL_SOURCE)),$(call rust_release,$(CURDIR)),\
+	$(if $(TOOL_COMMIT),git worktree add --detach $(TOOL_TREE) $(TOOL_COMMIT)))
+tool_checkout_remove = $(if $(TOOL_COMMIT),git worktree remove --force $(TOOL_TREE),true)
 
 define gate
 $(base_metrics)
@@ -93,7 +110,7 @@ endef
 
 .PHONY: setup test test-rust test-python lint check format eval-inputs eval-inputs-build eval \
 	eval-record eval-diff eval-measure-pr eval-measure-base eval-gate eval-report eval-compare \
-	eval-labels eval-changes eval-scale eval-trace
+	eval-labels eval-changes eval-scale eval-tools eval-tools-record eval-trace
 
 setup:
 	uv sync --locked
@@ -199,6 +216,20 @@ eval-scale: eval-inputs
 	$(call measure_scale,$(CURDIR),$(SCALE_RESULT))
 	$(if $(BASE),$(SCALE_SANDBOX) $(SCALE_MEASURE) compare \
 		$(call scale_record,$(SCALE_BASE_RESULT)) $(call scale_record,$(SCALE_RESULT)))
+
+eval-tools: eval-inputs
+	$(need_tool)
+	$(tool_checkout)
+	$(TOOL_SANDBOX) $(TOOLS_MEASURE) run $(TOOL) --checkout $(TOOL_CHECKOUT) \
+		--out $(TOOLS_RESULT) --memory-mib $(TOOL_MEMORY_MIB) \
+		--image-id $$(docker image inspect --format '{{.Id}}' $(TOOL_IMAGE)) \
+		|| ($(tool_checkout_remove) && false)
+	$(tool_checkout_remove)
+
+eval-tools-record: eval-inputs
+	$(SANDBOX) $(TOOLS_MEASURE) record $(TOOLS_RESULT) $(TOOLS_RESULT)-record
+	rm -rf $(COMPARISON)/results
+	cp -R $(TOOLS_RESULT)-record $(COMPARISON)/results
 
 eval-changes:
 	$(need_base)

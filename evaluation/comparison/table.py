@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+import json
+import statistics
+import sys
+import textwrap
+from pathlib import Path
+from typing import NamedTuple
+
+COMPARISON = Path(__file__).resolve().parent
+RESULTS = COMPARISON / "results"
+MODE = "normalised"
+LINE_WIDTH = 80
+USAGE = """usage: python3 -I evaluation/comparison/table.py [RESULTS]
+
+Prints the table of the comparison, a row per tool, from the files that
+`make eval-tools-record` writes (default: evaluation/comparison/results)."""
+
+
+class Results(NamedTuple):
+    directory: Path
+    run: dict
+    scores: dict
+    macro_packages_finished_by_every_tool: tuple
+
+
+def finished(items):
+    return [name for name, item in items.items() if item["status"] == "ok"]
+
+
+def load(directory=RESULTS):
+    directory = Path(directory)
+    run = json.loads((directory / "run.json").read_text(encoding="utf-8"))
+    scores = {
+        tool: json.loads((directory / tool / "result.json").read_text(encoding="utf-8"))
+        for tool in run["tools"]
+    }
+    first = next(iter(scores.values()))
+    for tool, scored in scores.items():
+        assert scored["scorer"]["table"] == first["scorer"]["table"], tool
+        assert scored["micro"]["cases"].keys() == first["micro"]["cases"].keys(), tool
+        assert scored["macro"]["projects"].keys() == first["macro"]["projects"].keys()
+        for benchmark, items in (("micro", "cases"), ("macro", "projects")):
+            counted = [
+                len(finished(scored[benchmark][items])),
+                len(first[benchmark][items]),
+            ]
+            assert run["tools"][tool]["finished"][benchmark] == counted, (tool, counted)
+    by_every_tool = tuple(
+        package
+        for package in first["macro"]["projects"]
+        if all(
+            scored["macro"]["projects"][package]["status"] == "ok"
+            for scored in scores.values()
+        )
+    )
+    return Results(directory, run, scores, by_every_tool)
+
+
+def ratio(numerator, denominator):
+    return "-" if denominator == 0 else f"{numerator / denominator:.3f}"
+
+
+def finished_of(benchmark):
+    def cell(results, tool):
+        count, total = results.run["tools"][tool]["finished"][benchmark]
+        return f"{count} of {total}"
+
+    return cell
+
+
+def micro_count(results, tool, field):
+    cases = results.scores[tool]["micro"]["cases"]
+    return sum(cases[case][MODE][field] for case in finished(cases))
+
+
+def micro_precision(results, tool):
+    tp, fp = (micro_count(results, tool, field) for field in ("tp", "fp"))
+    return ratio(tp, tp + fp)
+
+
+def micro_recall(results, tool):
+    tp, fn = (micro_count(results, tool, field) for field in ("tp", "fn"))
+    return ratio(tp, tp + fn)
+
+
+def macro_count(results, tool, edge_set, field):
+    projects = results.scores[tool]["macro"]["projects"]
+    return sum(projects[name][MODE][edge_set][field] for name in finished(projects))
+
+
+def macro_precision(edge_set):
+    def cell(results, tool):
+        tp, found = (macro_count(results, tool, edge_set, f) for f in ("tp", "tool"))
+        return ratio(tp, found)
+
+    return cell
+
+
+def macro_recall(edge_set):
+    def cell(results, tool):
+        tp, truth = (macro_count(results, tool, edge_set, f) for f in ("tp", "truth"))
+        return ratio(tp, truth)
+
+    return cell
+
+
+def macro_mean(field, precision):
+    def cell(results, tool):
+        runs = results.scores[tool]["macro_runs"]["runs"]
+        values = [
+            runs[f"macro/{package}"][field]
+            for package in results.macro_packages_finished_by_every_tool
+        ]
+        return f"{statistics.mean(values):,.{precision}f}" if values else "-"
+
+    return cell
+
+
+COLUMNS = (
+    ("Tool", lambda results, tool: f"`{tool}`"),
+    ("Micro finished", finished_of("micro")),
+    ("Micro P", micro_precision),
+    ("Micro R", micro_recall),
+    ("Macro finished", finished_of("macro")),
+    ("Inside P", macro_precision("inside")),
+    ("Inside R", macro_recall("inside")),
+    ("Outside P", macro_precision("outside")),
+    ("Outside R", macro_recall("outside")),
+    ("Seconds", macro_mean("seconds", 2)),
+    ("Peak MiB", macro_mean("peak_rss_mib", 0)),
+)
+
+
+def caption(results):
+    limits = results.run["limits"]
+    return (
+        f"Measured at commit {results.run['harness'][:10]}, one run at a time, "
+        f"each under {limits['timeout_seconds']:,.0f} s and "
+        f"{limits['memory_mib']:,} MiB. Finished: the cases of the "
+        "micro-benchmark and the packages of the macro-benchmark that the tool "
+        "finishes; its precision and recall are over those alone. Inside and "
+        "outside: the edges of the macro-benchmark, by where the callee is. "
+        "Seconds and peak MiB: the mean over the "
+        f"{len(results.macro_packages_finished_by_every_tool)} packages of the "
+        "macro-benchmark that every tool of the table finishes."
+    )
+
+
+def text(results):
+    lines = textwrap.wrap(caption(results), LINE_WIDTH, break_on_hyphens=False)
+    lines += ["", "| " + " | ".join(heading for heading, _ in COLUMNS) + " |"]
+    lines.append("|" + "---|" * len(COLUMNS))
+    for tool in results.run["tools"]:
+        cells = [cell(results, tool) for _, cell in COLUMNS]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) > 1 or argv[:1] in (["-h"], ["--help"]):
+        print(USAGE, file=sys.stderr)
+        return 2
+    directory = Path(*argv[:1] or [RESULTS])
+    if not (directory / "run.json").is_file():
+        print(
+            f"table.py: {directory} has no run.json: make eval-tools-record writes it",
+            file=sys.stderr,
+        )
+        return 1
+    print(text(load(directory)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

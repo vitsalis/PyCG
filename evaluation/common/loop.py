@@ -41,6 +41,7 @@ def measure(
     snippets=score.SNIPPETS,
     progress=None,
     micro_workers=1,
+    memory_limit_mib=None,
 ):
     config = Path(benchmark_dir) / "projects.toml"
     macro, macro_skipped = run.macro_jobs(config)
@@ -54,10 +55,19 @@ def measure(
         skipped,
         progress,
         allow_dirty,
-        workers=micro_workers,
+        memory_limit_mib,
+        micro_workers,
     )
     run.run(
-        tool, "macro", macro, out, timeout_seconds, macro_skipped, progress, allow_dirty
+        tool,
+        "macro",
+        macro,
+        out,
+        timeout_seconds,
+        macro_skipped,
+        progress,
+        allow_dirty,
+        memory_limit_mib,
     )
     tool_dir = Path(out) / tool.name
     data = score.tool_results(tool_dir, config, snippets)
@@ -224,7 +234,7 @@ def main(argv=None):
         if not (args.checkout / run.analyse.PROGRAM).is_file():
             program = run.analyse.PROGRAM
             parser.error(f"{args.checkout} has no {program}: run cargo build --release")
-        tool = run.Tool(args.name, args.checkout.resolve(), args.python)
+        tool = run.Tool(args.name, args.checkout.resolve(), args.python, run.ANALYSE)
         try:
             data = measure(
                 tool,
