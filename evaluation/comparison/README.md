@@ -41,8 +41,8 @@ watcher.
 
 | Choice | What every tool gets |
 |---|---|
-| Sets | The micro-benchmark and the macro-benchmark of the evaluation, with their ground truths |
-| Entry points | Micro-benchmark: the case's `main.py`. Macro-benchmark: every `.py` file of the analysed packages. The root is the directory that PyCG gets |
+| Sets | The micro-benchmark and the macro-benchmark of the evaluation, with their ground truths, and the [DyPyBench set](../dypybench/README.md), with its traces |
+| Entry points | Micro-benchmark: the case's `main.py`. Macro-benchmark and DyPyBench set: every `.py` file of the analysed packages. The root is the directory that PyCG gets |
 | Runner | One watcher starts every tool, without network, measures its time and peak memory and enforces the limits |
 | Time limit | 1,800 s for one run, the time limit of the evaluation's runs |
 | Memory cap | 16,384 MiB for one run: the resident memory of the tool's processes, sampled by the watcher. The container has 512 MiB more, which the harness needs to outlive a tool that the cap kills |
@@ -79,6 +79,7 @@ be computed from them without a run.
 | Precision and recall | Over the items that the tool finishes (above) |
 | Names | Edges are compared in normalised names: the 2021 names of the builtin types, the class-body callers and the generator type are renamed to the benchmark's. The gate compares raw names, so PyCG's values here can differ from the evaluation's |
 | Time and memory | The mean over the macro-benchmark packages that every tool of the table finishes, so that every tool is timed on the same packages |
+| DyPyBench | Recall only, as a trace cannot show precision: the share of the mapped traced edges that the tool's graph has, on the edges whose callee is inside the project and on all of them, over the projects that the tool finishes, out of 47 |
 
 ## How each tool is invoked
 

@@ -41,6 +41,8 @@ def result(micro=(10, 1, 2), inside=(20, 3, 4), outside=(30, 5, 6)):
         "evaluation/metrics.json",
         "evaluation/comparison/tools.toml",
         "evaluation/comparison/results/pycg/result.json",
+        "evaluation/dypybench/projects.toml",
+        "evaluation/dypybench/traces.toml",
         ".github/workflows/ci.yml",
     ],
 )
@@ -60,6 +62,7 @@ def test_a_protected_path_is_protected(path):
         "evaluation/common/same_function.py",
         "evaluation/metrics.json.new",
         "evaluation/comparison/measure.py",
+        "evaluation/dypybench/recall.py",
         "tests/known_failures.txt.orig",
         "tests/triage.py",
         "docs/.github/x",

@@ -15,6 +15,7 @@ flowchart LR
     macro["Macro-benchmark"] --> scores
     traces["Dynamic traces"] -->|"check the ground truths of"| macro
     scale["Scale set"] --> cost["Time, peak memory, finished or not"]
+    dypybench["DyPyBench set"] --> recall["Recall of each compared tool"]
 ```
 
 | Set | What it is | Why it exists |
@@ -23,6 +24,7 @@ flowchart LR
 | Macro-benchmark | 60 real packages at pinned releases, each with a hand-written call graph of its source, built site by site from the source and, where the package's tests run, checked against its trace | Real code, where the features mix and most calls cross modules and classes. It shows how well PyCG does on the packages that people analyse, on calls inside the package and into code outside it. |
 | Dynamic traces | For each macro-benchmark package whose tests run, the calls that the package made while its own test suite ran: a lower bound of its call graph | A hand-written ground truth can miss a call; a trace records calls that really happen, so every traced call must be in the ground truth. |
 | Scale set | 20 large packages, pinned by release or commit, with no ground truth and no score | It shows whether PyCG finishes on large packages, and in how much time and memory under a memory cap. The benchmarks' packages are small enough to analyse in seconds, so they cannot show that. |
+| DyPyBench set | 47 projects of the DyPyBench benchmark (Bouzenia et al., 2024), pinned by commit, with the calls that DyPyBench traced while their test suites ran | A check from outside: other researchers chose the projects and recorded the calls. It gives the recall of each tool of the comparison against calls that happened. It is measured for reporting and never developed on, and no gate reads it. |
 
 The directory of each set has a README with how it was built.
 [benchmark-rules.md](benchmark-rules.md) holds the rules by which the
@@ -72,5 +74,6 @@ and 6 GiB ([scale/README.md](scale/README.md)).
 ## Comparison with other tools
 
 [comparison/README.md](comparison/README.md) puts other call graph
-generators through the same sets, runner, scorer and limits. No gate reads
-it.
+generators through the same sets, runner, scorer and limits, and measures
+every tool's recall on the DyPyBench set
+([dypybench/README.md](dypybench/README.md)). No gate reads it.

@@ -29,7 +29,13 @@ HEXADECIMAL = frozenset("0123456789abcdef")
 RUNS_AT_A_TIME = 1
 STAMP = "tool.json"
 RECORD = "run.json"
-RECORDED_PATTERNS = ("result.json", "micro/runs.json", "macro/*.json")
+RECORDED_PATTERNS = (
+    "result.json",
+    "micro/runs.json",
+    "macro/*.json",
+    "dypybench/runs.json",
+    "dypybench/recall.json",
+)
 SAME_FOR_EVERY_TOOL = ("harness", "benchmark_sha256", "limits")
 OF_EACH_TOOL = ("pin", "image", "image_id", "date", "machine", "finished")
 ITEMS_BY_BENCHMARK = {"micro": "cases", "macro": "projects"}

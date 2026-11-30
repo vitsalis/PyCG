@@ -8,6 +8,8 @@ SCALE_MEMORY_MIB ?= 4096
 COMPARISON := evaluation/comparison
 TOOL ?=
 TOOL_MEMORY_MIB ?= 16384
+DYPYBENCH := evaluation/dypybench
+DYPYBENCH_IMAGE := pycg-eval-dypybench
 METRICS := evaluation/metrics.json
 EVAL_OUT ?= $(or $(TMPDIR),/tmp)/pycg-evaluation
 EVAL_JOBS ?= $(shell nproc)
@@ -114,7 +116,8 @@ endef
 
 .PHONY: setup test test-rust test-python lint check format eval-inputs eval-inputs-build eval \
 	eval-record eval-diff eval-measure-pr eval-measure-base eval-gate eval-report eval-compare \
-	eval-labels eval-changes eval-scale eval-tools eval-tools-record eval-trace
+	eval-labels eval-changes eval-scale eval-tools eval-tools-record eval-trace \
+	eval-dypybench-inputs eval-tools-dypybench
 
 setup:
 	uv sync --locked
@@ -239,6 +242,30 @@ eval-tools-record: eval-inputs
 eval-tools-inputs:
 	$(call tool_image_build,pyan3)
 	$(call tool_image_build,jarvis)
+
+eval-dypybench-inputs: eval-inputs
+	docker build --provenance=false -t $(DYPYBENCH_IMAGE) \
+		-f evaluation/container/Dockerfile.dypybench .
+	@id=$$(docker image inspect --format '{{.Id}}' $(DYPYBENCH_IMAGE)) && \
+	copy=$(EVAL_OUT)/dypybench-$${id#sha256:} && \
+	if [ -f $$copy/done ]; then echo "eval-dypybench-inputs: the inputs are copied in $$copy"; \
+	else partial=$$copy.partial-$$$$ && mkdir -p $$partial && \
+		docker run --rm --network none --user $$(id -u):$$(id -g) -v $$partial:/out \
+			$(DYPYBENCH_IMAGE) cp -RP /inputs/dypybench/. /out/ && \
+		touch $$partial/done && chmod -R a-w $$partial && \
+		{ mv -T $$partial $$copy 2> /dev/null || { chmod -R u+w $$partial && rm -rf $$partial; }; } && \
+		test -f $$copy/done && echo "eval-dypybench-inputs: copied the inputs to $$copy"; fi && \
+	rm -f $(DYPYBENCH)/inputs && ln -s $$copy $(DYPYBENCH)/inputs
+
+eval-tools-dypybench: eval-dypybench-inputs
+	$(need_tool)
+	$(tool_checkout)
+	$(TOOL_SANDBOX) $(CURDIR)/$(DYPYBENCH)/recall.py run $(TOOL) --checkout $(TOOL_CHECKOUT) \
+		--out $(TOOLS_RESULT) --memory-mib $(TOOL_MEMORY_MIB) \
+		--image-id $$(docker image inspect --format '{{.Id}}' $(TOOL_IMAGE)) \
+		$(foreach name,$(NAME),--project $(name)) \
+		|| ($(tool_checkout_remove) && false)
+	$(tool_checkout_remove)
 
 eval-changes:
 	$(need_base)

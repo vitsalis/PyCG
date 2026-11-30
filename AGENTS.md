@@ -22,6 +22,7 @@ It never imports or executes the code it analyses. Keep it that way.
 | `evaluation/benchmark-rules.md` | The rules and procedures of both benchmarks' ground truths and of the draw of a batch |
 | `evaluation/comparison/` | Runs PyCG and the tools it is compared with on the evaluation's sets: the tools and their pins (`tools.toml`), the child script of each tool, the recorded results (`results/`) and their table (`evaluation/comparison/README.md`) |
 | `evaluation/container/Dockerfile.comparison` | The images of the comparison's tools that are not in this repository (pyan3, JARVIS): each build fetches its tool at the `pin` of `tools.toml` |
+| `evaluation/dypybench/` | The DyPyBench set: 47 projects of DyPyBench and its traces, pinned (`projects.toml`, `traces.toml`), and the mapping and counting of a tool's recall against the traces (`evaluation/dypybench/README.md`) |
 | `tools/` | The repository's tools in Python, with their tests (`tools/tests/`) |
 
 ## Commands
@@ -159,7 +160,8 @@ a bug. Tests use no network and no sleeps.
 
 `evaluation/README.md` says why the evaluation exists, what its sets are
 and their results; the README of each set (`evaluation/micro-benchmark/`,
-`evaluation/macro-benchmark/`, `evaluation/scale/`) says how it was built.
+`evaluation/macro-benchmark/`, `evaluation/scale/`, `evaluation/dypybench/`)
+says how it was built.
 The `make` targets run in Docker; the measuring ones build the Rust binary
 there first. A result goes to `$EVAL_OUT/pycg-<commit>/`
 (`EVAL_OUT` defaults to `$TMPDIR/pycg-evaluation`): a call graph per micro
@@ -182,6 +184,10 @@ make eval-tools TOOL=<tool> [TOOL_MEMORY_MIB=<MiB>]
 make eval-tools-record  # write evaluation/comparison/results/ from the tools measured at this commit
 python -I evaluation/comparison/table.py   # the table of the recorded results, a row per tool
 make eval-tools-inputs  # build the images of the comparison's tools that run in an image of their own
+make eval-dypybench-inputs   # build the image of the DyPyBench set and link its inputs here
+make eval-tools-dypybench TOOL=<tool> [NAME="<project> ..."] [TOOL_MEMORY_MIB=<MiB>]
+                        # measure one tool's recall against the traces of the DyPyBench set
+python -I evaluation/dypybench/recall.py map   # the traced, mapped and set-apart edges; no tool runs
 ```
 
 CI runs the pieces of these targets in separate jobs: `eval-measure-pr`
@@ -218,6 +224,18 @@ edges, `dropped` (`{reason: count}`); `runs.json` keeps the result whole.
 An item that a tool does not finish is left out of that tool's precision
 and recall in the table; the scorer and the gate count it as before.
 
+`make eval-tools-dypybench` measures one tool on the DyPyBench set
+(`evaluation/dypybench/README.md`) in the same way: each project is one
+run under the same limits, and the result goes to
+`$EVAL_OUT/tools-<commit>/<tool>/dypybench/`: a call graph per project
+that finished, `runs.json` and `recall.json` (per project its run, its
+traced, mapped and set-apart edges and the mapped edges that the graph
+has; the sums over the projects that finished). `NAME` runs only the
+named projects. The inputs come from the build of the image
+`pycg-eval-dypybench` (`evaluation/container/Dockerfile.dypybench`), which
+`make eval-dypybench-inputs` copies out and links at
+`evaluation/dypybench/inputs`.
+
 - **Third-party code is fetched and run only inside Docker.** The sources
   of the benchmarks come from the build of the inputs image
   (`evaluation/container/Dockerfile.inputs`), and a project's tests run
@@ -235,9 +253,13 @@ and recall in the table; the scorer and the gate count it as before.
   its pin by its documented invocation. Its child script converts names
   and counts every edge it drops; `evaluation/comparison/README.md` states
   each conversion and each shim.
+- **DyPyBench is measured, never developed on.** Nobody reads a tool's
+  missed edges on it to change the engine, the stubs, a benchmark or the
+  scorer, and no change gives a DyPyBench result as its reason.
 - **Stage files by name.** `evaluation/macro-benchmark/projects/`,
-  `evaluation/scale/projects/` and `evaluation/results/trace/` hold
-  fetched or generated files; never `git add -A`.
+  `evaluation/scale/projects/`, `evaluation/dypybench/inputs` and
+  `evaluation/results/trace/` hold fetched or generated files; never
+  `git add -A`.
 
 ## Protected files
 
@@ -256,6 +278,8 @@ These paths define what PyCG is measured against and compared with:
 - `evaluation/comparison/pyan-requirements.txt`
 - `evaluation/comparison/jarvis-requirements.txt`
 - `evaluation/container/Dockerfile.comparison`
+- `evaluation/dypybench/projects.toml`
+- `evaluation/dypybench/traces.toml`
 - `.github/`
 
 Every agent follows these rules:

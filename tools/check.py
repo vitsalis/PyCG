@@ -80,7 +80,12 @@ EVAL_PATHS = (
     "Makefile",
     ".github/",
 )
-EVAL_EXCLUDED = ("tools/tests/", "tools/data/", "evaluation/comparison/")
+EVAL_EXCLUDED = (
+    "tools/tests/",
+    "tools/data/",
+    "evaluation/comparison/",
+    "evaluation/dypybench/",
+)
 
 
 def under(path, patterns):
