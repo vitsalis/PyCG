@@ -1,0 +1,98 @@
+# The images of the tools that the comparison runs beside PyCG
+# (evaluation/comparison/README.md), built by `make eval-tools-inputs`:
+#
+#   target pyan3    pycg-eval-pyan     pyan3 and what it imports, in /opt/tool/lib
+#   target jarvis   pycg-eval-jarvis   JARVIS in /opt/tool/src, setuptools in /opt/tool/lib
+#
+# Each image holds two interpreters. /usr/local/bin/python3 is the Python of
+# its base image, the newest that the tool runs on: it runs the tool's child
+# script (`python` of evaluation/comparison/tools.toml). /opt/harness holds
+# the CPython of the harness's image, copied from HARNESS_IMAGE, and is
+# first on PATH: `python3` is the interpreter that runs the harness
+# (evaluation/comparison/measure.py), whose syntax the tool's Python may not
+# read. git is there for the harness, which reads the commit it measures.
+#
+# The context is evaluation/comparison: the build reads only the two
+# requirements files. PIN is the tool's `pin` of tools.toml, which the
+# Makefile passes: the build fails if what it fetches is not that pin. pip
+# checks every wheel against its hash, and git checks the commit. The
+# network is used only here (deb.debian.org, pypi.org,
+# files.pythonhosted.org, github.com); no image holds a benchmark's source,
+# and a tool runs without network.
+#
+# HARNESS_IMAGE is PYTHON_IMAGE of Dockerfile.inputs
+# (evaluation/tests/test_comparison_adapters.py checks that they are equal).
+ARG HARNESS_IMAGE=python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+ARG PYAN_IMAGE=python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928
+ARG JARVIS_IMAGE=python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+
+# The harness's CPython, without pip: /usr/local of this stage becomes
+# /opt/harness of each tool's image.
+FROM ${HARNESS_IMAGE} AS harness
+RUN python3 -I -m pip uninstall --yes --disable-pip-version-check pip
+
+# pip runs with no configuration and no variable of the image's
+# environment: wheels only, every file by hash, no resolution. The probe
+# imports the tool as its child script will (-S -s -P -B). Then pip is
+# removed.
+FROM ${PYAN_IMAGE} AS pyan3
+ARG PIN
+COPY pyan-requirements.txt /opt/tool/requirements.txt
+RUN test -n "${PIN}" && grep -q "^${PIN} " /opt/tool/requirements.txt \
+    && apt-get update \
+    && apt-get install --yes --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/* \
+    && env -i PATH=/usr/local/bin:/usr/bin:/bin PIP_CONFIG_FILE=/dev/null \
+        python3 -I -m pip install --require-hashes --only-binary :all: --no-deps \
+        --no-cache-dir --disable-pip-version-check --no-input \
+        --index-url https://pypi.org/simple --target /opt/tool/lib \
+        -r /opt/tool/requirements.txt \
+    && env -i PATH=/usr/local/bin:/usr/bin:/bin python3 -S -s -P -B -c \
+        "import sys; sys.path[:0] = ['/opt/tool/lib']; import pyan, pyan.analyzer, pyan.node; assert '${PIN}' == 'pyan3==' + pyan.__version__, pyan.__version__" \
+    && env -i PATH=/usr/local/bin:/usr/bin:/bin PIP_CONFIG_FILE=/dev/null \
+        python3 -I -m pip uninstall --yes --disable-pip-version-check pip \
+    && chmod -R a+rX,go-w /opt/tool
+COPY --from=harness /usr/local /opt/harness
+ENV PATH=/opt/harness/bin:${PATH} HOME=/tmp PYTHONDONTWRITEBYTECODE=1
+RUN python3 -I -c "import sys, ctypes, hashlib, json, subprocess, tomllib; assert sys.version_info[:2] == (3, 14) and sys.prefix == '/opt/harness', sys.version" \
+    && /usr/local/bin/python3 -I -c "import sys; assert sys.version_info[:2] == (3, 15) and sys.prefix == '/usr/local', sys.version"
+
+FROM ${JARVIS_IMAGE} AS jarvis-git
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# git fetches the one commit, as a user without rights, and checks that
+# what it got is that commit; only the tool's directory of its tree is
+# kept. Nothing of it runs here.
+FROM jarvis-git AS jarvis-source
+ARG PIN
+USER 65534:65534
+ENV HOME=/tmp
+RUN test -n "${PIN}" && git init --quiet /tmp/repository \
+    && git -C /tmp/repository fetch --quiet --depth 1 \
+        https://github.com/pythonJaRvis/pythonJaRvis.github.io "${PIN}" \
+    && test "$(git -C /tmp/repository rev-parse FETCH_HEAD)" = "${PIN}" \
+    && mkdir /tmp/source \
+    && git -C /tmp/repository archive --output /tmp/source.tar "${PIN}:Jarvis/tool/Jarvis" \
+    && tar -x -f /tmp/source.tar -C /tmp/source
+
+# The probe imports the tool's modules as its child script will (-S -s -P
+# -B), so their module-level code runs here, in the build container.
+FROM jarvis-git AS jarvis
+COPY jarvis-requirements.txt /opt/tool/requirements.txt
+COPY --from=jarvis-source --chown=0:0 /tmp/source /opt/tool/src
+RUN env -i PATH=/usr/local/bin:/usr/bin:/bin PIP_CONFIG_FILE=/dev/null \
+        python3 -I -m pip install --require-hashes --only-binary :all: --no-deps \
+        --no-cache-dir --disable-pip-version-check --no-input \
+        --index-url https://pypi.org/simple --target /opt/tool/lib \
+        -r /opt/tool/requirements.txt \
+    && env -i PATH=/usr/local/bin:/usr/bin:/bin python3 -S -s -P -B -c \
+        "import sys; sys.path[:0] = ['/opt/tool/src', '/opt/tool/lib']; import pkg_resources, jarvis_cli" \
+    && env -i PATH=/usr/local/bin:/usr/bin:/bin PIP_CONFIG_FILE=/dev/null \
+        python3 -I -m pip uninstall --yes --disable-pip-version-check pip \
+    && chmod -R a+rX,go-w /opt/tool
+COPY --from=harness /usr/local /opt/harness
+ENV PATH=/opt/harness/bin:${PATH} HOME=/tmp PYTHONDONTWRITEBYTECODE=1
+RUN python3 -I -c "import sys, ctypes, hashlib, json, subprocess, tomllib; assert sys.version_info[:2] == (3, 14) and sys.prefix == '/opt/harness', sys.version" \
+    && /usr/local/bin/python3 -I -c "import sys; assert sys.version_info[:2] == (3, 13) and sys.prefix == '/usr/local', sys.version"

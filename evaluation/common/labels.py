@@ -21,6 +21,9 @@ PROTECTED = (
     "evaluation/metrics.json",
     "evaluation/comparison/tools.toml",
     "evaluation/comparison/results/",
+    "evaluation/comparison/pyan-requirements.txt",
+    "evaluation/comparison/jarvis-requirements.txt",
+    "evaluation/container/Dockerfile.comparison",
     ".github/",
 )
 COUNTS = {

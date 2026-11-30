@@ -21,6 +21,7 @@ It never imports or executes the code it analyses. Keep it that way.
 | `evaluation/macro-benchmark/` | 60 real packages with hand-written ground truths and traces |
 | `evaluation/benchmark-rules.md` | The rules and procedures of both benchmarks' ground truths and of the draw of a batch |
 | `evaluation/comparison/` | Runs PyCG and the tools it is compared with on the evaluation's sets: the tools and their pins (`tools.toml`), the child script of each tool, the recorded results (`results/`) and their table (`evaluation/comparison/README.md`) |
+| `evaluation/container/Dockerfile.comparison` | The images of the comparison's tools that are not in this repository (pyan3, JARVIS): each build fetches its tool at the `pin` of `tools.toml` |
 | `tools/` | The repository's tools in Python, with their tests (`tools/tests/`) |
 
 ## Commands
@@ -180,6 +181,7 @@ make eval-tools TOOL=<tool> [TOOL_MEMORY_MIB=<MiB>]
                         # measure one tool of evaluation/comparison/tools.toml on both benchmarks
 make eval-tools-record  # write evaluation/comparison/results/ from the tools measured at this commit
 python -I evaluation/comparison/table.py   # the table of the recorded results, a row per tool
+make eval-tools-inputs  # build the images of the comparison's tools that run in an image of their own
 ```
 
 CI runs the pieces of these targets in separate jobs: `eval-measure-pr`
@@ -251,6 +253,9 @@ These paths define what PyCG is measured against and compared with:
 - `evaluation/metrics.json`
 - `evaluation/comparison/tools.toml`
 - `evaluation/comparison/results/`
+- `evaluation/comparison/pyan-requirements.txt`
+- `evaluation/comparison/jarvis-requirements.txt`
+- `evaluation/container/Dockerfile.comparison`
 - `.github/`
 
 Every agent follows these rules:

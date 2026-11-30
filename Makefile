@@ -74,6 +74,10 @@ need_tool = $(if $(TOOL_IMAGE),,$(error $@ needs TOOL=<tool of $(COMPARISON)/too
 tool_checkout = $(if $(filter repository,$(TOOL_SOURCE)),$(call rust_release,$(CURDIR)),\
 	$(if $(TOOL_COMMIT),git worktree add --detach $(TOOL_TREE) $(TOOL_COMMIT)))
 tool_checkout_remove = $(if $(TOOL_COMMIT),git worktree remove --force $(TOOL_TREE),true)
+TOOLS_IMAGES := evaluation/container/Dockerfile.comparison
+field_of_tool = $(shell python3 -I $(COMPARISON)/measure.py field $(1) $(2))
+tool_image_build = docker build --target $(1) -t $(call field_of_tool,$(1),image) \
+	--build-arg PIN=$(call field_of_tool,$(1),pin) -f $(TOOLS_IMAGES) $(COMPARISON)
 
 define gate
 $(base_metrics)
@@ -230,6 +234,11 @@ eval-tools-record: eval-inputs
 	$(SANDBOX) $(TOOLS_MEASURE) record $(TOOLS_RESULT) $(TOOLS_RESULT)-record
 	rm -rf $(COMPARISON)/results
 	cp -R $(TOOLS_RESULT)-record $(COMPARISON)/results
+
+.PHONY: eval-tools-inputs
+eval-tools-inputs:
+	$(call tool_image_build,pyan3)
+	$(call tool_image_build,jarvis)
 
 eval-changes:
 	$(need_base)

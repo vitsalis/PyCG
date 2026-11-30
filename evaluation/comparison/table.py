@@ -13,7 +13,8 @@ LINE_WIDTH = 80
 USAGE = """usage: python3 -I evaluation/comparison/table.py [RESULTS]
 
 Prints the table of the comparison, a row per tool, from the files that
-`make eval-tools-record` writes (default: evaluation/comparison/results)."""
+`make eval-tools-record` writes (default: evaluation/comparison/results),
+and after it the edges that the tools' child scripts dropped, if any."""
 
 
 class Results(NamedTuple):
@@ -156,6 +157,34 @@ def text(results):
     return "\n".join(lines)
 
 
+DROPPED_BENCHMARKS = ("micro", "macro")
+DROPPED_HEADINGS = ("Tool", "Benchmark", "Edges that its child script dropped", "Edges")
+
+
+def dropped(results):
+    rows = []
+    for tool in results.run["tools"]:
+        for benchmark in DROPPED_BENCHMARKS:
+            path = results.directory / tool / benchmark / "runs.json"
+            runs = json.loads(path.read_text(encoding="utf-8"))["runs"]
+            counts = {}
+            for record in runs.values():
+                for reason, count in record.get("dropped", {}).items():
+                    counts[reason] = counts.get(reason, 0) + count
+            rows += [
+                (f"`{tool}`", benchmark, reason, f"{count:,}")
+                for reason, count in sorted(counts.items())
+            ]
+    return rows
+
+
+def dropped_text(results):
+    lines = ["| " + " | ".join(DROPPED_HEADINGS) + " |"]
+    lines.append("|" + "---|" * len(DROPPED_HEADINGS))
+    lines += ["| " + " | ".join(row) + " |" for row in dropped(results)]
+    return "\n".join(lines)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) > 1 or argv[:1] in (["-h"], ["--help"]):
@@ -168,7 +197,10 @@ def main(argv=None):
             file=sys.stderr,
         )
         return 1
-    print(text(load(directory)))
+    results = load(directory)
+    print(text(results))
+    if dropped(results):
+        print("\n" + dropped_text(results))
     return 0
 
 
