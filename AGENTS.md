@@ -20,7 +20,7 @@ It never imports or executes the code it analyses. Keep it that way.
 | `evaluation/` | Measures PyCG: the runner, the scorer and their tests (`evaluation/README.md`) |
 | `evaluation/macro-benchmark/` | 60 real packages with hand-written ground truths and traces |
 | `evaluation/benchmark-rules.md` | The rules and procedures of both benchmarks' ground truths and of the draw of a batch |
-| `evaluation/comparison/` | Runs PyCG and the tools it is compared with on the evaluation's sets: the tools and their pins (`tools.toml`), the child script of each tool, the recorded results (`results/`) and their table (`evaluation/comparison/README.md`) |
+| `evaluation/comparison/` | Runs PyCG and the tools it is compared with on the evaluation's sets: the tools and their pins (`tools.toml`), the child script of each tool, the recorded results (`results/`) and their table (`evaluation/comparison/README.md`); `engines.py` puts the Rust engine next to the last Python engine |
 | `evaluation/container/Dockerfile.comparison` | The images of the comparison's tools that are not in this repository (pyan3, JARVIS): each build fetches its tool at the `pin` of `tools.toml` |
 | `evaluation/dypybench/` | The DyPyBench set: 47 projects of DyPyBench and its traces, pinned (`projects.toml`, `traces.toml`), and the mapping and counting of a tool's recall against the traces (`evaluation/dypybench/README.md`) |
 | `tools/` | The repository's tools in Python, with their tests (`tools/tests/`) |
@@ -181,6 +181,12 @@ python -I evaluation/common/loop.py compare OLD NEW   # what changed between two
 make eval-trace NAME=<project>   # record one project's trace, compared with the committed one
 make eval-tools TOOL=<tool> [TOOL_MEMORY_MIB=<MiB>]
                         # measure one tool of evaluation/comparison/tools.toml on both benchmarks
+make eval-tools-scale TOOL=<tool> NAME=<package> [TOOL_MEMORY_MIB=<MiB>]
+                        # measure one tool on one package of the scale set
+make eval-engines [NAME=<package>]
+                        # measure the Python and the Rust engine of the tag python-engine-final on
+                        # both benchmarks, or on one package of the scale set; their graphs must be identical
+make eval-engines-record   # write engines.json from them and from pycg of the comparison
 make eval-tools-record  # write evaluation/comparison/results/ from the tools measured at this commit
 python -I evaluation/comparison/table.py   # the table of the recorded results, a row per tool
 make eval-tools-inputs  # build the images of the comparison's tools that run in an image of their own
@@ -235,6 +241,21 @@ named projects. The inputs come from the build of the image
 `pycg-eval-dypybench` (`evaluation/container/Dockerfile.dypybench`), which
 `make eval-dypybench-inputs` copies out and links at
 `evaluation/dypybench/inputs`.
+
+`make eval-tools-scale` runs one tool on one package of the scale set in
+the same image and under the same limits, and writes
+`scale/<package>.record.json` beside the tool's other results: the
+outcome, the seconds, the peak MiB, and the SHA-256 and the number of
+edges of the graph. `make eval-engines` measures the Python and the Rust
+engine of the tag `python-engine-final` with the harness of that tag, in a
+worktree of it, one run at a time, and fails when their call graphs
+differ. `make eval-engines-record` writes `engines.json` from the two and
+from the results of `pycg` in the comparison (`make eval-tools TOOL=pycg`,
+`make eval-tools-scale TOOL=pycg NAME=<package>`) as the third engine,
+when the three are measured on the same items. `make eval-tools-record`
+records a tool only when it is measured on both benchmarks, on the
+DyPyBench set and on every package of the scale set, and only with
+`engines.json`.
 
 - **Third-party code is fetched and run only inside Docker.** The sources
   of the benchmarks come from the build of the inputs image

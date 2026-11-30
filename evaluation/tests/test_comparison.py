@@ -302,7 +302,24 @@ def counts(tp, fp, fn):
     return {"tool": tp + fp, "truth": tp + fn, "tp": tp, "fp": fp, "fn": fn}
 
 
-def measured(out, name, micro, macro, limits=LIMITS):
+SCALE_PACKAGES = ("big", "bigger")
+FINISHED = measure.scale.OUTCOME_FINISHED
+SCALE_FINISHED = {package: (FINISHED, 1.0, 10.0) for package in SCALE_PACKAGES}
+
+
+def scale_record(name, package, outcome, seconds, peak, limits):
+    return {
+        "package": package,
+        "tool": {"name": name, "harness": "c" * 40, "image_id": "sha256:1"},
+        "timeout": limits["timeout_seconds"],
+        "memory_cap_mib": limits["memory_mib"],
+        "outcome": outcome,
+        "seconds": seconds,
+        "peak_rss_mib": peak,
+    }
+
+
+def measured(out, name, micro, macro, limits=LIMITS, scale=SCALE_FINISHED):
     tool_dir = Path(out) / name
     (tool_dir / "micro" / "kind").mkdir(parents=True)
     (tool_dir / "macro").mkdir()
@@ -364,6 +381,11 @@ def measured(out, name, micro, macro, limits=LIMITS):
     (tool_dir / "dypybench").mkdir()
     (tool_dir / "dypybench" / "runs.json").write_text('{"runs": {}}')
     (tool_dir / "dypybench" / "recall.json").write_text(json.dumps(recall))
+    for package, measures in scale.items():
+        path = measure.scale.record_path(out, name, package)
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(scale_record(name, package, *measures, limits)))
+    (Path(out) / measure.ENGINES_RECORD).write_text('{"engines": {}}')
 
 
 def two_tools(out):
@@ -374,6 +396,10 @@ def two_tools(out):
         {
             "small": ("ok", 1.25, 100.4, (8, 2, 2), (3, 1, 0)),
             "large": ("ok", 30.0, 2000.0, (1, 0, 1), (1, 0, 3)),
+        },
+        scale={
+            "big": (FINISHED, 2.0, 100.4),
+            "bigger": (FINISHED, 60.0, 6000.0),
         },
     )
     measured(
@@ -388,6 +414,10 @@ def two_tools(out):
             "small": ("ok", 10.5, 300.0, (5, 5, 5), (1, 3, 2)),
             "large": ("memory", None, None, (0, 0, 2), (0, 0, 4)),
         },
+        scale={
+            "big": (FINISHED, 20.5, 300.0),
+            "bigger": ("timeout", None, 9000.0),
+        },
     )
     return measure.load_tools()
 
@@ -396,18 +426,20 @@ def test_the_record_holds_the_scores_the_macro_graphs_and_one_run_file(tmp_path)
     out, destination = tmp_path / "out", tmp_path / "record"
     tools = two_tools(out)
 
-    data = measure.record(out, destination, tools)
+    data = measure.record(out, destination, tools, SCALE_PACKAGES)
 
     recorded = sorted(
         path.relative_to(destination).as_posix() for path in destination.rglob("*.json")
     )
     assert recorded == [
+        "engines.json",
         "pycg-2021/dypybench/recall.json",
         "pycg-2021/dypybench/runs.json",
         "pycg-2021/macro/runs.json",
         "pycg-2021/macro/small.json",
         "pycg-2021/micro/runs.json",
         "pycg-2021/result.json",
+        "pycg-2021/scale.json",
         "pycg/dypybench/recall.json",
         "pycg/dypybench/runs.json",
         "pycg/macro/large.json",
@@ -415,8 +447,14 @@ def test_the_record_holds_the_scores_the_macro_graphs_and_one_run_file(tmp_path)
         "pycg/macro/small.json",
         "pycg/micro/runs.json",
         "pycg/result.json",
+        "pycg/scale.json",
         "run.json",
     ]
+    scale = json.loads((destination / "pycg-2021" / measure.SCALE_RECORD).read_text())
+    assert list(scale) == list(SCALE_PACKAGES)
+    assert scale["bigger"] == scale_record(
+        "pycg-2021", "bigger", "timeout", None, 9000.0, LIMITS
+    )
     assert data == json.loads((destination / measure.RECORD).read_text())
     assert data["harness"] == "c" * 40 and data["benchmark_sha256"] == "d" * 64
     assert data["limits"] == LIMITS
@@ -434,13 +472,13 @@ def test_the_record_holds_the_scores_the_macro_graphs_and_one_run_file(tmp_path)
 def test_a_record_replaces_an_earlier_record_and_nothing_else(tmp_path):
     out, destination = tmp_path / "out", tmp_path / "record"
     tools = two_tools(out)
-    measure.record(out, destination, tools)
+    measure.record(out, destination, tools, SCALE_PACKAGES)
     (destination / "left-over.json").write_text("{}")
-    measure.record(out, destination, tools)
+    measure.record(out, destination, tools, SCALE_PACKAGES)
     assert not (destination / "left-over.json").exists()
     (destination / measure.RECORD).unlink()
     with pytest.raises(measure.MeasureError, match="not an earlier record"):
-        measure.record(out, destination, tools)
+        measure.record(out, destination, tools, SCALE_PACKAGES)
 
 
 def test_tools_measured_under_different_limits_are_not_recorded_together(tmp_path):
@@ -451,17 +489,61 @@ def test_tools_measured_under_different_limits_are_not_recorded_together(tmp_pat
     stamp["limits"] = LIMITS | {"memory_mib": 5632}
     stamp_path.write_text(json.dumps(stamp))
     with pytest.raises(measure.MeasureError, match="pycg-2021: .* another limits"):
-        measure.record(out, tmp_path / "record", tools)
+        measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+
+
+def test_a_tool_is_recorded_only_with_every_package_of_the_scale_set(tmp_path):
+    out = tmp_path / "out"
+    tools = two_tools(out)
+    measure.scale.record_path(out, "pycg-2021", "bigger").unlink()
+    with pytest.raises(
+        measure.MeasureError,
+        match="pycg-2021 is not measured on bigger of the scale set: run "
+        "make eval-tools-scale TOOL=pycg-2021 NAME=bigger",
+    ):
+        measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+
+
+@pytest.mark.parametrize(
+    "measured_otherwise",
+    [
+        {"timeout": 60},
+        {"memory_cap_mib": 5632},
+        {"tool": {"harness": "e" * 40, "image_id": "sha256:1"}},
+        {"tool": {"harness": "c" * 40, "image_id": "sha256:2"}},
+    ],
+)
+def test_a_scale_record_of_another_commit_image_or_limits_is_not_recorded(
+    tmp_path, measured_otherwise
+):
+    out = tmp_path / "out"
+    tools = two_tools(out)
+    path = measure.scale.record_path(out, "pycg", "big")
+    path.write_text(json.dumps(json.loads(path.read_text()) | measured_otherwise))
+    with pytest.raises(
+        measure.MeasureError, match="pycg: big of the scale set and the benchmarks"
+    ):
+        measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+
+
+def test_the_tools_are_not_recorded_without_the_engines(tmp_path):
+    out = tmp_path / "out"
+    tools = two_tools(out)
+    (out / measure.ENGINES_RECORD).unlink()
+    with pytest.raises(measure.MeasureError, match="run make eval-engines-record"):
+        measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
 
 
 def test_nothing_measured_is_not_recorded(tmp_path):
     with pytest.raises(measure.MeasureError, match="no measured tool"):
-        measure.record(tmp_path, tmp_path / "record", measure.load_tools())
+        measure.record(
+            tmp_path, tmp_path / "record", measure.load_tools(), SCALE_PACKAGES
+        )
 
 
 def test_the_table_scores_each_tool_over_the_items_it_finished(tmp_path):
     out, destination = tmp_path / "out", tmp_path / "record"
-    measure.record(out, destination, two_tools(out))
+    measure.record(out, destination, two_tools(out), SCALE_PACKAGES)
 
     text = table.text(table.load(destination))
 
@@ -474,26 +556,29 @@ def test_the_table_scores_each_tool_over_the_items_it_finished(tmp_path):
     assert "its precision and recall are over those alone" in caption
     assert "the mean over the 1 packages of the macro-benchmark that every" in caption
     assert "DyPyBench: the projects of the DyPyBench set that the tool" in caption
+    assert "the mean over the 1 packages that every tool of the table" in caption
     assert text.split("\n\n")[1].splitlines() == [
         "| Tool | Micro finished | Micro P | Micro R | Macro finished | Inside P "
         "| Inside R | Outside P | Outside R | Seconds | Peak MiB "
+        "| Large finished | Large seconds | Large peak MiB "
         "| DyPyBench finished | DyPyBench inside R | DyPyBench all R |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         "| `pycg` | 2 of 3 | 0.889 | 1.000 | 2 of 2 | 0.818 | 0.750 | 0.800 | 0.571 "
-        "| 1.25 | 100 | 1 of 2 | 0.250 | 0.500 |",
+        "| 1.25 | 100 | 2 of 2 | 2.00 | 100 | 1 of 2 | 0.250 | 0.500 |",
         "| `pycg-2021` | 2 of 3 | 0.500 | 0.476 | 1 of 2 | 0.500 | 0.500 | 0.250 "
-        "| 0.333 | 10.50 | 300 | 1 of 2 | 0.250 | 0.500 |",
+        "| 0.333 | 10.50 | 300 | 1 of 2 | 20.50 | 300 | 1 of 2 | 0.250 | 0.500 |",
     ]
 
 
 def test_a_tool_that_finishes_nothing_has_no_precision_and_no_recall(tmp_path):
     out, destination = tmp_path / "out", tmp_path / "record"
-    measured(out, "pycg", {"kind/a": ("crash", 0, 0, 4)}, {})
-    measure.record(out, destination, measure.load_tools())
+    crashed = {package: ("crash", 0.1, 10.0) for package in SCALE_PACKAGES}
+    measured(out, "pycg", {"kind/a": ("crash", 0, 0, 4)}, {}, scale=crashed)
+    measure.record(out, destination, measure.load_tools(), SCALE_PACKAGES)
     rows = table.text(table.load(destination)).splitlines()
     assert rows[-1] == (
         "| `pycg` | 0 of 1 | - | - | 0 of 0 | - | - | - | - | - | - "
-        "| 1 of 2 | 0.250 | 0.500 |"
+        "| 0 of 2 | - | - | 1 of 2 | 0.250 | 0.500 |"
     )
 
 
@@ -501,13 +586,34 @@ def test_a_record_whose_finished_counts_are_not_those_of_its_scores_is_invalid(
     tmp_path,
 ):
     out, destination = tmp_path / "out", tmp_path / "record"
-    measure.record(out, destination, two_tools(out))
+    measure.record(out, destination, two_tools(out), SCALE_PACKAGES)
     run_path = destination / measure.RECORD
     data = json.loads(run_path.read_text())
     data["tools"]["pycg-2021"]["finished"]["macro"] = [2, 2]
     run_path.write_text(json.dumps(data))
     with pytest.raises(AssertionError, match="pycg-2021"):
         table.load(destination)
+
+
+@pytest.mark.parametrize(
+    "measured_otherwise",
+    [
+        {"timeout": 60},
+        {"memory_cap_mib": 5632},
+        {"tool": {"image_id": "sha256:2"}},
+    ],
+)
+def test_a_record_whose_scale_runs_are_of_another_image_or_limits_is_invalid(
+    tmp_path, measured_otherwise
+):
+    out, destination = tmp_path / "out", tmp_path / "record"
+    measure.record(out, destination, two_tools(out), SCALE_PACKAGES)
+    scale_path = destination / "pycg-2021" / measure.SCALE_RECORD
+    data = json.loads(scale_path.read_text())
+    data["bigger"] |= measured_otherwise
+    scale_path.write_text(json.dumps(data))
+    with pytest.raises(AssertionError, match="pycg-2021.*bigger"):
+        table.text(table.load(destination))
 
 
 def test_the_table_of_a_directory_without_a_record_is_an_error(tmp_path, capsys):

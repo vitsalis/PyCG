@@ -40,7 +40,8 @@ macro-benchmark has 60 real packages with hand-written call graphs. The last
 row leaves out einops, fabric and jsonpickle, whose call graphs are lower
 bounds at some call sites into outside code.
 
-On 20 large packages PyCG finishes 19, each in under 4 minutes.
+On 20 large packages PyCG finishes all 20, each in under 2 minutes and
+6 GiB.
 
 [evaluation/](evaluation/README.md) describes the sets and how they were
 built.
@@ -60,7 +61,9 @@ or from a checkout of it:
 cargo install --path crates/pycg --locked
 ```
 
-Releases come later. The package `pycg` on PyPI is the 2021 version.
+Releases of this program come later. The package `pycg` on PyPI is 1.0.0,
+the final release of the Python engine, published from the tag
+`python-engine-1.0.0`; the Rust engine is not on PyPI.
 
 ## Usage
 
@@ -105,8 +108,8 @@ of its sites.
 The first version of PyCG is described in the
 [ICSE 2021 paper](https://arxiv.org/pdf/2103.00587.pdf). The repository was
 archived in November 2023; development restarted in 2026 with a redesigned
-analysis for Python 3.12 and later, and the 2021 analysis is the tag
-`baseline-original-engine`.
+analysis for Python 3.12 and later, and the 2021 analysis, ported to those
+versions of Python, is commit `046479e`.
 
 You can cite PyCG as follows.
 Vitalis Salis, Thodoris Sotiropoulos, Panos Louridas, Diomidis Spinellis and

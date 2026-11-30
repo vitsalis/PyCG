@@ -80,6 +80,13 @@ TOOLS_IMAGES := evaluation/container/Dockerfile.comparison
 field_of_tool = $(shell python3 -I $(COMPARISON)/measure.py field $(1) $(2))
 tool_image_build = docker build --target $(1) -t $(call field_of_tool,$(1),image) \
 	--build-arg PIN=$(call field_of_tool,$(1),pin) -f $(TOOLS_IMAGES) $(COMPARISON)
+ENGINES_TAG := python-engine-final
+ENGINES_COMMIT = $(shell git rev-parse --short=10 $(ENGINES_TAG)^{commit})
+ENGINES_TREE = $(EVAL_OUT)/tree-$(ENGINES_COMMIT)
+ENGINES_PYTHON = $(EVAL_OUT)/pycg-$(ENGINES_COMMIT) $(EVAL_OUT)/scale-$(ENGINES_COMMIT)
+ENGINES_RUST = $(EVAL_OUT)/rust-$(ENGINES_COMMIT) $(EVAL_OUT)/scale-rust-$(ENGINES_COMMIT)
+ENGINES = $(SANDBOX) $(CURDIR)/$(COMPARISON)/engines.py \
+	--python $(ENGINES_PYTHON) --rust $(ENGINES_RUST)
 
 define gate
 $(base_metrics)
@@ -107,6 +114,14 @@ $(MAKE) --no-print-directory -C $(BASE_TREE) eval-scale BASE= NAME=$(NAME) \
 git worktree remove --force $(BASE_TREE)
 endef
 
+define measure_engines
+git worktree add --detach $(ENGINES_TREE) $(ENGINES_TAG)
+$(MAKE) --no-print-directory -C $(ENGINES_TREE) $(1) BASE= EVAL_OUT=$(EVAL_OUT) \
+	EVAL_JOBS=1 SCALE_MEMORY_MIB=$(TOOL_MEMORY_MIB) \
+	|| (git worktree remove --force $(ENGINES_TREE) && false)
+git worktree remove --force $(ENGINES_TREE)
+endef
+
 define compare
 $(LOOP) compare $(BASE_RESULT) $(RESULT) > $(RESULT)-changes.txt
 $(base_metrics)
@@ -116,7 +131,8 @@ endef
 
 .PHONY: setup test test-rust test-python lint check format eval-inputs eval-inputs-build eval \
 	eval-record eval-diff eval-measure-pr eval-measure-base eval-gate eval-report eval-compare \
-	eval-labels eval-changes eval-scale eval-tools eval-tools-record eval-trace \
+	eval-labels eval-changes eval-scale eval-tools eval-tools-scale eval-engines \
+	eval-engines-record eval-tools-record eval-trace \
 	eval-dypybench-inputs eval-tools-dypybench
 
 setup:
@@ -232,6 +248,23 @@ eval-tools: eval-inputs
 		--image-id $$(docker image inspect --format '{{.Id}}' $(TOOL_IMAGE)) \
 		|| ($(tool_checkout_remove) && false)
 	$(tool_checkout_remove)
+
+eval-tools-scale: eval-inputs
+	$(need_tool)
+	$(need_name)
+	$(tool_checkout)
+	$(TOOL_SANDBOX) $(TOOLS_MEASURE) scale $(TOOL) --checkout $(TOOL_CHECKOUT) \
+		--package $(NAME) --out $(TOOLS_RESULT) --memory-mib $(TOOL_MEMORY_MIB) \
+		--image-id $$(docker image inspect --format '{{.Id}}' $(TOOL_IMAGE)) \
+		|| ($(tool_checkout_remove) && false)
+	$(tool_checkout_remove)
+
+eval-engines: eval-inputs
+	$(call measure_engines,$(if $(NAME),eval-scale eval-scale-rust NAME=$(NAME),eval-rust))
+	$(ENGINES)
+
+eval-engines-record: eval-inputs
+	$(ENGINES) --now $(TOOLS_RESULT)/pycg --write $(TOOLS_RESULT)/engines.json
 
 eval-tools-record: eval-inputs
 	$(SANDBOX) $(TOOLS_MEASURE) record $(TOOLS_RESULT) $(TOOLS_RESULT)-record
