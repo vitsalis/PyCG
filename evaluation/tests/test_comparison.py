@@ -460,6 +460,7 @@ def test_the_record_holds_the_scores_the_macro_graphs_and_one_run_file(tmp_path)
     assert data["limits"] == LIMITS
     here = run.git_version(run.REPOSITORY)
     assert data["recorder"] == {"commit": here["commit"], "dirty": here["dirty"]}
+    assert data["converter"] == data["harness"]
     assert list(data["tools"]) == ["pycg", "pycg-2021"]
     assert data["tools"]["pycg-2021"] == {
         "pin": "pin of pycg-2021",
@@ -549,6 +550,23 @@ def test_a_record_names_the_commit_that_measured_and_the_one_that_records(
     monkeypatch.setattr(run, "git_version", lambda path: later | {"commit": None})
     with pytest.raises(measure.MeasureError, match="is not a git checkout"):
         measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+
+
+def converted_by(out, name, commit):
+    stamp_path = out / name / measure.STAMP
+    stamp = json.loads(stamp_path.read_text())
+    stamp_path.write_text(json.dumps(stamp | {measure.CONVERTER: commit}))
+
+
+def test_a_record_names_the_commit_whose_rules_converted_the_graphs(tmp_path):
+    out = tmp_path / "out"
+    tools = two_tools(out)
+    converted_by(out, "pycg", "e" * 40)
+    with pytest.raises(measure.MeasureError, match="pycg-2021: .* another converter"):
+        measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+    converted_by(out, "pycg-2021", "e" * 40)
+    data = measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+    assert (data["harness"], data["converter"]) == ("c" * 40, "e" * 40)
 
 
 def test_nothing_measured_is_not_recorded(tmp_path):

@@ -72,6 +72,7 @@ TOOL_CONTAINER_MIB = $(shell python3 -I evaluation/scale/measure.py container-mi
 TOOL_SANDBOX = $(call sandbox,$(TOOL_CONTAINER_MIB)m,$(TOOL_IMAGE))
 TOOLS_MEASURE = $(CURDIR)/$(COMPARISON)/measure.py
 TOOLS_RESULT = $(EVAL_OUT)/tools-$(COMMIT)
+TOOLS_CONVERTED = $(TOOLS_RESULT)-converted-$(COMMIT)
 need_tool = $(if $(TOOL_IMAGE),,$(error $@ needs TOOL=<tool of $(COMPARISON)/tools.toml>))
 tool_checkout = $(if $(filter repository,$(TOOL_SOURCE)),$(call rust_release,$(CURDIR)),\
 	$(if $(TOOL_COMMIT),git worktree add --detach $(TOOL_TREE) $(TOOL_COMMIT)))
@@ -132,7 +133,7 @@ endef
 .PHONY: setup test test-rust test-python lint check format eval-inputs eval-inputs-build eval \
 	eval-record eval-diff eval-measure-pr eval-measure-base eval-gate eval-report eval-compare \
 	eval-labels changes eval-scale eval-tools eval-tools-scale eval-engines \
-	eval-engines-record eval-tools-record eval-trace \
+	eval-engines-record eval-tools-convert eval-tools-record eval-trace \
 	eval-dypybench-inputs eval-tools-dypybench
 
 setup:
@@ -265,6 +266,9 @@ eval-engines: eval-inputs
 
 eval-engines-record: eval-inputs
 	$(ENGINES) --now $(TOOLS_RESULT)/pycg --write $(TOOLS_RESULT)/engines.json
+
+eval-tools-convert: eval-dypybench-inputs
+	$(SANDBOX) $(CURDIR)/$(COMPARISON)/convert.py $(TOOLS_RESULT) $(TOOLS_CONVERTED)
 
 eval-tools-record: eval-inputs
 	$(SANDBOX) $(TOOLS_MEASURE) record $(TOOLS_RESULT) $(TOOLS_RESULT)-record

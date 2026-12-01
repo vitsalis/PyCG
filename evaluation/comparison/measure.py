@@ -31,6 +31,7 @@ STAMP = "tool.json"
 RECORD = "run.json"
 SCALE_RECORD = "scale.json"
 ENGINES_RECORD = "engines.json"
+CONVERTER = "converter"
 RECORDED_PATTERNS = (
     "result.json",
     "micro/runs.json",
@@ -66,8 +67,11 @@ from the tools measured in OUT: of each its result.json, the runs.json of
 both benchmarks, its macro-benchmark graphs and scale.json (its records of
 the scale set, by package), then one run.json for all and engines.json
 (evaluation/comparison/engines.py). run.json names the commit whose harness
-measured the tools, `harness`, and the commit of the checkout that writes
-the record, `recorder`: OUT may hold what an earlier commit measured."""
+measured the tools, `harness`, the commit whose rules the tools' graphs
+follow, `converter` (the harness, unless convert.py applied the rules of a
+later commit to the measured graphs), and the commit of the checkout that
+writes the record, `recorder`: OUT may hold what an earlier commit
+measured."""
 
 
 def load(name, path):
@@ -329,7 +333,9 @@ def record(out, destination, tools, scale_packages):
     if not stamps:
         raise MeasureError(f"{out} has no measured tool: run make eval-tools TOOL=")
     first = next(iter(stamps.values()))
-    for key in SAME_FOR_EVERY_TOOL:
+    for stamp in stamps.values():
+        stamp.setdefault(CONVERTER, stamp["harness"])
+    for key in (*SAME_FOR_EVERY_TOOL, CONVERTER):
         differing = [name for name, stamp in stamps.items() if stamp[key] != first[key]]
         if differing:
             raise MeasureError(
@@ -364,7 +370,7 @@ def record(out, destination, tools, scale_packages):
         text = json.dumps(scale_by_tool[name], indent=1) + "\n"
         (destination / name / SCALE_RECORD).write_text(text, encoding="utf-8")
     shutil.copyfile(engines, destination / ENGINES_RECORD)
-    data = {key: first[key] for key in SAME_FOR_EVERY_TOOL}
+    data = {key: first[key] for key in (*SAME_FOR_EVERY_TOOL, CONVERTER)}
     data["recorder"] = {key: recorder[key] for key in ("commit", "dirty")}
     data["tools"] = {
         name: {key: stamp[key] for key in OF_EACH_TOOL}

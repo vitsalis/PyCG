@@ -166,6 +166,14 @@ analysed files as a callee: for a call of a class it names the `__init__`
 that runs. These edges are dropped for both tools. Kept, each would count
 against the tool's precision, so the choice favours the two tools.
 
+An import is not a call either: by the benchmarks' rule an import adds no
+edge. JARVIS writes an edge from a module to each module that it imports.
+So for every tool that runs through a child script (`pycg-2021`, `pyan3`,
+`jarvis`), an edge whose callee is a module of the analysed files, and not
+also the name of a function of them, is dropped and counted, as `the
+callee is a module of the files`. PyCG 2021 writes no such edge, and
+pyan3's are already dropped as not code.
+
 ## pyan3
 
 pyan3 reads only the files it is given and follows no import. It gets every
@@ -215,7 +223,8 @@ which are the benchmark's but for the builtin types:
 | `<map>.m`; a bare `<map>` (JARVIS's name for a dict) | `<builtin>.dict.m`; `<builtin>.dict` | `renamed` |
 | A name that still holds a marker of the tool (`<RETURN>`, `<**INVALID**>`, a builtin type that is not the first part) | Kept as written. It matches no name of a ground truth, so its edge counts against JARVIS's precision | `unmapped` |
 | An edge to a class of the files that is not also the name of a function or a module. JARVIS links the scope that defines a class to the class (`main` to `main.A` for a `class A` of `main.py`) | Dropped, as pyan3's edges to classes are (above) | `dropped`, class `the callee is a class of the files` |
-| Every other name: a module, `pkg.mod.Class.method`, a lambda `<lambdaN>`, `<builtin>.name` | Kept as written | |
+| An edge to a module of the files that is not also the name of a function. JARVIS links a module to each module that it imports (`main` to `to_import` for an `import to_import` of `main.py`) | Dropped, by the rule for every tool (above) | `dropped`, class `the callee is a module of the files` |
+| Every other name: `pkg.mod.Class.method`, a lambda `<lambdaN>`, `<builtin>.name` | Kept as written | |
 
 Without `--decy` JARVIS reads no code outside the package. Its output still
 names callees outside it: the builtins, and what a module imports and calls

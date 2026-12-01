@@ -187,6 +187,8 @@ make eval-engines [NAME=<package>]
                         # measure the Python and the Rust engine of the tag python-engine-final on
                         # both benchmarks, or on one package of the scale set; their graphs must be identical
 make eval-engines-record   # write engines.json from them and from pycg of the comparison
+make eval-tools-convert TOOLS_RESULT=<directory>
+                        # apply this commit's rules for the tools' graphs to measured results, score again
 make eval-tools-record  # write evaluation/comparison/results/ from the tools measured at this commit
 python -I evaluation/comparison/table.py   # the table of the recorded results, a row per tool
 make eval-tools-inputs  # build the images of the comparison's tools that run in an image of their own
@@ -261,6 +263,16 @@ the commit that is checked out; to record what an earlier commit measured,
 give both `TOOLS_RESULT=$EVAL_OUT/tools-<that commit>`. `run.json` names
 the commit that measured (`harness`) and the commit that recorded
 (`recorder`).
+
+A rule of the child scripts that changes after a measurement is applied
+to the measured graphs without a run: `make eval-tools-convert` writes a
+copy of `TOOLS_RESULT` beside it (`-converted-<commit>`) in which the
+graphs of the tools that have a child script lose the edges that
+`comparison/child.py` drops, their records count those edges, and every
+tool is scored again by the unchanged scorer. Status, time and peak memory
+stay as measured. `make eval-tools-record TOOLS_RESULT=<the copy>` records
+it, and `run.json` names the commit whose rules the graphs follow
+(`converter`).
 
 - **Third-party code is fetched and run only inside Docker.** The sources
   of the benchmarks come from the build of the inputs image
