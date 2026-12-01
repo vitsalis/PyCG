@@ -1,0 +1,851 @@
+{
+ "<builtin>.NotImplementedError": [],
+ "<builtin>.RuntimeError": [],
+ "<builtin>.SystemExit": [],
+ "<builtin>.ValueError": [],
+ "<builtin>.all": [],
+ "<builtin>.any": [],
+ "<builtin>.dict.get": [],
+ "<builtin>.dir": [],
+ "<builtin>.enumerate": [],
+ "<builtin>.frozenset": [],
+ "<builtin>.getattr": [],
+ "<builtin>.hasattr": [],
+ "<builtin>.hash": [],
+ "<builtin>.id": [],
+ "<builtin>.int": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.len": [],
+ "<builtin>.list": [],
+ "<builtin>.max": [],
+ "<builtin>.next": [],
+ "<builtin>.open": [],
+ "<builtin>.property": [],
+ "<builtin>.range": [],
+ "<builtin>.reversed": [],
+ "<builtin>.set": [],
+ "<builtin>.sorted": [],
+ "<builtin>.str": [],
+ "<builtin>.str.endswith": [],
+ "<builtin>.str.format": [],
+ "<builtin>.str.join": [],
+ "<builtin>.super": [],
+ "<builtin>.tuple": [],
+ "<builtin>.type": [],
+ "<builtin>.zip": [],
+ "append": [],
+ "pop": [],
+ "pyflakes": [],
+ "pyflakes.__main__": [
+  "pyflakes.api",
+  "pyflakes.api.main"
+ ],
+ "pyflakes.api": [
+  "pyflakes",
+  "pyflakes.checker",
+  "pyflakes.reporter"
+ ],
+ "pyflakes.api._exitOnSignal": [
+  "<builtin>.getattr"
+ ],
+ "pyflakes.api._get_version": [],
+ "pyflakes.api.check": [
+  "<builtin>.len",
+  "pyflakes.checker.Checker.__init__",
+  "pyflakes.reporter.Reporter.flake",
+  "pyflakes.reporter.Reporter.syntaxError",
+  "pyflakes.reporter.Reporter.unexpectedError",
+  "pyflakes.reporter._makeDefaultReporter",
+  "sort"
+ ],
+ "pyflakes.api.checkPath": [
+  "<builtin>.open",
+  "pyflakes.api.check",
+  "pyflakes.reporter.Reporter.unexpectedError",
+  "pyflakes.reporter._makeDefaultReporter"
+ ],
+ "pyflakes.api.checkRecursive": [
+  "pyflakes.api.checkPath",
+  "pyflakes.api.iterSourceCode"
+ ],
+ "pyflakes.api.isPythonFile": [
+  "<builtin>.open"
+ ],
+ "pyflakes.api.iterSourceCode": [
+  "pyflakes.api.isPythonFile"
+ ],
+ "pyflakes.api.main": [
+  "<builtin>.SystemExit",
+  "pyflakes.api._exitOnSignal",
+  "pyflakes.api._get_version",
+  "pyflakes.api.check",
+  "pyflakes.api.checkRecursive",
+  "pyflakes.reporter._makeDefaultReporter"
+ ],
+ "pyflakes.checker": [
+  "<builtin>.dir",
+  "<builtin>.frozenset",
+  "<builtin>.hasattr",
+  "pyflakes.messages"
+ ],
+ "pyflakes.checker.Annotation": [],
+ "pyflakes.checker.Annotation.redefines": [],
+ "pyflakes.checker.AnnotationState": [],
+ "pyflakes.checker.Argument": [],
+ "pyflakes.checker.Assignment": [],
+ "pyflakes.checker.Binding": [],
+ "pyflakes.checker.Binding.__init__": [],
+ "pyflakes.checker.Binding.__repr__": [
+  "<builtin>.str.format"
+ ],
+ "pyflakes.checker.Binding.redefines": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.Builtin": [],
+ "pyflakes.checker.Builtin.__init__": [
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.Builtin.__repr__": [
+  "<builtin>.id"
+ ],
+ "pyflakes.checker.Checker": [
+  "<builtin>.property",
+  "pyflakes.checker.in_annotation",
+  "pyflakes.checker.in_string_annotation"
+ ],
+ "pyflakes.checker.Checker.ANNASSIGN": [
+  "pyflakes.checker.Checker._enter_annotation",
+  "pyflakes.checker.Checker.handleAnnotation",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker._is_typing"
+ ],
+ "pyflakes.checker.Checker.ARG": [
+  "pyflakes.checker.Checker.addBinding"
+ ],
+ "pyflakes.checker.Checker.ARGUMENTS": [
+  "pyflakes.checker.Checker.handleChildren"
+ ],
+ "pyflakes.checker.Checker.ASSERT": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.ASSIGN": [
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.handleNode"
+ ],
+ "pyflakes.checker.Checker.AUGASSIGN": [
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.handleNodeLoad"
+ ],
+ "pyflakes.checker.Checker.BINOP": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker._handle_percent_format",
+  "pyflakes.checker.Checker.handleChildren"
+ ],
+ "pyflakes.checker.Checker.CALL": [
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "pyflakes.checker.Checker.CALL._annotation",
+  "pyflakes.checker.Checker.CALL._annotations",
+  "pyflakes.checker.Checker.CALL._non_annotation",
+  "pyflakes.checker.Checker.CALL._non_annotations",
+  "pyflakes.checker.Checker._handle_string_dot_format",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker._is_typing",
+  "pyflakes.checker.iter_dict_children"
+ ],
+ "pyflakes.checker.Checker.CALL._annotation": [
+  "pyflakes.checker.Checker._enter_annotation"
+ ],
+ "pyflakes.checker.Checker.CALL._annotations": [
+  "pyflakes.checker.Checker.CALL._annotation"
+ ],
+ "pyflakes.checker.Checker.CALL._non_annotation": [
+  "pyflakes.checker.Checker._enter_annotation"
+ ],
+ "pyflakes.checker.Checker.CALL._non_annotations": [
+  "pyflakes.checker.Checker.CALL._non_annotation"
+ ],
+ "pyflakes.checker.Checker.CLASSDEF": [
+  "pyflakes.checker.Checker._type_param_scope",
+  "pyflakes.checker.Checker.addBinding",
+  "pyflakes.checker.Checker.handleNode"
+ ],
+ "pyflakes.checker.Checker.COMPARE": [
+  "<builtin>.isinstance",
+  "<builtin>.zip",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker._is_const_non_singleton"
+ ],
+ "pyflakes.checker.Checker.CONSTANT": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.deferFunction"
+ ],
+ "pyflakes.checker.Checker.CONTINUE": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.DICT": [
+  "<builtin>.any",
+  "<builtin>.enumerate",
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.convert_to_value",
+  "pyflakes.checker.iter_dict_children"
+ ],
+ "pyflakes.checker.Checker.EXCEPTHANDLER": [
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.handleNodeStore"
+ ],
+ "pyflakes.checker.Checker.FOR": [
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.handleNode"
+ ],
+ "pyflakes.checker.Checker.FUNCTIONDEF": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker._in_doctest",
+  "pyflakes.checker.Checker._type_param_scope",
+  "pyflakes.checker.Checker.addBinding",
+  "pyflakes.checker.Checker.deferFunction",
+  "pyflakes.checker.Checker.handleNode"
+ ],
+ "pyflakes.checker.Checker.GENERATOREXP": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.in_scope"
+ ],
+ "pyflakes.checker.Checker.GLOBAL": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker._in_doctest"
+ ],
+ "pyflakes.checker.Checker.IF": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.IMPORT": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker._in_try",
+  "pyflakes.checker.Checker.addBinding",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.Importation.__init__",
+  "pyflakes.checker.SubmoduleImportation.__init__"
+ ],
+ "pyflakes.checker.Checker.IMPORTFROM": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker._in_try",
+  "pyflakes.checker.Checker.addBinding",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.FutureImportation.__init__",
+  "pyflakes.checker.ImportationFrom.__init__",
+  "pyflakes.checker.StarImportation.__init__"
+ ],
+ "pyflakes.checker.Checker.JOINEDSTR": [
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.LAMBDA": [
+  "<builtin>.enumerate",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.set",
+  "append",
+  "pyflakes.checker.Checker.deferFunction",
+  "pyflakes.checker.Checker.handleAnnotation",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.NAME": [
+  "<builtin>.RuntimeError",
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.getParent",
+  "pyflakes.checker.Checker.handleNodeDelete",
+  "pyflakes.checker.Checker.handleNodeLoad",
+  "pyflakes.checker.Checker.handleNodeStore"
+ ],
+ "pyflakes.checker.Checker.RAISE": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.is_notimplemented_name_node"
+ ],
+ "pyflakes.checker.Checker.RETURN": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.SUBSCRIPT": [
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "pyflakes.checker.Checker._enter_annotation",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker._is_any_typing_member",
+  "pyflakes.checker._is_name_or_attr"
+ ],
+ "pyflakes.checker.Checker.TEMPLATESTR": [
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.TRY": [
+  "<builtin>.enumerate",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "append",
+  "pop",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.TUPLE": [
+  "<builtin>.enumerate",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.TYPEALIAS": [
+  "pyflakes.checker.Checker._type_param_scope",
+  "pyflakes.checker.Checker.handleNode"
+ ],
+ "pyflakes.checker.Checker.TYPEVAR": [
+  "pyflakes.checker.Checker.handleNodeStore",
+  "pyflakes.checker.Checker.handle_annotation_always_deferred"
+ ],
+ "pyflakes.checker.Checker.YIELD": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.__init__": [
+  "<builtin>.type",
+  "pyflakes.checker.Checker.checkDeadScopes",
+  "pyflakes.checker.Checker.in_scope",
+  "pyflakes.checker._custom_builtins"
+ ],
+ "pyflakes.checker.Checker._enter_annotation": [],
+ "pyflakes.checker.Checker._handle_percent_format": [
+  "<builtin>.all",
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.set",
+  "<builtin>.sorted",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.parse_percent_format"
+ ],
+ "pyflakes.checker.Checker._handle_string_dot_format": [
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.range",
+  "<builtin>.set",
+  "<builtin>.sorted",
+  "<builtin>.str",
+  "<builtin>.tuple",
+  "pyflakes.checker.Checker._handle_string_dot_format._add_key",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker._handle_string_dot_format._add_key": [
+  "<builtin>.int",
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker._in_doctest": [
+  "<builtin>.isinstance",
+  "<builtin>.len"
+ ],
+ "pyflakes.checker.Checker._in_try": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.getParent"
+ ],
+ "pyflakes.checker.Checker._match_target": [
+  "pyflakes.checker.Checker.handleChildren",
+  "pyflakes.checker.Checker.handleNodeStore"
+ ],
+ "pyflakes.checker.Checker._type_param_scope": [
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.in_scope"
+ ],
+ "pyflakes.checker.Checker._unknown_handler": [
+  "<builtin>.NotImplementedError",
+  "<builtin>.type",
+  "pyflakes.checker.Checker.handleChildren"
+ ],
+ "pyflakes.checker.Checker.addBinding": [
+  "<builtin>.isinstance",
+  "<builtin>.next",
+  "<builtin>.reversed",
+  "pyflakes.checker.Annotation.redefines",
+  "pyflakes.checker.Binding.redefines",
+  "pyflakes.checker.Checker.differentForks",
+  "pyflakes.checker.Checker.getParent",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.Definition.redefines",
+  "pyflakes.checker.Importation.redefines",
+  "pyflakes.checker.SubmoduleImportation.redefines",
+  "pyflakes.checker.is_typing_overload"
+ ],
+ "pyflakes.checker.Checker.annotationsFutureEnabled": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.Checker.checkDeadScopes": [
+  "<builtin>.isinstance",
+  "<builtin>.set",
+  "<builtin>.sorted",
+  "<builtin>.str.join",
+  "append",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.deferFunction": [],
+ "pyflakes.checker.Checker.descendantOf": [
+  "pyflakes.checker.Checker.getCommonAncestor"
+ ],
+ "pyflakes.checker.Checker.differentForks": [
+  "pyflakes.checker.Checker.descendantOf",
+  "pyflakes.checker.Checker.getCommonAncestor",
+  "pyflakes.checker.getAlternatives"
+ ],
+ "pyflakes.checker.Checker.futuresAllowed": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.Checker.getCommonAncestor": [
+  "pyflakes.checker.Checker.getCommonAncestor"
+ ],
+ "pyflakes.checker.Checker.getDocstring": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.Checker.getNodeHandler": [
+  "<builtin>.getattr"
+ ],
+ "pyflakes.checker.Checker.getParent": [
+  "<builtin>.hasattr"
+ ],
+ "pyflakes.checker.Checker.handleAnnotation": [
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.handle_annotation_always_deferred"
+ ],
+ "pyflakes.checker.Checker.handleChildren": [
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.iter_child_nodes"
+ ],
+ "pyflakes.checker.Checker.handleDoctests": [
+  "pyflakes.checker.Checker.getDocstring",
+  "pyflakes.checker.Checker.in_scope",
+  "pyflakes.checker._doctest_parser"
+ ],
+ "pyflakes.checker.Checker.handleNode": [
+  "<builtin>.getattr",
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.getNodeHandler",
+  "pyflakes.checker.Checker.isDocstring"
+ ],
+ "pyflakes.checker.Checker.handleNodeDelete": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Checker.handleNodeDelete.on_conditional_branch",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.handleNodeDelete.on_conditional_branch": [
+  "<builtin>.dict.get",
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.Checker.handleNodeLoad": [
+  "<builtin>.isinstance",
+  "<builtin>.reversed",
+  "<builtin>.sorted",
+  "append",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.getNodeName"
+ ],
+ "pyflakes.checker.Checker.handleNodeStore": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.Binding.__init__",
+  "pyflakes.checker.Checker.addBinding",
+  "pyflakes.checker.Checker.getParent",
+  "pyflakes.checker.Checker.isLiteralTupleUnpacking",
+  "pyflakes.checker.Checker.report",
+  "pyflakes.checker.ExportBinding.__init__",
+  "pyflakes.checker.getNodeName"
+ ],
+ "pyflakes.checker.Checker.handleStringAnnotation": [
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "pyflakes.checker.Checker.handleNode",
+  "pyflakes.checker.Checker.report"
+ ],
+ "pyflakes.checker.Checker.handle_annotation_always_deferred": [
+  "pyflakes.checker.Checker.deferFunction",
+  "pyflakes.checker.in_annotation"
+ ],
+ "pyflakes.checker.Checker.in_scope": [
+  "append",
+  "pyflakes.checker.ClassScope.__init__",
+  "pyflakes.checker.FunctionScope.__init__"
+ ],
+ "pyflakes.checker.Checker.isDocstring": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.Checker.isLiteralTupleUnpacking": [
+  "<builtin>.hasattr",
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.Checker.report": [
+  "append",
+  "pyflakes.messages.ImportStarUsage.__init__",
+  "pyflakes.messages.RedefinedWhileUnused.__init__",
+  "pyflakes.messages.UndefinedExport.__init__",
+  "pyflakes.messages.UnusedAnnotation.__init__",
+  "pyflakes.messages.UnusedImport.__init__",
+  "pyflakes.messages.UnusedIndirectAssignment.__init__",
+  "pyflakes.messages.UnusedVariable.__init__"
+ ],
+ "pyflakes.checker.ClassDefinition": [],
+ "pyflakes.checker.ClassScope": [],
+ "pyflakes.checker.ClassScope.__init__": [
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.ComprehensionScope": [],
+ "pyflakes.checker.Definition": [],
+ "pyflakes.checker.Definition.redefines": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.DetectClassScopedMagic": [
+  "<builtin>.dir"
+ ],
+ "pyflakes.checker.DoctestScope": [],
+ "pyflakes.checker.ExportBinding": [],
+ "pyflakes.checker.ExportBinding.__init__": [
+  "<builtin>.isinstance",
+  "<builtin>.list",
+  "<builtin>.super",
+  "pyflakes.checker.ExportBinding.__init__._add_to_names"
+ ],
+ "pyflakes.checker.ExportBinding.__init__._add_to_names": [
+  "<builtin>.isinstance",
+  "append"
+ ],
+ "pyflakes.checker.FunctionDefinition": [],
+ "pyflakes.checker.FunctionScope": [
+  "<builtin>.frozenset"
+ ],
+ "pyflakes.checker.FunctionScope.__init__": [
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.FunctionScope.unused_annotations": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.FunctionScope.unused_assignments": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.FutureImportation": [],
+ "pyflakes.checker.FutureImportation.__init__": [
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.GeneratorScope": [],
+ "pyflakes.checker.Importation": [
+  "<builtin>.property"
+ ],
+ "pyflakes.checker.Importation.__init__": [
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.Importation._alias_s": [
+  "pyflakes.checker.Importation._has_alias"
+ ],
+ "pyflakes.checker.Importation._has_alias": [],
+ "pyflakes.checker.Importation.redefines": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.ImportationFrom": [
+  "<builtin>.property"
+ ],
+ "pyflakes.checker.ImportationFrom.__init__": [
+  "<builtin>.str.endswith",
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.ModuleScope": [],
+ "pyflakes.checker.NamedExprAssignment": [],
+ "pyflakes.checker.Scope": [],
+ "pyflakes.checker.Scope.__repr__": [
+  "<builtin>.id"
+ ],
+ "pyflakes.checker.StarImportation": [
+  "<builtin>.property"
+ ],
+ "pyflakes.checker.StarImportation.__init__": [
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.SubmoduleImportation": [
+  "<builtin>.property"
+ ],
+ "pyflakes.checker.SubmoduleImportation.__init__": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.SubmoduleImportation.redefines": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pyflakes.checker.TypeScope": [],
+ "pyflakes.checker.UnhandledKeyType": [],
+ "pyflakes.checker.VariableKey": [],
+ "pyflakes.checker.VariableKey.__hash__": [
+  "<builtin>.hash"
+ ],
+ "pyflakes.checker.VariableKey.__init__": [],
+ "pyflakes.checker._custom_builtins": [
+  "<builtin>.frozenset"
+ ],
+ "pyflakes.checker._doctest_parser": [],
+ "pyflakes.checker._is_any_typing_member": [
+  "pyflakes.checker._is_typing_helper"
+ ],
+ "pyflakes.checker._is_any_typing_member.<lambda1>": [],
+ "pyflakes.checker._is_const_non_singleton": [
+  "pyflakes.checker._is_constant",
+  "pyflakes.checker._is_singleton"
+ ],
+ "pyflakes.checker._is_constant": [
+  "<builtin>.isinstance",
+  "pyflakes.checker._is_tuple_constant"
+ ],
+ "pyflakes.checker._is_name_or_attr": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker._is_singleton": [
+  "<builtin>.isinstance",
+  "<builtin>.type"
+ ],
+ "pyflakes.checker._is_tuple_constant": [
+  "<builtin>.all",
+  "<builtin>.isinstance",
+  "pyflakes.checker._is_constant"
+ ],
+ "pyflakes.checker._is_typing": [
+  "pyflakes.checker._is_typing_helper"
+ ],
+ "pyflakes.checker._is_typing.<lambda1>": [],
+ "pyflakes.checker._is_typing_helper": [
+  "<builtin>.isinstance",
+  "pyflakes.checker._is_any_typing_member.<lambda1>",
+  "pyflakes.checker._is_typing.<lambda1>",
+  "pyflakes.checker._is_typing_helper._bare_name_is_attr",
+  "pyflakes.checker._is_typing_helper._module_scope_is_typing"
+ ],
+ "pyflakes.checker._is_typing_helper._bare_name_is_attr": [
+  "<builtin>.isinstance",
+  "<builtin>.reversed",
+  "pyflakes.checker._is_any_typing_member.<lambda1>",
+  "pyflakes.checker._is_typing.<lambda1>"
+ ],
+ "pyflakes.checker._is_typing_helper._module_scope_is_typing": [
+  "<builtin>.isinstance",
+  "<builtin>.reversed"
+ ],
+ "pyflakes.checker._must_match": [],
+ "pyflakes.checker.convert_to_value": [
+  "<builtin>.isinstance",
+  "<builtin>.tuple",
+  "pyflakes.checker.VariableKey.__init__",
+  "pyflakes.checker.convert_to_value"
+ ],
+ "pyflakes.checker.getAlternatives": [
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.getNodeName": [
+  "<builtin>.hasattr"
+ ],
+ "pyflakes.checker.in_annotation": [],
+ "pyflakes.checker.in_string_annotation": [],
+ "pyflakes.checker.is_notimplemented_name_node": [
+  "<builtin>.isinstance",
+  "pyflakes.checker.getNodeName"
+ ],
+ "pyflakes.checker.is_typing_overload": [
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "pyflakes.checker._is_typing"
+ ],
+ "pyflakes.checker.iter_child_nodes": [
+  "<builtin>.getattr",
+  "<builtin>.isinstance"
+ ],
+ "pyflakes.checker.iter_dict_children": [
+  "<builtin>.zip"
+ ],
+ "pyflakes.checker.parse_percent_format": [
+  "<builtin>.tuple",
+  "pyflakes.checker.parse_percent_format._parse_inner"
+ ],
+ "pyflakes.checker.parse_percent_format._parse_inner": [
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "pyflakes.checker._must_match"
+ ],
+ "pyflakes.messages": [],
+ "pyflakes.messages.AssertTuple": [],
+ "pyflakes.messages.BreakOutsideLoop": [],
+ "pyflakes.messages.ContinueOutsideLoop": [],
+ "pyflakes.messages.DefaultExceptNotLast": [],
+ "pyflakes.messages.DoctestSyntaxError": [],
+ "pyflakes.messages.DoctestSyntaxError.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.DuplicateArgument": [],
+ "pyflakes.messages.DuplicateArgument.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.EagerUseOfLazyImport": [],
+ "pyflakes.messages.EagerUseOfLazyImport.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.FStringMissingPlaceholders": [],
+ "pyflakes.messages.ForwardAnnotationSyntaxError": [],
+ "pyflakes.messages.ForwardAnnotationSyntaxError.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.FutureFeatureNotDefined": [],
+ "pyflakes.messages.FutureFeatureNotDefined.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.IfTuple": [],
+ "pyflakes.messages.ImportShadowedByLoopVar": [],
+ "pyflakes.messages.ImportShadowedByLoopVar.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.ImportStarNotPermitted": [],
+ "pyflakes.messages.ImportStarNotPermitted.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.ImportStarUsage": [],
+ "pyflakes.messages.ImportStarUsage.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.ImportStarUsed": [],
+ "pyflakes.messages.ImportStarUsed.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.InvalidPrintSyntax": [],
+ "pyflakes.messages.IsLiteral": [],
+ "pyflakes.messages.LateFutureImport": [],
+ "pyflakes.messages.LazyImportNotAtModuleScope": [],
+ "pyflakes.messages.LazyImportStarNotPermitted": [],
+ "pyflakes.messages.LazyImportStarNotPermitted.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.Message": [],
+ "pyflakes.messages.Message.__init__": [],
+ "pyflakes.messages.MultiValueRepeatedKeyLiteral": [],
+ "pyflakes.messages.MultiValueRepeatedKeyLiteral.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.MultiValueRepeatedKeyVariable": [],
+ "pyflakes.messages.MultiValueRepeatedKeyVariable.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.PercentFormatExpectedMapping": [],
+ "pyflakes.messages.PercentFormatExpectedSequence": [],
+ "pyflakes.messages.PercentFormatExtraNamedArguments": [],
+ "pyflakes.messages.PercentFormatExtraNamedArguments.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.PercentFormatInvalidFormat": [],
+ "pyflakes.messages.PercentFormatInvalidFormat.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.PercentFormatMissingArgument": [],
+ "pyflakes.messages.PercentFormatMissingArgument.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.PercentFormatMixedPositionalAndNamed": [],
+ "pyflakes.messages.PercentFormatPositionalCountMismatch": [],
+ "pyflakes.messages.PercentFormatPositionalCountMismatch.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.PercentFormatStarRequiresSequence": [],
+ "pyflakes.messages.PercentFormatUnsupportedFormatCharacter": [],
+ "pyflakes.messages.PercentFormatUnsupportedFormatCharacter.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.RaiseNotImplemented": [],
+ "pyflakes.messages.RedefinedWhileUnused": [],
+ "pyflakes.messages.RedefinedWhileUnused.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.ReturnOutsideFunction": [],
+ "pyflakes.messages.StringDotFormatExtraNamedArguments": [],
+ "pyflakes.messages.StringDotFormatExtraNamedArguments.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.StringDotFormatExtraPositionalArguments": [],
+ "pyflakes.messages.StringDotFormatExtraPositionalArguments.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.StringDotFormatInvalidFormat": [],
+ "pyflakes.messages.StringDotFormatInvalidFormat.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.StringDotFormatMissingArgument": [],
+ "pyflakes.messages.StringDotFormatMissingArgument.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.StringDotFormatMixingAutomatic": [],
+ "pyflakes.messages.TStringMissingPlaceholders": [],
+ "pyflakes.messages.TooManyExpressionsInStarredAssignment": [],
+ "pyflakes.messages.TwoStarredExpressions": [],
+ "pyflakes.messages.UndefinedExport": [],
+ "pyflakes.messages.UndefinedExport.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.UndefinedLocal": [],
+ "pyflakes.messages.UndefinedLocal.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.UndefinedName": [],
+ "pyflakes.messages.UndefinedName.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.UnusedAnnotation": [],
+ "pyflakes.messages.UnusedAnnotation.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.UnusedImport": [],
+ "pyflakes.messages.UnusedImport.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.UnusedIndirectAssignment": [],
+ "pyflakes.messages.UnusedIndirectAssignment.__init__": [
+  "<builtin>.type",
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.UnusedVariable": [],
+ "pyflakes.messages.UnusedVariable.__init__": [
+  "pyflakes.messages.Message.__init__"
+ ],
+ "pyflakes.messages.YieldOutsideFunction": [],
+ "pyflakes.reporter": [],
+ "pyflakes.reporter.Reporter": [],
+ "pyflakes.reporter.Reporter.__init__": [],
+ "pyflakes.reporter.Reporter.flake": [
+  "<builtin>.str"
+ ],
+ "pyflakes.reporter.Reporter.syntaxError": [
+  "<builtin>.max"
+ ],
+ "pyflakes.reporter.Reporter.unexpectedError": [],
+ "pyflakes.reporter._makeDefaultReporter": [
+  "pyflakes.reporter.Reporter.__init__"
+ ],
+ "pyflakes.scripts": [],
+ "pyflakes.scripts.pyflakes": [
+  "pyflakes.api"
+ ],
+ "sort": []
+}

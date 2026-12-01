@@ -1,0 +1,921 @@
+{
+ "<builtin>.AssertionError": [],
+ "<builtin>.KeyError": [],
+ "<builtin>.TypeError": [],
+ "<builtin>.ValueError": [],
+ "<builtin>.any": [],
+ "<builtin>.bool": [],
+ "<builtin>.callable": [],
+ "<builtin>.classmethod": [],
+ "<builtin>.dict.get": [],
+ "<builtin>.dict.items": [],
+ "<builtin>.dict.pop": [],
+ "<builtin>.dict.setdefault": [],
+ "<builtin>.dict.update": [],
+ "<builtin>.dir": [],
+ "<builtin>.enumerate": [],
+ "<builtin>.float": [],
+ "<builtin>.format": [],
+ "<builtin>.getattr": [],
+ "<builtin>.hasattr": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.issubclass": [],
+ "<builtin>.iter": [],
+ "<builtin>.len": [],
+ "<builtin>.list": [],
+ "<builtin>.max": [],
+ "<builtin>.print": [],
+ "<builtin>.property": [],
+ "<builtin>.reversed": [],
+ "<builtin>.set": [],
+ "<builtin>.setattr": [],
+ "<builtin>.staticmethod": [],
+ "<builtin>.str": [],
+ "<builtin>.str.format": [],
+ "<builtin>.str.join": [],
+ "<builtin>.str.lower": [],
+ "<builtin>.super": [],
+ "<builtin>.tuple": [],
+ "<builtin>.type": [],
+ "<builtin>.zip": [],
+ "abc.abstractmethod": [],
+ "append": [],
+ "collections.defaultdict": [],
+ "extend": [],
+ "insert": [],
+ "itertools.zip_longest": [],
+ "marshmallow": [
+  "marshmallow.constants",
+  "marshmallow.decorators",
+  "marshmallow.exceptions",
+  "marshmallow.fields",
+  "marshmallow.schema"
+ ],
+ "marshmallow.class_registry": [
+  "marshmallow",
+  "marshmallow.exceptions"
+ ],
+ "marshmallow.class_registry.get_class": [],
+ "marshmallow.class_registry.register": [
+  "<builtin>.any",
+  "<builtin>.dict.setdefault"
+ ],
+ "marshmallow.constants": [],
+ "marshmallow.constants._Missing": [],
+ "marshmallow.decorators": [],
+ "marshmallow.decorators.MarshmallowHook": [],
+ "marshmallow.decorators.post_dump": [
+  "marshmallow.decorators.set_hook"
+ ],
+ "marshmallow.decorators.post_load": [
+  "marshmallow.decorators.set_hook"
+ ],
+ "marshmallow.decorators.pre_dump": [
+  "marshmallow.decorators.set_hook"
+ ],
+ "marshmallow.decorators.pre_load": [
+  "marshmallow.decorators.set_hook"
+ ],
+ "marshmallow.decorators.set_hook": [
+  "collections.defaultdict"
+ ],
+ "marshmallow.decorators.validates": [
+  "marshmallow.decorators.set_hook"
+ ],
+ "marshmallow.decorators.validates_schema": [
+  "marshmallow.decorators.set_hook"
+ ],
+ "marshmallow.error_store": [
+  "marshmallow.exceptions"
+ ],
+ "marshmallow.error_store.ErrorStore": [],
+ "marshmallow.error_store.ErrorStore.__init__": [],
+ "marshmallow.error_store.ErrorStore.store_error": [
+  "<builtin>.isinstance",
+  "marshmallow.error_store.copy_containers",
+  "marshmallow.error_store.merge_errors"
+ ],
+ "marshmallow.error_store.copy_containers": [
+  "<builtin>.dict.items",
+  "<builtin>.isinstance",
+  "marshmallow.error_store.copy_containers"
+ ],
+ "marshmallow.error_store.merge_errors": [
+  "<builtin>.dict.get",
+  "<builtin>.dict.items",
+  "<builtin>.isinstance",
+  "append",
+  "extend",
+  "marshmallow.error_store.merge_errors"
+ ],
+ "marshmallow.exceptions": [],
+ "marshmallow.exceptions.MarshmallowError": [],
+ "marshmallow.exceptions.RegistryError": [],
+ "marshmallow.exceptions.StringNotCollectionError": [],
+ "marshmallow.exceptions.ValidationError": [
+  "<builtin>.property"
+ ],
+ "marshmallow.exceptions.ValidationError.__init__": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "marshmallow.exceptions.ValidationError.messages_dict": [
+  "<builtin>.TypeError",
+  "<builtin>.isinstance",
+  "<builtin>.type"
+ ],
+ "marshmallow.exceptions.ValidationError.normalized_messages": [
+  "<builtin>.isinstance"
+ ],
+ "marshmallow.exceptions._FieldInstanceResolutionError": [],
+ "marshmallow.experimental": [],
+ "marshmallow.experimental.context": [],
+ "marshmallow.experimental.context.Context": [
+  "<builtin>.classmethod"
+ ],
+ "marshmallow.fields": [
+  "marshmallow.class_registry",
+  "marshmallow.constants",
+  "marshmallow.exceptions",
+  "marshmallow.schema",
+  "marshmallow.types",
+  "marshmallow.utils",
+  "marshmallow.validate"
+ ],
+ "marshmallow.fields.AwareDateTime": [],
+ "marshmallow.fields.AwareDateTime.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.AwareDateTime._deserialize": [
+  "<builtin>.super",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.is_aware"
+ ],
+ "marshmallow.fields.Boolean": [],
+ "marshmallow.fields.Boolean.__init__": [
+  "<builtin>.set",
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Boolean._deserialize": [
+  "<builtin>.bool",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.Constant": [],
+ "marshmallow.fields.Constant.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Constant._validate_missing": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.Date": [
+  "<builtin>.staticmethod"
+ ],
+ "marshmallow.fields.DateTime": [
+  "<builtin>.staticmethod"
+ ],
+ "marshmallow.fields.Decimal": [],
+ "marshmallow.fields.Decimal.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Decimal._format_num": [
+  "<builtin>.str"
+ ],
+ "marshmallow.fields.Decimal._to_string": [
+  "<builtin>.format"
+ ],
+ "marshmallow.fields.Decimal._validated": [
+  "<builtin>.super",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.Dict": [],
+ "marshmallow.fields.Email": [],
+ "marshmallow.fields.Email.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "<builtin>.super",
+  "insert",
+  "marshmallow.validate.Email.__init__"
+ ],
+ "marshmallow.fields.Enum": [],
+ "marshmallow.fields.Enum.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.any",
+  "<builtin>.str",
+  "<builtin>.super",
+  "marshmallow.fields.Field._serialize",
+  "marshmallow.fields._resolve_field_instance"
+ ],
+ "marshmallow.fields.Enum._deserialize": [
+  "<builtin>.isinstance",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field._deserialize",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.Enum._serialize": [
+  "marshmallow.fields.Field._serialize"
+ ],
+ "marshmallow.fields.Field": [
+  "<builtin>.property",
+  "<builtin>.staticmethod"
+ ],
+ "marshmallow.fields.Field.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.getattr",
+  "<builtin>.reversed",
+  "marshmallow.fields.Field._normalize_processors"
+ ],
+ "marshmallow.fields.Field._bind_to_schema": [
+  "<builtin>.isinstance"
+ ],
+ "marshmallow.fields.Field._deserialize": [],
+ "marshmallow.fields.Field._normalize_processors": [
+  "<builtin>.ValueError",
+  "<builtin>.callable",
+  "<builtin>.list",
+  "marshmallow.utils.is_iterable_but_not_string"
+ ],
+ "marshmallow.fields.Field._serialize": [],
+ "marshmallow.fields.Field._validate": [
+  "marshmallow.fields.Field._validate_all"
+ ],
+ "marshmallow.fields.Field._validate_all": [
+  "marshmallow.validate.And.__init__"
+ ],
+ "marshmallow.fields.Field._validate_missing": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.Field.get_value": [],
+ "marshmallow.fields.Field.make_error": [
+  "<builtin>.AssertionError",
+  "<builtin>.isinstance",
+  "marshmallow.exceptions.ValidationError.__init__"
+ ],
+ "marshmallow.fields.Field.serialize": [
+  "<builtin>.callable",
+  "marshmallow.fields.Field._serialize",
+  "marshmallow.fields.Field.get_value"
+ ],
+ "marshmallow.fields.Float": [],
+ "marshmallow.fields.Float.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Float._validated": [
+  "<builtin>.float",
+  "<builtin>.super",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.Function": [],
+ "marshmallow.fields.Function.__init__": [
+  "<builtin>.bool",
+  "<builtin>.super",
+  "marshmallow.utils.callable_or_raise"
+ ],
+ "marshmallow.fields.IP": [],
+ "marshmallow.fields.IP.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.IP._deserialize": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.ensure_text_type"
+ ],
+ "marshmallow.fields.IPInterface": [],
+ "marshmallow.fields.IPInterface.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.IPInterface._deserialize": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.ensure_text_type"
+ ],
+ "marshmallow.fields.IPv4": [],
+ "marshmallow.fields.IPv4Interface": [],
+ "marshmallow.fields.IPv6": [],
+ "marshmallow.fields.IPv6Interface": [],
+ "marshmallow.fields.Integer": [],
+ "marshmallow.fields.Integer.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Integer._validated": [
+  "<builtin>.isinstance",
+  "<builtin>.super",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.List": [],
+ "marshmallow.fields.List.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "<builtin>.super",
+  "marshmallow.fields._resolve_field_instance"
+ ],
+ "marshmallow.fields.List._bind_to_schema": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.List._deserialize": [
+  "<builtin>.dict.update",
+  "<builtin>.enumerate",
+  "append",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.is_collection"
+ ],
+ "marshmallow.fields.Mapping": [
+  "<builtin>.property"
+ ],
+ "marshmallow.fields.Mapping.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "<builtin>.super",
+  "marshmallow.fields._resolve_field_instance"
+ ],
+ "marshmallow.fields.Mapping._bind_to_schema": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Mapping._deserialize": [
+  "<builtin>.isinstance",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.fields.Mapping.mapping_type"
+ ],
+ "marshmallow.fields.Mapping._serialize": [
+  "marshmallow.fields.Mapping.mapping_type"
+ ],
+ "marshmallow.fields.Mapping.mapping_type": [],
+ "marshmallow.fields.Method": [],
+ "marshmallow.fields.Method.__init__": [
+  "<builtin>.bool",
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Method._bind_to_schema": [
+  "<builtin>.getattr",
+  "<builtin>.super",
+  "marshmallow.utils.callable_or_raise"
+ ],
+ "marshmallow.fields.NaiveDateTime": [],
+ "marshmallow.fields.NaiveDateTime.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.NaiveDateTime._deserialize": [
+  "<builtin>.super",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.is_aware"
+ ],
+ "marshmallow.fields.Nested": [
+  "<builtin>.property"
+ ],
+ "marshmallow.fields.Nested.__init__": [
+  "<builtin>.super",
+  "marshmallow.utils.is_sequence_but_not_string"
+ ],
+ "marshmallow.fields.Nested._deserialize": [
+  "marshmallow.fields.Nested._load",
+  "marshmallow.fields.Nested._test_collection"
+ ],
+ "marshmallow.fields.Nested._load": [
+  "marshmallow.exceptions.ValidationError.__init__"
+ ],
+ "marshmallow.fields.Nested._nested_normalized_option": [
+  "<builtin>.getattr",
+  "<builtin>.set"
+ ],
+ "marshmallow.fields.Nested._test_collection": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.is_collection"
+ ],
+ "marshmallow.fields.Nested.schema": [
+  "<builtin>.ValueError",
+  "<builtin>.bool",
+  "<builtin>.callable",
+  "<builtin>.isinstance",
+  "<builtin>.issubclass",
+  "marshmallow.class_registry.get_class",
+  "marshmallow.fields.Nested._nested_normalized_option",
+  "marshmallow.schema",
+  "marshmallow.schema.Schema.from_dict"
+ ],
+ "marshmallow.fields.Number": [
+  "<builtin>.property"
+ ],
+ "marshmallow.fields.Number.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Number._deserialize": [
+  "marshmallow.fields.Number._validated"
+ ],
+ "marshmallow.fields.Number._format_num": [
+  "marshmallow.fields.Number.num_type"
+ ],
+ "marshmallow.fields.Number._serialize": [
+  "marshmallow.fields.Number._format_num",
+  "marshmallow.fields.Number._to_string"
+ ],
+ "marshmallow.fields.Number._to_string": [
+  "<builtin>.str"
+ ],
+ "marshmallow.fields.Number._validated": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.fields.Number._format_num"
+ ],
+ "marshmallow.fields.Number.num_type": [],
+ "marshmallow.fields.Pluck": [
+  "<builtin>.property"
+ ],
+ "marshmallow.fields.Pluck.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.Pluck._deserialize": [
+  "marshmallow.fields.Nested._load",
+  "marshmallow.fields.Nested._test_collection"
+ ],
+ "marshmallow.fields.Pluck._serialize": [
+  "<builtin>.super",
+  "marshmallow.utils.pluck"
+ ],
+ "marshmallow.fields.Raw": [],
+ "marshmallow.fields.String": [],
+ "marshmallow.fields.String._deserialize": [
+  "<builtin>.isinstance",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.ensure_text_type"
+ ],
+ "marshmallow.fields.String._serialize": [
+  "marshmallow.utils.ensure_text_type"
+ ],
+ "marshmallow.fields.Time": [
+  "<builtin>.staticmethod"
+ ],
+ "marshmallow.fields.TimeDelta": [],
+ "marshmallow.fields.TimeDelta.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.str.lower",
+  "<builtin>.super"
+ ],
+ "marshmallow.fields.TimeDelta._deserialize": [
+  "<builtin>.float",
+  "<builtin>.isinstance",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.TimeDelta._serialize": [
+  "marshmallow.utils.timedelta_to_microseconds"
+ ],
+ "marshmallow.fields.Tuple": [],
+ "marshmallow.fields.Tuple.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "<builtin>.super",
+  "marshmallow.fields._resolve_field_instance",
+  "marshmallow.utils.is_collection",
+  "marshmallow.validate.Length.__init__"
+ ],
+ "marshmallow.fields.Tuple._bind_to_schema": [
+  "<builtin>.super",
+  "append"
+ ],
+ "marshmallow.fields.Tuple._deserialize": [
+  "<builtin>.dict.update",
+  "<builtin>.enumerate",
+  "<builtin>.tuple",
+  "<builtin>.zip",
+  "append",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.utils.is_sequence_but_not_string",
+  "marshmallow.validate.Length.__init__"
+ ],
+ "marshmallow.fields.Tuple._serialize": [
+  "<builtin>.tuple",
+  "<builtin>.zip"
+ ],
+ "marshmallow.fields.UUID": [],
+ "marshmallow.fields.UUID._deserialize": [
+  "marshmallow.fields.UUID._validated"
+ ],
+ "marshmallow.fields.UUID._serialize": [
+  "<builtin>.str"
+ ],
+ "marshmallow.fields.UUID._validated": [
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error"
+ ],
+ "marshmallow.fields.Url": [],
+ "marshmallow.fields.Url.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "<builtin>.super",
+  "insert",
+  "marshmallow.validate.URL.__init__"
+ ],
+ "marshmallow.fields._BaseFieldKwargs": [],
+ "marshmallow.fields._TemporalField": [
+  "<builtin>.staticmethod"
+ ],
+ "marshmallow.fields._TemporalField.__init__": [
+  "<builtin>.super"
+ ],
+ "marshmallow.fields._TemporalField._bind_to_schema": [
+  "<builtin>.getattr",
+  "<builtin>.super"
+ ],
+ "marshmallow.fields._TemporalField._deserialize": [
+  "<builtin>.getattr",
+  "<builtin>.isinstance",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.fields.Field.make_error",
+  "marshmallow.fields._TemporalField._make_object_from_format"
+ ],
+ "marshmallow.fields._TemporalField._make_object_from_format": [],
+ "marshmallow.fields._resolve_field_instance": [
+  "<builtin>.isinstance",
+  "<builtin>.issubclass"
+ ],
+ "marshmallow.orderedset": [
+  "<builtin>.print",
+  "marshmallow.orderedset.OrderedSet.__init__"
+ ],
+ "marshmallow.orderedset.OrderedSet": [],
+ "marshmallow.orderedset.OrderedSet.__eq__": [
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.list",
+  "<builtin>.set"
+ ],
+ "marshmallow.orderedset.OrderedSet.__init__": [],
+ "marshmallow.orderedset.OrderedSet.__iter__": [],
+ "marshmallow.orderedset.OrderedSet.__len__": [
+  "<builtin>.len"
+ ],
+ "marshmallow.orderedset.OrderedSet.__repr__": [
+  "<builtin>.list"
+ ],
+ "marshmallow.orderedset.OrderedSet.discard": [
+  "<builtin>.dict.pop"
+ ],
+ "marshmallow.orderedset.OrderedSet.pop": [
+  "<builtin>.KeyError",
+  "marshmallow.orderedset.OrderedSet.discard"
+ ],
+ "marshmallow.schema": [
+  "marshmallow.class_registry",
+  "marshmallow.constants",
+  "marshmallow.decorators",
+  "marshmallow.error_store",
+  "marshmallow.exceptions",
+  "marshmallow.fields",
+  "marshmallow.orderedset",
+  "marshmallow.types",
+  "marshmallow.utils"
+ ],
+ "marshmallow.schema.Schema": [
+  "<builtin>.classmethod",
+  "<builtin>.staticmethod"
+ ],
+ "marshmallow.schema.Schema.Meta": [],
+ "marshmallow.schema.Schema.__apply_nested_option": [
+  "<builtin>.getattr",
+  "<builtin>.iter",
+  "<builtin>.setattr",
+  "collections.defaultdict",
+  "marshmallow.orderedset.OrderedSet.__init__"
+ ],
+ "marshmallow.schema.Schema.__init__": [
+  "<builtin>.dict.update",
+  "<builtin>.reversed",
+  "<builtin>.set",
+  "marshmallow.schema.Schema._init_fields",
+  "marshmallow.schema.Schema._normalize_nested_options",
+  "marshmallow.utils.is_collection"
+ ],
+ "marshmallow.schema.Schema._bind_field": [
+  "marshmallow.schema.Schema.on_bind_field"
+ ],
+ "marshmallow.schema.Schema._call_and_store": [
+  "marshmallow.error_store.ErrorStore.store_error",
+  "marshmallow.schema.Schema._deserialize.getter"
+ ],
+ "marshmallow.schema.Schema._deserialize": [
+  "<builtin>.enumerate",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.set",
+  "marshmallow.error_store.ErrorStore.store_error",
+  "marshmallow.schema.Schema._call_and_store",
+  "marshmallow.schema.Schema._deserialize",
+  "marshmallow.utils.is_collection",
+  "marshmallow.utils.is_sequence_but_not_string",
+  "marshmallow.utils.set_value"
+ ],
+ "marshmallow.schema.Schema._deserialize.getter": [],
+ "marshmallow.schema.Schema._do_load": [
+  "<builtin>.bool",
+  "marshmallow.error_store.ErrorStore.__init__",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.schema.Schema._deserialize",
+  "marshmallow.schema.Schema._invoke_field_validators",
+  "marshmallow.schema.Schema._invoke_load_processors",
+  "marshmallow.schema.Schema._invoke_schema_validators",
+  "marshmallow.schema.Schema.handle_error"
+ ],
+ "marshmallow.schema.Schema._init_fields": [
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "<builtin>.list",
+  "<builtin>.set",
+  "marshmallow.orderedset.OrderedSet.__init__",
+  "marshmallow.orderedset.OrderedSet.__iter__",
+  "marshmallow.schema.Schema._bind_field"
+ ],
+ "marshmallow.schema.Schema._invoke_dump_processors": [
+  "marshmallow.schema.Schema._invoke_processors"
+ ],
+ "marshmallow.schema.Schema._invoke_field_validators": [
+  "<builtin>.ValueError",
+  "<builtin>.enumerate",
+  "<builtin>.getattr"
+ ],
+ "marshmallow.schema.Schema._invoke_load_processors": [
+  "marshmallow.schema.Schema._invoke_processors"
+ ],
+ "marshmallow.schema.Schema._invoke_processors": [
+  "<builtin>.getattr",
+  "itertools.zip_longest"
+ ],
+ "marshmallow.schema.Schema._invoke_schema_validators": [
+  "<builtin>.enumerate",
+  "<builtin>.getattr",
+  "<builtin>.zip",
+  "marshmallow.schema.Schema._run_validator"
+ ],
+ "marshmallow.schema.Schema._normalize_nested_options": [
+  "marshmallow.orderedset.OrderedSet.__init__",
+  "marshmallow.schema.Schema.__apply_nested_option"
+ ],
+ "marshmallow.schema.Schema._run_validator": [
+  "marshmallow.error_store.ErrorStore.store_error"
+ ],
+ "marshmallow.schema.Schema._serialize": [
+  "marshmallow.schema.Schema._serialize"
+ ],
+ "marshmallow.schema.Schema.dump": [
+  "<builtin>.bool",
+  "marshmallow.schema.Schema._invoke_dump_processors",
+  "marshmallow.schema.Schema._serialize"
+ ],
+ "marshmallow.schema.Schema.dumps": [
+  "marshmallow.schema.Schema.dump"
+ ],
+ "marshmallow.schema.Schema.from_dict": [
+  "<builtin>.getattr",
+  "<builtin>.type"
+ ],
+ "marshmallow.schema.Schema.get_attribute": [
+  "marshmallow.utils.get_value"
+ ],
+ "marshmallow.schema.Schema.handle_error": [],
+ "marshmallow.schema.Schema.load": [
+  "marshmallow.schema.Schema._do_load"
+ ],
+ "marshmallow.schema.Schema.loads": [
+  "marshmallow.schema.Schema.load"
+ ],
+ "marshmallow.schema.Schema.on_bind_field": [],
+ "marshmallow.schema.Schema.validate": [
+  "marshmallow.schema.Schema._do_load"
+ ],
+ "marshmallow.schema.SchemaMeta": [
+  "<builtin>.classmethod"
+ ],
+ "marshmallow.schema.SchemaMeta.__init__": [
+  "<builtin>.super",
+  "marshmallow.class_registry.register",
+  "marshmallow.schema.SchemaMeta.resolve_hooks"
+ ],
+ "marshmallow.schema.SchemaMeta.__new__": [
+  "<builtin>.list",
+  "<builtin>.super",
+  "marshmallow.schema.SchemaMeta.get_declared_fields",
+  "marshmallow.schema._get_fields",
+  "marshmallow.schema._get_fields_by_mro"
+ ],
+ "marshmallow.schema.SchemaMeta.get_declared_fields": [],
+ "marshmallow.schema.SchemaMeta.resolve_hooks": [
+  "<builtin>.dir",
+  "collections.defaultdict"
+ ],
+ "marshmallow.schema.SchemaOpts": [],
+ "marshmallow.schema.SchemaOpts.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.getattr",
+  "<builtin>.isinstance"
+ ],
+ "marshmallow.schema._get_fields": [
+  "<builtin>.TypeError",
+  "<builtin>.isinstance",
+  "<builtin>.issubclass",
+  "append"
+ ],
+ "marshmallow.schema._get_fields_by_mro": [
+  "<builtin>.getattr",
+  "marshmallow.schema._get_fields"
+ ],
+ "marshmallow.types": [],
+ "marshmallow.types.RenderModule": [],
+ "marshmallow.types.SchemaValidator": [],
+ "marshmallow.utils": [
+  "marshmallow.constants"
+ ],
+ "marshmallow.utils._get_value_for_key": [
+  "<builtin>.getattr",
+  "<builtin>.hasattr"
+ ],
+ "marshmallow.utils.callable_or_raise": [
+  "<builtin>.TypeError",
+  "<builtin>.callable"
+ ],
+ "marshmallow.utils.ensure_text_type": [
+  "<builtin>.isinstance",
+  "<builtin>.str"
+ ],
+ "marshmallow.utils.from_timestamp": [
+  "<builtin>.ValueError",
+  "<builtin>.float"
+ ],
+ "marshmallow.utils.from_timestamp_ms": [
+  "<builtin>.ValueError",
+  "<builtin>.float",
+  "marshmallow.utils.from_timestamp"
+ ],
+ "marshmallow.utils.get_value": [
+  "marshmallow.utils._get_value_for_key"
+ ],
+ "marshmallow.utils.is_aware": [],
+ "marshmallow.utils.is_collection": [
+  "<builtin>.isinstance",
+  "marshmallow.utils.is_iterable_but_not_string"
+ ],
+ "marshmallow.utils.is_generator": [],
+ "marshmallow.utils.is_iterable_but_not_string": [
+  "<builtin>.hasattr",
+  "marshmallow.utils.is_generator"
+ ],
+ "marshmallow.utils.is_sequence_but_not_string": [
+  "<builtin>.isinstance"
+ ],
+ "marshmallow.utils.pluck": [],
+ "marshmallow.utils.set_value": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "marshmallow.utils.set_value"
+ ],
+ "marshmallow.utils.timedelta_to_microseconds": [],
+ "marshmallow.utils.timestamp": [
+  "marshmallow.utils.is_aware"
+ ],
+ "marshmallow.utils.timestamp_ms": [
+  "marshmallow.utils.timestamp"
+ ],
+ "marshmallow.validate": [
+  "marshmallow.exceptions",
+  "marshmallow.types"
+ ],
+ "marshmallow.validate.And": [],
+ "marshmallow.validate.And.__call__": [
+  "<builtin>.isinstance",
+  "marshmallow.exceptions.ValidationError.__init__"
+ ],
+ "marshmallow.validate.And.__init__": [
+  "<builtin>.tuple"
+ ],
+ "marshmallow.validate.ContainsNoneOf": [],
+ "marshmallow.validate.ContainsNoneOf.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.ContainsNoneOf._format_error"
+ ],
+ "marshmallow.validate.ContainsNoneOf._format_error": [
+  "<builtin>.str",
+  "<builtin>.super"
+ ],
+ "marshmallow.validate.ContainsOnly": [],
+ "marshmallow.validate.ContainsOnly.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.ContainsOnly._format_error"
+ ],
+ "marshmallow.validate.ContainsOnly._format_error": [
+  "<builtin>.str",
+  "<builtin>.super"
+ ],
+ "marshmallow.validate.Email": [],
+ "marshmallow.validate.Email.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.Email._format_error"
+ ],
+ "marshmallow.validate.Email.__init__": [],
+ "marshmallow.validate.Email._format_error": [],
+ "marshmallow.validate.Equal": [],
+ "marshmallow.validate.Equal.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.Equal._format_error"
+ ],
+ "marshmallow.validate.Equal._format_error": [],
+ "marshmallow.validate.Length": [],
+ "marshmallow.validate.Length.__call__": [
+  "<builtin>.len",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.Length._format_error"
+ ],
+ "marshmallow.validate.Length.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.any"
+ ],
+ "marshmallow.validate.Length._format_error": [],
+ "marshmallow.validate.NoneOf": [],
+ "marshmallow.validate.NoneOf.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.NoneOf._format_error"
+ ],
+ "marshmallow.validate.NoneOf.__init__": [
+  "<builtin>.str"
+ ],
+ "marshmallow.validate.NoneOf._format_error": [],
+ "marshmallow.validate.OneOf": [],
+ "marshmallow.validate.OneOf.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.OneOf._format_error"
+ ],
+ "marshmallow.validate.OneOf.__init__": [
+  "<builtin>.str"
+ ],
+ "marshmallow.validate.OneOf._format_error": [],
+ "marshmallow.validate.OneOf.options": [
+  "<builtin>.callable",
+  "<builtin>.len",
+  "<builtin>.max",
+  "<builtin>.tuple",
+  "<builtin>.zip",
+  "operator.attrgetter"
+ ],
+ "marshmallow.validate.Predicate": [],
+ "marshmallow.validate.Predicate.__call__": [
+  "<builtin>.getattr",
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.Predicate._format_error"
+ ],
+ "marshmallow.validate.Predicate._format_error": [],
+ "marshmallow.validate.Range": [],
+ "marshmallow.validate.Range.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.Range._format_error"
+ ],
+ "marshmallow.validate.Range.__init__": [
+  "<builtin>.str.format"
+ ],
+ "marshmallow.validate.Range._format_error": [],
+ "marshmallow.validate.Regexp": [],
+ "marshmallow.validate.Regexp.__init__": [
+  "<builtin>.isinstance"
+ ],
+ "marshmallow.validate.URL": [
+  "marshmallow.validate.URL.RegexMemoizer.__init__"
+ ],
+ "marshmallow.validate.URL.RegexMemoizer": [],
+ "marshmallow.validate.URL.RegexMemoizer.__call__": [
+  "marshmallow.validate.URL.RegexMemoizer._regex_generator"
+ ],
+ "marshmallow.validate.URL.RegexMemoizer.__init__": [],
+ "marshmallow.validate.URL.RegexMemoizer._regex_generator": [
+  "<builtin>.str.join",
+  "append"
+ ],
+ "marshmallow.validate.URL.__call__": [
+  "marshmallow.exceptions.ValidationError.__init__",
+  "marshmallow.validate.URL.RegexMemoizer.__init__",
+  "marshmallow.validate.URL._format_error"
+ ],
+ "marshmallow.validate.URL.__init__": [
+  "<builtin>.ValueError"
+ ],
+ "marshmallow.validate.URL._format_error": [],
+ "marshmallow.validate.Validator": [
+  "abc.abstractmethod"
+ ],
+ "marshmallow.validate.Validator.__repr__": [
+  "marshmallow.validate.Validator._repr_args"
+ ],
+ "marshmallow.validate.Validator._repr_args": [],
+ "operator.attrgetter": []
+}

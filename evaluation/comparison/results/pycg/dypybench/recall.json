@@ -1,0 +1,449 @@
+{
+ "tool": {"name": "pycg", "pin": "d654f700c33b6702bc76d97534796608a4e7f869", "image": "pycg-eval-runner", "image_id": "sha256:d953bbb2fd893587385ef35aaa7859ac8b124b4bce397ceac0bbe18ee133a927"},
+ "date": "2026-12-01",
+ "machine": {
+  "architecture": "x86_64",
+  "processors": ["AMD EPYC-Milan Processor"],
+  "cpus": 16,
+  "memory_mib": 62779,
+  "system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.41"
+ },
+ "harness": "d654f700c33b6702bc76d97534796608a4e7f869",
+ "traces": {"repository": "https://github.com/sola-st/DyPyBench", "commit": "bccfda78e3b7e4d8a65dfa58d1b0cd3bd35c127d", "sha256": "1b0c7d5551464ccd5bbd54864c7b45b89b1cd775cef374fd5330be5fa84b0c44"},
+ "projects_sha256": "8b5da60c8b76de3c184f89d5f41a9a6bb0d73af8a27144a43972f6bf02c7c748",
+ "scorer": {"table": "0970d73c703efeb9abcd066f7a9b7be45c814952480ec0140b9444d8bfef9d8f", "python": "3.14.10", "implementation": "CPython", "platform": "linux x86_64"},
+ "limits": {"timeout_seconds": 1800, "memory_mib": 16384, "runs_at_a_time": 1},
+ "set": 47,
+ "finished": {
+  "projects": 47,
+  "traced": 9403,
+  "set_apart": 1238,
+  "mapped": {"inside": 2879, "all": 8135},
+  "found": {"inside": 2563, "all": 6834}
+ },
+ "projects": {
+  "grab": {
+   "status": "ok",
+   "seconds": 0.228,
+   "peak_rss_mib": 26.8,
+   "traced": 367,
+   "set_apart": {"callee: no module": 4, "class: not at the top level": 5, "class: base not proved": 4, "class: __set_name__ in the project": 23},
+   "mapped": {"inside": 126, "all": 331},
+   "found": {"inside": 117, "all": 287}
+  },
+  "PythonRobotics": {
+   "status": "ok",
+   "seconds": 0.984,
+   "peak_rss_mib": 81.1,
+   "traced": 1438,
+   "set_apart": {"callee: not a name": 141, "callee: no module": 23, "callee: one of several lambdas": 1, "class: not at the top level": 17, "class: base not proved": 7, "callee: class without __init__": 1},
+   "mapped": {"inside": 325, "all": 1248},
+   "found": {"inside": 324, "all": 1111}
+  },
+  "flask-api": {
+   "status": "ok",
+   "seconds": 0.135,
+   "peak_rss_mib": 29.6,
+   "traced": 169,
+   "set_apart": {"caller: several functions": 7, "callee: no module": 3, "class: not at the top level": 4, "class: base not proved": 2, "callee: class without __init__": 10},
+   "mapped": {"inside": 44, "all": 143},
+   "found": {"inside": 33, "all": 109}
+  },
+  "schedule": {
+   "status": "ok",
+   "seconds": 0.063,
+   "peak_rss_mib": 15.9,
+   "traced": 105,
+   "set_apart": {"callee: not a name": 9, "callee: constructor not in the project": 13},
+   "mapped": {"inside": 29, "all": 83},
+   "found": {"inside": 19, "all": 60}
+  },
+  "Pillow": {
+   "status": "ok",
+   "seconds": 1.378,
+   "peak_rss_mib": 127.4,
+   "traced": 321,
+   "set_apart": {"callee: no module": 25, "callee: not a definition": 4, "class: base not proved": 1, "class: attribute set": 4, "class: namespace access": 2, "callee: class without __init__": 1},
+   "mapped": {"inside": 179, "all": 284},
+   "found": {"inside": 179, "all": 272}
+  },
+  "supervisor": {
+   "status": "ok",
+   "seconds": 1.662,
+   "peak_rss_mib": 147.2,
+   "traced": 26,
+   "set_apart": {"callee: no module": 1},
+   "mapped": {"inside": 7, "all": 25},
+   "found": {"inside": 7, "all": 20}
+  },
+  "streamparse": {
+   "status": "ok",
+   "seconds": 0.232,
+   "peak_rss_mib": 31.0,
+   "traced": 287,
+   "set_apart": {"callee: not a name": 13, "callee: no module": 1, "class: name not bound once": 2},
+   "mapped": {"inside": 99, "all": 271},
+   "found": {"inside": 88, "all": 188}
+  },
+  "dh-virtualenv": {
+   "status": "ok",
+   "seconds": 0.102,
+   "peak_rss_mib": 33.2,
+   "traced": 94,
+   "set_apart": {"callee: not a name": 27, "callee: no module": 5, "callee: one of several lambdas": 2, "class: base not proved": 1, "callee: class without __init__": 1},
+   "mapped": {"inside": 8, "all": 58},
+   "found": {"inside": 8, "all": 45}
+  },
+  "pdoc": {
+   "status": "ok",
+   "seconds": 0.361,
+   "peak_rss_mib": 45.9,
+   "traced": 279,
+   "set_apart": {"callee: not a name": 8, "callee: no module": 4, "class: decorator": 1, "class: base not proved": 5, "class: __set_name__ in the project": 2},
+   "mapped": {"inside": 62, "all": 259},
+   "found": {"inside": 59, "all": 225}
+  },
+  "click": {
+   "status": "ok",
+   "seconds": 0.348,
+   "peak_rss_mib": 44.7,
+   "traced": 384,
+   "set_apart": {"caller: several functions": 21, "callee: no module": 17, "callee: one of several lambdas": 1, "class: base not proved": 3, "callee: constructor not in the project": 1, "callee: class without __init__": 6, "callee: outside the analysis root": 4},
+   "mapped": {"inside": 122, "all": 329},
+   "found": {"inside": 122, "all": 296}
+  },
+  "delegator.py": {
+   "status": "ok",
+   "seconds": 0.06,
+   "peak_rss_mib": 16.0,
+   "traced": 19,
+   "set_apart": {},
+   "mapped": {"inside": 5, "all": 19},
+   "found": {"inside": 5, "all": 18}
+  },
+  "uvicorn": {
+   "status": "ok",
+   "seconds": 0.325,
+   "peak_rss_mib": 48.2,
+   "traced": 17,
+   "set_apart": {},
+   "mapped": {"inside": 1, "all": 17},
+   "found": {"inside": 1, "all": 14}
+  },
+  "pydub": {
+   "status": "ok",
+   "seconds": 0.18,
+   "peak_rss_mib": 31.1,
+   "traced": 123,
+   "set_apart": {"caller: several functions": 3, "callee: no module": 9},
+   "mapped": {"inside": 33, "all": 111},
+   "found": {"inside": 32, "all": 100}
+  },
+  "pyjwt": {
+   "status": "ok",
+   "seconds": 0.142,
+   "peak_rss_mib": 29.9,
+   "traced": 146,
+   "set_apart": {"callee: no module": 2, "callee: constructor not in the project": 16, "callee: class without __init__": 1},
+   "mapped": {"inside": 53, "all": 127},
+   "found": {"inside": 52, "all": 118}
+  },
+  "cerberus": {
+   "status": "ok",
+   "seconds": 0.98,
+   "peak_rss_mib": 173.8,
+   "traced": 59,
+   "set_apart": {"class: base not proved": 2},
+   "mapped": {"inside": 16, "all": 57},
+   "found": {"inside": 16, "all": 54}
+  },
+  "errbot": {
+   "status": "ok",
+   "seconds": 0.538,
+   "peak_rss_mib": 61.9,
+   "traced": 300,
+   "set_apart": {"caller: several functions": 6, "callee: no module": 16, "class: decorator": 1, "class: base not proved": 5, "class: attribute set": 1, "callee: constructor not in the project": 2, "callee: class without __init__": 2},
+   "mapped": {"inside": 61, "all": 267},
+   "found": {"inside": 52, "all": 219}
+  },
+  "black": {
+   "status": "ok",
+   "seconds": 0.355,
+   "peak_rss_mib": 49.5,
+   "traced": 100,
+   "set_apart": {"callee: no module": 3, "class: namespace access": 4},
+   "mapped": {"inside": 39, "all": 93},
+   "found": {"inside": 39, "all": 85}
+  },
+  "thefuck": {
+   "status": "ok",
+   "seconds": 0.541,
+   "peak_rss_mib": 51.1,
+   "traced": 57,
+   "set_apart": {"caller: several functions": 2, "callee: constructor not in the project": 1, "callee: class without __init__": 1},
+   "mapped": {"inside": 23, "all": 53},
+   "found": {"inside": 8, "all": 34}
+  },
+  "python-future": {
+   "status": "ok",
+   "seconds": 4.297,
+   "peak_rss_mib": 324.5,
+   "traced": 127,
+   "set_apart": {"callee: no module": 2, "class: not at the top level": 2, "class: decorator": 1, "class: base not proved": 3, "class: namespace access": 1, "callee: constructor not in the project": 1},
+   "mapped": {"inside": 18, "all": 117},
+   "found": {"inside": 18, "all": 105}
+  },
+  "python-decouple": {
+   "status": "ok",
+   "seconds": 0.072,
+   "peak_rss_mib": 31.4,
+   "traced": 81,
+   "set_apart": {"callee: not a name": 22, "callee: no module": 2, "callee: one of several lambdas": 1, "callee: constructor not in the project": 1, "callee: class without __init__": 1},
+   "mapped": {"inside": 15, "all": 54},
+   "found": {"inside": 14, "all": 37}
+  },
+  "arrow": {
+   "status": "ok",
+   "seconds": 0.287,
+   "peak_rss_mib": 44.8,
+   "traced": 16,
+   "set_apart": {},
+   "mapped": {"inside": 3, "all": 16},
+   "found": {"inside": 3, "all": 13}
+  },
+  "pudb": {
+   "status": "ok",
+   "seconds": 0.28,
+   "peak_rss_mib": 44.6,
+   "traced": 186,
+   "set_apart": {"callee: not a name": 12, "callee: no module": 2, "class: name not bound once": 1, "class: base not proved": 5, "class: namespace access": 2},
+   "mapped": {"inside": 40, "all": 164},
+   "found": {"inside": 37, "all": 135}
+  },
+  "seaborn": {
+   "status": "ok",
+   "seconds": 1.032,
+   "peak_rss_mib": 108.4,
+   "traced": 203,
+   "set_apart": {"caller: several functions": 1, "callee: not a name": 2, "callee: no module": 4, "class: base not proved": 1, "callee: constructor not in the project": 4, "callee: class without __init__": 4},
+   "mapped": {"inside": 55, "all": 173},
+   "found": {"inside": 55, "all": 169}
+  },
+  "pyfilesystem2": {
+   "status": "ok",
+   "seconds": 0.512,
+   "peak_rss_mib": 44.7,
+   "traced": 159,
+   "set_apart": {"callee: no module": 9, "class: decorator": 14, "class: base not proved": 3},
+   "mapped": {"inside": 58, "all": 133},
+   "found": {"inside": 58, "all": 124}
+  },
+  "wtforms": {
+   "status": "ok",
+   "seconds": 0.174,
+   "peak_rss_mib": 29.3,
+   "traced": 539,
+   "set_apart": {"callee: not a name": 47, "callee: no module": 19, "callee: not a definition": 1, "callee: one of several lambdas": 2, "class: not at the top level": 2, "class: name not bound once": 4, "class: __new__ or __init_subclass__": 25, "callee: class without __init__": 10, "callee: outside the analysis root": 34},
+   "mapped": {"inside": 158, "all": 384},
+   "found": {"inside": 153, "all": 350}
+  },
+  "funcy": {
+   "status": "ok",
+   "seconds": 0.203,
+   "peak_rss_mib": 29.4,
+   "traced": 756,
+   "set_apart": {"caller: not a function of the file": 1, "caller: several functions": 52, "callee: not a name": 68, "callee: no module": 5, "callee: one of several lambdas": 15, "class: not at the top level": 2, "callee: constructor not in the project": 1, "callee: class without __init__": 1},
+   "mapped": {"inside": 253, "all": 611},
+   "found": {"inside": 183, "all": 455}
+  },
+  "graphene": {
+   "status": "ok",
+   "seconds": 0.669,
+   "peak_rss_mib": 73.3,
+   "traced": 193,
+   "set_apart": {"callee: no module": 1, "class: base not proved": 3, "class: attribute set": 1, "class: __set_name__ in the project": 17},
+   "mapped": {"inside": 69, "all": 171},
+   "found": {"inside": 46, "all": 134}
+  },
+  "geopy": {
+   "status": "ok",
+   "seconds": 0.34,
+   "peak_rss_mib": 39.3,
+   "traced": 205,
+   "set_apart": {"callee: not a name": 2, "callee: no module": 2, "callee: one of several lambdas": 2, "class: __new__ or __init_subclass__": 9, "callee: constructor not in the project": 2},
+   "mapped": {"inside": 82, "all": 188},
+   "found": {"inside": 80, "all": 175}
+  },
+  "pyquery": {
+   "status": "ok",
+   "seconds": 0.131,
+   "peak_rss_mib": 31.0,
+   "traced": 51,
+   "set_apart": {"callee: no module": 1},
+   "mapped": {"inside": 17, "all": 50},
+   "found": {"inside": 12, "all": 36}
+  },
+  "requests": {
+   "status": "ok",
+   "seconds": 0.232,
+   "peak_rss_mib": 27.4,
+   "traced": 492,
+   "set_apart": {"callee: not a name": 14, "callee: no module": 28, "class: base not proved": 11, "callee: constructor not in the project": 1},
+   "mapped": {"inside": 142, "all": 435},
+   "found": {"inside": 135, "all": 374}
+  },
+  "blinker": {
+   "status": "ok",
+   "seconds": 0.073,
+   "peak_rss_mib": 16.1,
+   "traced": 95,
+   "set_apart": {"callee: not a name": 21, "callee: no module": 1, "class: __new__ or __init_subclass__": 2, "callee: constructor not in the project": 1},
+   "mapped": {"inside": 36, "all": 70},
+   "found": {"inside": 24, "all": 50}
+  },
+  "zerorpc-python": {
+   "status": "ok",
+   "seconds": 0.156,
+   "peak_rss_mib": 35.0,
+   "traced": 135,
+   "set_apart": {"callee: not a name": 4, "callee: no module": 3, "class: name not bound once": 2, "callee: class without __init__": 4},
+   "mapped": {"inside": 42, "all": 122},
+   "found": {"inside": 40, "all": 69}
+  },
+  "elasticsearch-dsl-py": {
+   "status": "ok",
+   "seconds": 0.346,
+   "peak_rss_mib": 61.2,
+   "traced": 525,
+   "set_apart": {"callee: not a name": 6, "class: keyword": 59, "class: base not proved": 1, "callee: constructor not in the project": 5},
+   "mapped": {"inside": 227, "all": 454},
+   "found": {"inside": 139, "all": 320}
+  },
+  "marshmallow": {
+   "status": "ok",
+   "seconds": 0.198,
+   "peak_rss_mib": 29.2,
+   "traced": 56,
+   "set_apart": {"class: not at the top level": 1, "callee: class without __init__": 1},
+   "mapped": {"inside": 19, "all": 54},
+   "found": {"inside": 19, "all": 53}
+  },
+  "pypdf": {
+   "status": "ok",
+   "seconds": 0.943,
+   "peak_rss_mib": 111.3,
+   "traced": 3,
+   "set_apart": {},
+   "mapped": {"inside": 1, "all": 3},
+   "found": {"inside": 1, "all": 3}
+  },
+  "lektor": {
+   "status": "ok",
+   "seconds": 0.632,
+   "peak_rss_mib": 54.0,
+   "traced": 143,
+   "set_apart": {"callee: no module": 4, "class: decorator": 1, "class: base not proved": 1, "class: namespace access": 1, "callee: class without __init__": 2},
+   "mapped": {"inside": 19, "all": 134},
+   "found": {"inside": 19, "all": 85}
+  },
+  "celery": {
+   "status": "ok",
+   "seconds": 1.684,
+   "peak_rss_mib": 116.6,
+   "traced": 92,
+   "set_apart": {"callee: not a definition": 1, "class: base not proved": 1, "class: namespace access": 2, "callee: class without __init__": 2},
+   "mapped": {"inside": 17, "all": 86},
+   "found": {"inside": 17, "all": 78}
+  },
+  "furl": {
+   "status": "ok",
+   "seconds": 0.124,
+   "peak_rss_mib": 27.3,
+   "traced": 131,
+   "set_apart": {"callee: no module": 5, "class: decorator": 1, "class: base not proved": 1},
+   "mapped": {"inside": 57, "all": 124},
+   "found": {"inside": 55, "all": 107}
+  },
+  "moviepy": {
+   "status": "ok",
+   "seconds": 0.372,
+   "peak_rss_mib": 35.5,
+   "traced": 171,
+   "set_apart": {"callee: no module": 9, "callee: one of several lambdas": 1, "class: __init__ not one def": 1, "class: attribute set": 1},
+   "mapped": {"inside": 68, "all": 159},
+   "found": {"inside": 56, "all": 142}
+  },
+  "webassets": {
+   "status": "ok",
+   "seconds": 0.344,
+   "peak_rss_mib": 51.1,
+   "traced": 207,
+   "set_apart": {"caller: not a function of the file": 2, "callee: no module": 12, "callee: one of several lambdas": 1, "class: base not proved": 2, "class: __new__ or __init_subclass__": 2, "class: namespace access": 2},
+   "mapped": {"inside": 67, "all": 186},
+   "found": {"inside": 67, "all": 169}
+  },
+  "html2text": {
+   "status": "ok",
+   "seconds": 0.109,
+   "peak_rss_mib": 32.9,
+   "traced": 76,
+   "set_apart": {"callee: no module": 4, "class: name not bound once": 1},
+   "mapped": {"inside": 36, "all": 71},
+   "found": {"inside": 35, "all": 70}
+  },
+  "gunicorn": {
+   "status": "ok",
+   "seconds": 0.372,
+   "peak_rss_mib": 41.9,
+   "traced": 26,
+   "set_apart": {"class: base not proved": 1},
+   "mapped": {"inside": 1, "all": 25},
+   "found": {"inside": 0, "all": 24}
+  },
+  "mezzanine": {
+   "status": "ok",
+   "seconds": 0.451,
+   "peak_rss_mib": 50.8,
+   "traced": 62,
+   "set_apart": {"callee: one of several lambdas": 1, "class: not at the top level": 1, "class: base not proved": 1, "callee: class without __init__": 1},
+   "mapped": {"inside": 8, "all": 58},
+   "found": {"inside": 8, "all": 39}
+  },
+  "code2flow": {
+   "status": "ok",
+   "seconds": 0.163,
+   "peak_rss_mib": 28.3,
+   "traced": 81,
+   "set_apart": {"callee: no module": 1},
+   "mapped": {"inside": 21, "all": 80},
+   "found": {"inside": 21, "all": 69}
+  },
+  "pickledb": {
+   "status": "ok",
+   "seconds": 0.058,
+   "peak_rss_mib": 16.0,
+   "traced": 26,
+   "set_apart": {},
+   "mapped": {"inside": 16, "all": 26},
+   "found": {"inside": 16, "all": 24}
+  },
+  "pyvips": {
+   "status": "ok",
+   "seconds": 0.198,
+   "peak_rss_mib": 28.7,
+   "traced": 238,
+   "set_apart": {"callee: not a name": 54, "class: name not bound once": 4, "class: base not proved": 1},
+   "mapped": {"inside": 91, "all": 179},
+   "found": {"inside": 80, "all": 139}
+  },
+  "structlog": {
+   "status": "ok",
+   "seconds": 0.193,
+   "peak_rss_mib": 29.3,
+   "traced": 37,
+   "set_apart": {"callee: no module": 1, "callee: not a definition": 1, "class: namespace access": 1, "callee: class without __init__": 1},
+   "mapped": {"inside": 11, "all": 33},
+   "found": {"inside": 11, "all": 31}
+  }
+ }
+}

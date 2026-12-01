@@ -1,0 +1,622 @@
+{
+ "pyrate_limiter": [
+  "pyrate_limiter.utils.dedicated_sqlite_clock_connection",
+  "pyrate_limiter.utils.id_generator",
+  "pyrate_limiter.utils.validate_rate_list"
+ ],
+ "pyrate_limiter.abstracts.algorithm.FixedWindow.retry_after": [
+  "pyrate_limiter.abstracts.algorithm.FixedWindow.window_start"
+ ],
+ "pyrate_limiter.abstracts.algorithm.GCRA.consumed": [
+  "pyrate_limiter.abstracts.algorithm.GCRA._emission_us"
+ ],
+ "pyrate_limiter.abstracts.algorithm.GCRA.redis_args": [
+  "pyrate_limiter.abstracts.algorithm.GCRA._emission_us"
+ ],
+ "pyrate_limiter.abstracts.algorithm.GCRA.step": [
+  "pyrate_limiter.abstracts.algorithm.GCRA._emission_us"
+ ],
+ "pyrate_limiter.abstracts.algorithm.LogAlgorithm.decide": [
+  "pyrate_limiter.abstracts.algorithm.Algorithm.max_weight",
+  "pyrate_limiter.abstracts.algorithm.LogAlgorithm.admit",
+  "pyrate_limiter.abstracts.algorithm.LogAlgorithm.blocking_offset",
+  "pyrate_limiter.abstracts.algorithm.LogAlgorithm.retry_after"
+ ],
+ "pyrate_limiter.abstracts.algorithm.LogAlgorithm.leak_bound": [
+  "pyrate_limiter.abstracts.algorithm.LogAlgorithm.window_start"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.rates"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.__exit__": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.close"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket._decision": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._recorded_wait"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket._record": [
+  "pyrate_limiter.abstracts.algorithm.Decision.allowed"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.now": [
+  "pyrate_limiter.clocks.MonotonicClock.now"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.put_decision": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._decision",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.put",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.put_decision._await_decision"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.put_decision._await_decision": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._decision",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.put"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.rates": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.rates",
+  "pyrate_limiter.utils.enforce_rate_list"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.waiting": [
+  "pyrate_limiter.abstracts.algorithm.Algorithm.max_weight",
+  "pyrate_limiter.abstracts.algorithm.SlidingWindowLog.blocking_offset",
+  "pyrate_limiter.abstracts.algorithm.SlidingWindowLog.retry_after",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._recorded_wait",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.peek",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.waiting._calc_waiting",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.waiting._calc_waiting_async"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.waiting._calc_waiting": [
+  "pyrate_limiter.abstracts.algorithm.SlidingWindowLog.retry_after"
+ ],
+ "pyrate_limiter.abstracts.bucket.AbstractBucket.waiting._calc_waiting_async": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.peek",
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.waiting._calc_waiting"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.leak_interval"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory.__del__": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.dispose",
+  "pyrate_limiter.abstracts.bucket.BucketFactory.get_buckets"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory.close": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.owned_buckets",
+  "pyrate_limiter.abstracts.bucket.Leaker.close"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory.create": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.schedule_leak"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory.dispose": [
+  "pyrate_limiter.abstracts.bucket.Leaker.deregister"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory.leak_interval": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.leak_interval"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory.owned_buckets": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.get_buckets"
+ ],
+ "pyrate_limiter.abstracts.bucket.BucketFactory.schedule_leak": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.rates",
+  "pyrate_limiter.abstracts.bucket.BucketFactory.leak_interval",
+  "pyrate_limiter.abstracts.bucket.Leaker.__init__",
+  "pyrate_limiter.abstracts.bucket.Leaker.leak_async",
+  "pyrate_limiter.abstracts.bucket.Leaker.register",
+  "pyrate_limiter.abstracts.bucket.Leaker.start"
+ ],
+ "pyrate_limiter.abstracts.bucket.Leaker._run": [
+  "pyrate_limiter.abstracts.bucket.Leaker._leak"
+ ],
+ "pyrate_limiter.abstracts.bucket.Leaker.leak_async": [
+  "pyrate_limiter.abstracts.bucket.Leaker._leak"
+ ],
+ "pyrate_limiter.abstracts.bucket.Leaker.register": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.leak"
+ ],
+ "pyrate_limiter.abstracts.bucket.Leaker.start": [
+  "pyrate_limiter.abstracts.bucket.Leaker._run",
+  "pyrate_limiter.abstracts.bucket.Leaker.is_alive"
+ ],
+ "pyrate_limiter.abstracts.rate.Duration.__radd__": [
+  "pyrate_limiter.abstracts.rate.Duration.__add__"
+ ],
+ "pyrate_limiter.abstracts.rate.Duration.__rmul__": [
+  "pyrate_limiter.abstracts.rate.Duration.__mul__"
+ ],
+ "pyrate_limiter.abstracts.rate.Rate.__str__": [
+  "pyrate_limiter.abstracts.rate.Duration.readable"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper": [
+  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.rates"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.count": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.count"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.flush": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.flush"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.leak": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.leak"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.now": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.now"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.peek": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.peek"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.put": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.put"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.rates": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.rates",
+  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.rates"
+ ],
+ "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.waiting": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.waiting"
+ ],
+ "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__getstate__": [
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__setstate__": [
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket._deny": [
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.leak": [
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.peek": [
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.count"
+ ],
+ "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.put": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._record",
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__",
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket._deny"
+ ],
+ "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.__setstate__": [
+  "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.init": [
+  "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.leak": [
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.leak"
+ ],
+ "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.put": [
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.put"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.__init__": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket._create_table",
+  "pyrate_limiter.clocks.PostgresClock.__init__"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket._create_table": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn",
+  "pyrate_limiter.buckets.postgres.advisory_lock_id"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.close": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.count": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.flush": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.leak": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket.__init__",
+  "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.peek": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.put": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket.__init__",
+  "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn",
+  "pyrate_limiter.buckets.postgres.PostgresBucket.put.peek_timestamp"
+ ],
+ "pyrate_limiter.buckets.postgres.PostgresBucket.put.peek_timestamp": [
+  "pyrate_limiter.buckets.postgres.PostgresBucket._get_conn"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert._handle_async",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert._handle_sync",
+  "pyrate_limiter.utils.id_generator"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert._handle_async": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert._handle_sync"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert._handle_sync": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.count": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.flush": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.init": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.init._async_init"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.init._async_init": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.leak": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.peek": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.peek._awaiting",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.peek._handle_items"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.peek._awaiting": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.peek._handle_items"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.put": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.put._handle_async"
+ ],
+ "pyrate_limiter.buckets.redis_bucket.RedisBucket.put._handle_async": [
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket._check_and_insert"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore": [
+  "pyrate_limiter.abstracts.bucket.Leaker.__init__",
+  "pyrate_limiter.abstracts.rate.Rate.__init__",
+  "pyrate_limiter.abstracts.rate.RateItem.__init__",
+  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.__init__",
+  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__",
+  "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.__init__",
+  "pyrate_limiter.buckets.postgres.PostgresBucket.__init__",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.__init__",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore.__init__",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.__init__",
+  "pyrate_limiter.buckets.state_bucket.InMemoryStateStore.__init__",
+  "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore.__init__",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__",
+  "pyrate_limiter.clocks.PostgresClock.__init__",
+  "pyrate_limiter.extras.aiohttp_limiter.RateLimitedSession.__init__",
+  "pyrate_limiter.extras.httpx2_limiter.AsyncRateLimiterTransport.__init__",
+  "pyrate_limiter.extras.httpx2_limiter.RateLimiterTransport.__init__",
+  "pyrate_limiter.extras.httpx_limiter.AsyncRateLimiterTransport.__init__",
+  "pyrate_limiter.extras.httpx_limiter.RateLimiterTransport.__init__",
+  "pyrate_limiter.extras.requests_limiter.RateLimitedRequestsSession.__init__",
+  "pyrate_limiter.limiter.Limiter.__init__",
+  "pyrate_limiter.limiter.SingleBucketFactory.__init__"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore._parse": [
+  "pyrate_limiter.abstracts.algorithm.StateAlgorithm.decode",
+  "pyrate_limiter.abstracts.algorithm.StateAlgorithm.initial"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore._script": [
+  "pyrate_limiter.abstracts.algorithm.StateAlgorithm.redis_script",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore.__init__"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore.check": [
+  "pyrate_limiter.buckets.redis_state.RedisStateStore._decision",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore._script",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore._ttl_for",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore.check._await_decision"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore.check._await_decision": [
+  "pyrate_limiter.buckets.redis_state.RedisStateStore._decision",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore._script"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore.read": [
+  "pyrate_limiter.buckets.redis_state.RedisStateStore.__init__",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore._parse",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore.read._await_state"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore.read._await_state": [
+  "pyrate_limiter.buckets.redis_state.RedisStateStore._parse"
+ ],
+ "pyrate_limiter.buckets.redis_state.RedisStateStore.reset": [
+  "pyrate_limiter.buckets.redis_state.RedisStateStore.__init__",
+  "pyrate_limiter.buckets.redis_state.RedisStateStore.reset._await_reset"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket._build_full_count_query": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket._peek_timestamp": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.close": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.count": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.flush": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.init_from_file": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.leak": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.count"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.peek": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.put": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.__init__",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket._build_full_count_query",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket._peek_timestamp"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.default": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.__init__",
+  "pyrate_limiter.utils.dedicated_sqlite_clock_connection"
+ ],
+ "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.now": [
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.__init__",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.now"
+ ],
+ "pyrate_limiter.buckets.state_bucket.InMemoryStateStore.__getstate__": [
+  "pyrate_limiter.buckets.state_bucket.InMemoryStateStore.__init__"
+ ],
+ "pyrate_limiter.buckets.state_bucket.InMemoryStateStore.__setstate__": [
+  "pyrate_limiter.buckets.state_bucket.InMemoryStateStore.__init__"
+ ],
+ "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore._load": [
+  "pyrate_limiter.abstracts.algorithm.StateAlgorithm.initial"
+ ],
+ "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore.check": [
+  "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore._load"
+ ],
+ "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore.init": [
+  "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore.__init__"
+ ],
+ "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore.read": [
+  "pyrate_limiter.buckets.state_bucket.MultiprocessStateStore._load"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.__init__": [
+  "pyrate_limiter.buckets.state_bucket.InMemoryStateStore.__init__"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket._replay": [
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.close": [
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.count": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.now",
+  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.now",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.now",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.count._await_count",
+  "pyrate_limiter.clocks.AbstractClock.now",
+  "pyrate_limiter.clocks.MonotonicAsyncClock.now",
+  "pyrate_limiter.clocks.MonotonicClock.now",
+  "pyrate_limiter.clocks.PostgresClock.now",
+  "pyrate_limiter.clocks.WallClock.now"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.count._await_count": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.now",
+  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.now",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.now",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__",
+  "pyrate_limiter.clocks.AbstractClock.now",
+  "pyrate_limiter.clocks.MonotonicAsyncClock.now",
+  "pyrate_limiter.clocks.MonotonicClock.now",
+  "pyrate_limiter.clocks.PostgresClock.now",
+  "pyrate_limiter.clocks.WallClock.now"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.flush": [
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.put": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._record",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.put._await_decision"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.put._await_decision": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._record"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.waiting": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket._recorded_wait",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.__init__",
+  "pyrate_limiter.buckets.state_bucket.StateBucket._replay",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.waiting._await_wait"
+ ],
+ "pyrate_limiter.buckets.state_bucket.StateBucket.waiting._await_wait": [
+  "pyrate_limiter.buckets.state_bucket.StateBucket._replay"
+ ],
+ "pyrate_limiter.clocks.MonotonicAsyncClock.now": [
+  "pyrate_limiter.clocks.AbstractClock._get_monotonic_ms"
+ ],
+ "pyrate_limiter.clocks.MonotonicClock.now": [
+  "pyrate_limiter.clocks.AbstractClock._get_monotonic_ms"
+ ],
+ "pyrate_limiter.clocks.PostgresClock.now": [
+  "pyrate_limiter.clocks.AbstractClock._get_wall_ms",
+  "pyrate_limiter.clocks.PostgresClock.__init__"
+ ],
+ "pyrate_limiter.clocks.WallClock.now": [
+  "pyrate_limiter.clocks.AbstractClock._get_wall_ms"
+ ],
+ "pyrate_limiter.extras.aiohttp_limiter.RateLimitedSession.get": [
+  "pyrate_limiter.extras.aiohttp_limiter.RateLimitedSession.__init__"
+ ],
+ "pyrate_limiter.extras.aiohttp_limiter.RateLimitedSession.post": [
+  "pyrate_limiter.extras.aiohttp_limiter.RateLimitedSession.__init__"
+ ],
+ "pyrate_limiter.extras.httpx2_limiter.AsyncRateLimiterTransport.handle_async_request": [
+  "pyrate_limiter.extras.httpx2_limiter.AsyncRateLimiterTransport.__init__"
+ ],
+ "pyrate_limiter.extras.httpx2_limiter.RateLimiterTransport.handle_request": [
+  "pyrate_limiter.extras.httpx2_limiter.RateLimiterTransport.__init__"
+ ],
+ "pyrate_limiter.extras.httpx_limiter.AsyncRateLimiterTransport.handle_async_request": [
+  "pyrate_limiter.extras.httpx_limiter.AsyncRateLimiterTransport.__init__"
+ ],
+ "pyrate_limiter.extras.httpx_limiter.RateLimiterTransport.handle_request": [
+  "pyrate_limiter.extras.httpx_limiter.RateLimiterTransport.__init__"
+ ],
+ "pyrate_limiter.extras.requests_limiter.RateLimitedRequestsSession.request": [
+  "pyrate_limiter.extras.requests_limiter.RateLimitedRequestsSession.__init__"
+ ],
+ "pyrate_limiter.limiter.Limiter.__exit__": [
+  "pyrate_limiter.limiter.Limiter.close"
+ ],
+ "pyrate_limiter.limiter.Limiter.__getstate__": [
+  "pyrate_limiter.limiter.Limiter.__init__"
+ ],
+ "pyrate_limiter.limiter.Limiter.__init__": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.limiter_lock",
+  "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.limiter_lock",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.limiter_lock",
+  "pyrate_limiter.limiter.Limiter._init_bucket_factory"
+ ],
+ "pyrate_limiter.limiter.Limiter.__setstate__": [
+  "pyrate_limiter.limiter.Limiter.__init__"
+ ],
+ "pyrate_limiter.limiter.Limiter._acquire_async": [
+  "pyrate_limiter.limiter.Limiter._handle_async_result",
+  "pyrate_limiter.limiter.Limiter._try_acquire"
+ ],
+ "pyrate_limiter.limiter.Limiter._acquire_co": [
+  "pyrate_limiter.limiter.Limiter._handle_async_result",
+  "pyrate_limiter.limiter.Limiter._init_bucket_factory",
+  "pyrate_limiter.limiter.Limiter.handle_bucket_put"
+ ],
+ "pyrate_limiter.limiter.Limiter._blocking_retry_sync": [
+  "pyrate_limiter.limiter.Limiter._delay_to_sleep_ms",
+  "pyrate_limiter.limiter.Limiter._handle_async_result",
+  "pyrate_limiter.limiter.Limiter._wait_after_async_put",
+  "pyrate_limiter.limiter._plan_delay_step",
+  "pyrate_limiter.limiter.combined_lock"
+ ],
+ "pyrate_limiter.limiter.Limiter._cleanup_awaitable": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.close",
+  "pyrate_limiter.abstracts.bucket.BucketFactory.close",
+  "pyrate_limiter.abstracts.bucket.Leaker.close",
+  "pyrate_limiter.abstracts.store.StateStore.close",
+  "pyrate_limiter.buckets.postgres.PostgresBucket.close",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.close",
+  "pyrate_limiter.buckets.state_bucket.StateBucket.close",
+  "pyrate_limiter.extras.aiohttp_limiter.RateLimitedSession.close",
+  "pyrate_limiter.extras.requests_limiter.RateLimitedRequestsSession.close",
+  "pyrate_limiter.limiter.Limiter.close"
+ ],
+ "pyrate_limiter.limiter.Limiter._delay_waiter": [
+  "pyrate_limiter.limiter.Limiter._delay_to_sleep_ms",
+  "pyrate_limiter.limiter.Limiter._delay_waiter._resume_async",
+  "pyrate_limiter.limiter.Limiter._delay_waiter._run_async_with_deadline",
+  "pyrate_limiter.limiter._plan_delay_step"
+ ],
+ "pyrate_limiter.limiter.Limiter._delay_waiter._resume_async": [
+  "pyrate_limiter.limiter.Limiter._delay_waiter",
+  "pyrate_limiter.limiter.Limiter._handle_async_result"
+ ],
+ "pyrate_limiter.limiter.Limiter._delay_waiter._retry_async": [
+  "pyrate_limiter.limiter.Limiter._delay_to_sleep_ms",
+  "pyrate_limiter.limiter.Limiter._init_bucket_factory",
+  "pyrate_limiter.limiter._plan_delay_step"
+ ],
+ "pyrate_limiter.limiter.Limiter._delay_waiter._run_async_with_deadline": [
+  "pyrate_limiter.limiter.Limiter._delay_waiter._retry_async",
+  "pyrate_limiter.limiter.Limiter._handle_async_result"
+ ],
+ "pyrate_limiter.limiter.Limiter._handle_async_result": [
+  "pyrate_limiter.limiter.Limiter._handle_async_result._cancel_if_pending"
+ ],
+ "pyrate_limiter.limiter.Limiter._init_bucket_factory": [
+  "pyrate_limiter.limiter.SingleBucketFactory.__init__"
+ ],
+ "pyrate_limiter.limiter.Limiter._try_acquire": [
+  "pyrate_limiter.limiter.Limiter._acquire_co",
+  "pyrate_limiter.limiter.Limiter._blocking_retry_sync",
+  "pyrate_limiter.limiter.Limiter._cleanup_awaitable",
+  "pyrate_limiter.limiter.Limiter._delay_waiter",
+  "pyrate_limiter.limiter.Limiter._handle_async_result",
+  "pyrate_limiter.limiter.Limiter._init_bucket_factory",
+  "pyrate_limiter.limiter.Limiter._wait_after_async_put",
+  "pyrate_limiter.limiter.combined_lock"
+ ],
+ "pyrate_limiter.limiter.Limiter._wait_after_async_put": [
+  "pyrate_limiter.limiter.Limiter._delay_waiter",
+  "pyrate_limiter.limiter.Limiter._handle_async_result"
+ ],
+ "pyrate_limiter.limiter.Limiter.as_decorator": [
+  "pyrate_limiter.limiter.Limiter.as_decorator.deco"
+ ],
+ "pyrate_limiter.limiter.Limiter.as_decorator.deco": [
+  "pyrate_limiter.limiter.Limiter.as_decorator.deco.wrapper"
+ ],
+ "pyrate_limiter.limiter.Limiter.as_decorator.deco.wrapper": [
+  "pyrate_limiter.limiter.Limiter._cleanup_awaitable",
+  "pyrate_limiter.limiter.Limiter._try_acquire",
+  "pyrate_limiter.limiter.Limiter.try_acquire_async"
+ ],
+ "pyrate_limiter.limiter.Limiter.buckets": [
+  "pyrate_limiter.limiter.Limiter._init_bucket_factory"
+ ],
+ "pyrate_limiter.limiter.Limiter.close": [
+  "pyrate_limiter.limiter.Limiter._init_bucket_factory"
+ ],
+ "pyrate_limiter.limiter.Limiter.dispose": [
+  "pyrate_limiter.limiter.Limiter._init_bucket_factory"
+ ],
+ "pyrate_limiter.limiter.Limiter.handle_bucket_put": [
+  "pyrate_limiter.limiter.Limiter._delay_waiter",
+  "pyrate_limiter.limiter.Limiter._wait_after_async_put"
+ ],
+ "pyrate_limiter.limiter.Limiter.try_acquire": [
+  "pyrate_limiter.limiter.Limiter._try_acquire",
+  "pyrate_limiter.limiter.Limiter.try_acquire._resolve_result"
+ ],
+ "pyrate_limiter.limiter.Limiter.try_acquire._resolve_result": [
+  "pyrate_limiter.limiter.Limiter._handle_async_result"
+ ],
+ "pyrate_limiter.limiter.Limiter.try_acquire_async": [
+  "pyrate_limiter.limiter.Limiter.try_acquire_async.run"
+ ],
+ "pyrate_limiter.limiter.Limiter.try_acquire_async.run": [
+  "pyrate_limiter.limiter.Limiter._acquire_async",
+  "pyrate_limiter.limiter.Limiter._get_async_lock"
+ ],
+ "pyrate_limiter.limiter.SingleBucketFactory.__init__": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.schedule_leak",
+  "pyrate_limiter.limiter.SingleBucketFactory.__init__"
+ ],
+ "pyrate_limiter.limiter.SingleBucketFactory.owned_buckets": [
+  "pyrate_limiter.abstracts.bucket.BucketFactory.owned_buckets"
+ ],
+ "pyrate_limiter.limiter.SingleBucketFactory.wrap_item": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.now",
+  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.now",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.now",
+  "pyrate_limiter.clocks.AbstractClock.now",
+  "pyrate_limiter.clocks.MonotonicAsyncClock.now",
+  "pyrate_limiter.clocks.MonotonicClock.now",
+  "pyrate_limiter.clocks.PostgresClock.now",
+  "pyrate_limiter.clocks.WallClock.now",
+  "pyrate_limiter.limiter.SingleBucketFactory.__init__",
+  "pyrate_limiter.limiter.SingleBucketFactory.wrap_item.wrap_async"
+ ],
+ "pyrate_limiter.limiter.SingleBucketFactory.wrap_item.wrap_async": [
+  "pyrate_limiter.abstracts.bucket.AbstractBucket.now",
+  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper.now",
+  "pyrate_limiter.buckets.redis_bucket.RedisBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteBucket.now",
+  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.now",
+  "pyrate_limiter.clocks.AbstractClock.now",
+  "pyrate_limiter.clocks.MonotonicAsyncClock.now",
+  "pyrate_limiter.clocks.MonotonicClock.now",
+  "pyrate_limiter.clocks.PostgresClock.now",
+  "pyrate_limiter.clocks.WallClock.now"
+ ],
+ "pyrate_limiter.utils.enforce_rate_list": [
+  "pyrate_limiter.utils.validate_rate_list"
+ ]
+}

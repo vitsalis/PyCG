@@ -245,3 +245,13 @@ def test_the_measures_of_every_item_are_written_and_the_table_printed(tmp_path, 
     out = capsys.readouterr().out
     assert "| scale | now at bbbbbbbbbb | 2 of 2 | 10.0 | 400 |" in out
     assert "at aaaaaaaaaa are byte-identical on every item that both finish" in out
+
+
+def test_the_readme_shows_the_engines_of_the_recorded_results():
+    comparison = EVALUATION / "comparison"
+    readme = (comparison / "README.md").read_text(encoding="utf-8")
+    recorded = comparison / "results" / "engines.json"
+    if not recorded.is_file():
+        assert engines.TABLE_HEADINGS not in readme
+        return
+    assert engines.table(json.loads(recorded.read_text())) in readme

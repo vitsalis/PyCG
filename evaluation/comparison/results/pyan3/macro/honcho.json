@@ -1,0 +1,166 @@
+{
+ "honcho.__main__": [
+  "honcho.command.main"
+ ],
+ "honcho.command": [
+  "honcho.command._add_common_args",
+  "honcho.command.command_check",
+  "honcho.command.command_export",
+  "honcho.command.command_help",
+  "honcho.command.command_run",
+  "honcho.command.command_start",
+  "honcho.command.command_version",
+  "honcho.command.main"
+ ],
+ "honcho.command._read_env": [
+  "honcho.environ.parse"
+ ],
+ "honcho.command._write_file": [
+  "honcho.command._mkdir"
+ ],
+ "honcho.command.command_check": [
+  "honcho.command._procfile",
+  "honcho.command.map_from",
+  "honcho.environ.Env.__init__"
+ ],
+ "honcho.command.command_export": [
+  "honcho.command._mkdir",
+  "honcho.command._parse_concurrency",
+  "honcho.command._port",
+  "honcho.command._procfile",
+  "honcho.command._read_env",
+  "honcho.command._write_file",
+  "honcho.command.map_from",
+  "honcho.environ.Env.__init__",
+  "honcho.environ.expand_processes"
+ ],
+ "honcho.command.command_run": [
+  "honcho.command._read_env",
+  "honcho.process.Popen.__init__"
+ ],
+ "honcho.command.command_start": [
+  "honcho.command._parse_concurrency",
+  "honcho.command._parse_quiet",
+  "honcho.command._port",
+  "honcho.command._procfile",
+  "honcho.command._read_env",
+  "honcho.command.map_from",
+  "honcho.environ.Env.__init__",
+  "honcho.environ.expand_processes",
+  "honcho.manager.Manager.__init__",
+  "honcho.manager.Manager.add_process",
+  "honcho.manager.Manager.loop",
+  "honcho.printer.Printer.__init__"
+ ],
+ "honcho.command.main": [
+  "honcho.command._check_output_encoding"
+ ],
+ "honcho.command.map_from": [
+  "honcho.command._compact",
+  "honcho.command._read_env"
+ ],
+ "honcho.compat.ProcessManager.kill": [
+  "honcho.compat.ProcessManager.terminate"
+ ],
+ "honcho.environ.Env.load_procfile": [
+  "honcho.environ.Env.procfile",
+  "honcho.environ.parse_procfile"
+ ],
+ "honcho.environ.parse_procfile": [
+  "honcho.environ.Procfile.__init__",
+  "honcho.environ.Procfile.add_process"
+ ],
+ "honcho.export.base.BaseExport.__init__": [
+  "honcho.export.base.BaseExport.get_template_loader",
+  "honcho.export.base._default_template_env"
+ ],
+ "honcho.export.base.BaseExport.get_template": [
+  "honcho.export.base._default_template_env"
+ ],
+ "honcho.export.base._default_template_env": [
+  "honcho.export.base.dashrepl",
+  "honcho.export.base.percentescape"
+ ],
+ "honcho.export.runit.Export.render": [
+  "honcho.export.base.BaseExport.get_template",
+  "honcho.export.base.File.__init__",
+  "honcho.export.base.dashrepl"
+ ],
+ "honcho.export.supervisord.Export.render": [
+  "honcho.export.base.BaseExport.get_template",
+  "honcho.export.base.File.__init__"
+ ],
+ "honcho.export.systemd.Export.render": [
+  "honcho.export.base.BaseExport.get_template",
+  "honcho.export.base.File.__init__",
+  "honcho.export.base.dashrepl"
+ ],
+ "honcho.export.upstart.Export.render": [
+  "honcho.export.base.BaseExport.get_template",
+  "honcho.export.base.File.__init__",
+  "honcho.export.base.dashrepl"
+ ],
+ "honcho.manager.Manager.__init__": [
+  "honcho.colour.get_colours",
+  "honcho.printer.Printer.__init__"
+ ],
+ "honcho.manager.Manager._all_started": [
+  "honcho.manager.Manager.__init__"
+ ],
+ "honcho.manager.Manager._all_stopped": [
+  "honcho.manager.Manager.__init__"
+ ],
+ "honcho.manager.Manager._any_stopped": [
+  "honcho.manager.Manager.__init__"
+ ],
+ "honcho.manager.Manager._killall": [
+  "honcho.compat.ProcessManager.kill",
+  "honcho.compat.ProcessManager.terminate",
+  "honcho.manager.Manager.__init__",
+  "honcho.manager.Manager._system_print"
+ ],
+ "honcho.manager.Manager._start": [
+  "honcho.manager.Manager.__init__"
+ ],
+ "honcho.manager.Manager._system_print": [
+  "honcho.manager.Manager.__init__"
+ ],
+ "honcho.manager.Manager.add_process": [
+  "honcho.colour.get_colours",
+  "honcho.process.Process.__init__"
+ ],
+ "honcho.manager.Manager.kill": [
+  "honcho.manager.Manager._killall"
+ ],
+ "honcho.manager.Manager.loop": [
+  "honcho.manager.Manager.__init__",
+  "honcho.manager.Manager._all_started",
+  "honcho.manager.Manager._all_stopped",
+  "honcho.manager.Manager._any_stopped",
+  "honcho.manager.Manager._start",
+  "honcho.manager.Manager._system_print",
+  "honcho.manager.Manager.kill",
+  "honcho.manager.Manager.loop._terminate",
+  "honcho.manager.Manager.terminate"
+ ],
+ "honcho.manager.Manager.loop._terminate": [
+  "honcho.manager.Manager._system_print",
+  "honcho.manager.Manager.terminate"
+ ],
+ "honcho.manager.Manager.terminate": [
+  "honcho.manager.Manager._killall"
+ ],
+ "honcho.printer.Printer.write": [
+  "honcho.printer._colour_string"
+ ],
+ "honcho.printer._colour_string": [
+  "honcho.printer._ansi"
+ ],
+ "honcho.process.Process._send_message": [
+  "honcho.process.Process.run"
+ ],
+ "honcho.process.Process.run": [
+  "honcho.process.Popen.__init__",
+  "honcho.process.Process._send_message"
+ ]
+}

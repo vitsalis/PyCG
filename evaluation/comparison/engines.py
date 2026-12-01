@@ -159,11 +159,11 @@ def finished(measures):
     return measures["outcome"] == scale.OUTCOME_FINISHED
 
 
+TABLE_HEADINGS = "| Set | Engine | Finished | Seconds | Peak MiB |"
+
+
 def table(data):
-    lines = [
-        "| Set | Engine | Finished | Seconds | Peak MiB |",
-        "|---|---|---|---|---|",
-    ]
+    lines = [TABLE_HEADINGS, "|---|---|---|---|---|"]
     for name in SETS:
         items = [
             item for key, item in data["items"].items() if key.startswith(f"{name}/")

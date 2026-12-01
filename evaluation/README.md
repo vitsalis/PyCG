@@ -77,4 +77,6 @@ and 6 GiB ([scale/README.md](scale/README.md)).
 generators through the same sets, runner, scorer and limits, measures
 every tool's recall on the DyPyBench set
 ([dypybench/README.md](dypybench/README.md)), and puts the Rust engine
-next to the last Python engine. No gate reads it.
+next to the last Python engine. No gate reads it. Its README has
+[the results](comparison/README.md#results) of PyCG, PyCG 2021, pyan3 and
+JARVIS, measured on 2026-12-01.

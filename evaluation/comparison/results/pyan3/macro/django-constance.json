@@ -1,0 +1,388 @@
+{
+ "constance.LazyConfig._setup": [
+  "constance.base.Config.__init__"
+ ],
+ "constance.admin.ConstanceAdmin.changelist_view": [
+  "constance.admin.ConstanceAdmin.__init__",
+  "constance.admin.ConstanceAdmin._log_config_change",
+  "constance.admin.ConstanceAdmin.get_changelist_form",
+  "constance.admin.ConstanceAdmin.get_config_value",
+  "constance.utils.get_values"
+ ],
+ "constance.admin.ConstanceAdmin.get_config_value": [
+  "constance.backends.Backend.set",
+  "constance.backends.database.DatabaseBackend.set",
+  "constance.backends.memory.MemoryBackend.set",
+  "constance.backends.redisd.CachingRedisBackend.set",
+  "constance.backends.redisd.RedisBackend.set"
+ ],
+ "constance.admin.ConstanceAdmin.get_urls": [
+  "constance.admin.ConstanceAdmin.__init__",
+  "constance.admin.ConstanceAdmin.changelist_view",
+  "constance.admin.ConstanceAdmin.history_view"
+ ],
+ "constance.admin.ConstanceAdmin.history_view": [
+  "constance.admin.ConstanceAdmin.__init__"
+ ],
+ "constance.apps.ConstanceConfig.ready": [
+  "constance.checks.check_fieldsets"
+ ],
+ "constance.backends.database.DatabaseBackend.__init__": [
+  "constance.backends.database.DatabaseBackend.clear"
+ ],
+ "constance.backends.database.DatabaseBackend.aget": [
+  "constance.backends.database.DatabaseBackend.__init__",
+  "constance.backends.database.DatabaseBackend.add_prefix",
+  "constance.backends.database.DatabaseBackend.autofill",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.database.DatabaseBackend.amget": [
+  "constance.backends.database.DatabaseBackend.__init__",
+  "constance.backends.database.DatabaseBackend.add_prefix",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.database.DatabaseBackend.aset": [
+  "constance.backends.database.DatabaseBackend.set"
+ ],
+ "constance.backends.database.DatabaseBackend.autofill": [
+  "constance.backends.database.DatabaseBackend.__init__",
+  "constance.backends.database.DatabaseBackend.add_prefix",
+  "constance.backends.database.DatabaseBackend.mget"
+ ],
+ "constance.backends.database.DatabaseBackend.clear": [
+  "constance.backends.database.DatabaseBackend.__init__",
+  "constance.backends.database.DatabaseBackend.add_prefix",
+  "constance.backends.database.DatabaseBackend.autofill"
+ ],
+ "constance.backends.database.DatabaseBackend.get": [
+  "constance.backends.database.DatabaseBackend.__init__",
+  "constance.backends.database.DatabaseBackend.add_prefix",
+  "constance.backends.database.DatabaseBackend.autofill",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.database.DatabaseBackend.mget": [
+  "constance.backends.database.DatabaseBackend.add_prefix",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.database.DatabaseBackend.set": [
+  "constance.backends.database.DatabaseBackend.__init__",
+  "constance.backends.database.DatabaseBackend.add_prefix",
+  "constance.codecs.dumps",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.memory.MemoryBackend.aget": [
+  "constance.backends.memory.MemoryBackend.get"
+ ],
+ "constance.backends.memory.MemoryBackend.aset": [
+  "constance.backends.memory.MemoryBackend.set"
+ ],
+ "constance.backends.memory.MemoryBackend.get": [
+  "constance.backends.memory.MemoryBackend.__init__"
+ ],
+ "constance.backends.memory.MemoryBackend.set": [
+  "constance.backends.memory.MemoryBackend.__init__"
+ ],
+ "constance.backends.redisd.CachingRedisBackend.__init__": [
+  "constance.backends.redisd.RedisBackend.__init__"
+ ],
+ "constance.backends.redisd.CachingRedisBackend._aget_unlocked": [
+  "constance.backends.redisd.CachingRedisBackend.__init__",
+  "constance.backends.redisd.CachingRedisBackend._cache_value",
+  "constance.backends.redisd.CachingRedisBackend._has_expired",
+  "constance.backends.redisd.RedisBackend.aget"
+ ],
+ "constance.backends.redisd.CachingRedisBackend.aget": [
+  "constance.backends.redisd.CachingRedisBackend.__init__",
+  "constance.backends.redisd.CachingRedisBackend._aget_unlocked",
+  "constance.backends.redisd.CachingRedisBackend._get_async_lock",
+  "constance.backends.redisd.CachingRedisBackend._has_expired"
+ ],
+ "constance.backends.redisd.CachingRedisBackend.amget": [
+  "constance.backends.redisd.CachingRedisBackend.__init__",
+  "constance.backends.redisd.CachingRedisBackend._cache_value",
+  "constance.backends.redisd.CachingRedisBackend._get_async_lock",
+  "constance.backends.redisd.CachingRedisBackend._has_expired",
+  "constance.backends.redisd.RedisBackend.amget"
+ ],
+ "constance.backends.redisd.CachingRedisBackend.aset": [
+  "constance.backends.redisd.CachingRedisBackend._aget_unlocked",
+  "constance.backends.redisd.CachingRedisBackend._cache_value",
+  "constance.backends.redisd.CachingRedisBackend._get_async_lock",
+  "constance.backends.redisd.RedisBackend._aset_internal"
+ ],
+ "constance.backends.redisd.CachingRedisBackend.get": [
+  "constance.backends.redisd.CachingRedisBackend.__init__",
+  "constance.backends.redisd.CachingRedisBackend._cache_value",
+  "constance.backends.redisd.CachingRedisBackend._has_expired",
+  "constance.backends.redisd.RedisBackend.get"
+ ],
+ "constance.backends.redisd.CachingRedisBackend.mget": [
+  "constance.backends.redisd.CachingRedisBackend.get"
+ ],
+ "constance.backends.redisd.CachingRedisBackend.set": [
+  "constance.backends.redisd.CachingRedisBackend._cache_value",
+  "constance.backends.redisd.RedisBackend.set"
+ ],
+ "constance.backends.redisd.RedisBackend.__init__": [
+  "constance.utils.import_module_attr"
+ ],
+ "constance.backends.redisd.RedisBackend._aset_internal": [
+  "constance.backends.redisd.RedisBackend._check_async_support",
+  "constance.backends.redisd.RedisBackend.add_prefix",
+  "constance.codecs.dumps"
+ ],
+ "constance.backends.redisd.RedisBackend.aget": [
+  "constance.backends.redisd.RedisBackend._check_async_support",
+  "constance.backends.redisd.RedisBackend.add_prefix",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.redisd.RedisBackend.amget": [
+  "constance.backends.redisd.RedisBackend._check_async_support",
+  "constance.backends.redisd.RedisBackend.add_prefix",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.redisd.RedisBackend.aset": [
+  "constance.backends.redisd.RedisBackend._aset_internal",
+  "constance.backends.redisd.RedisBackend.aget"
+ ],
+ "constance.backends.redisd.RedisBackend.get": [
+  "constance.backends.redisd.RedisBackend.add_prefix",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.redisd.RedisBackend.mget": [
+  "constance.backends.redisd.RedisBackend.add_prefix",
+  "constance.codecs.loads"
+ ],
+ "constance.backends.redisd.RedisBackend.set": [
+  "constance.backends.redisd.RedisBackend.add_prefix",
+  "constance.backends.redisd.RedisBackend.get",
+  "constance.codecs.dumps"
+ ],
+ "constance.base.AsyncValueProxy.__add__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__await__": [
+  "constance.base.AsyncValueProxy._get_value"
+ ],
+ "constance.base.AsyncValueProxy.__bool__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__contains__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__eq__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__float__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__floordiv__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__ge__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__getitem__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__gt__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__hash__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__index__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__int__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__iter__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__le__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__len__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__lt__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__mod__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__mul__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__ne__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__radd__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__repr__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__rfloordiv__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__rmod__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__rmul__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__rsub__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__rtruediv__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__str__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__sub__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy.__truediv__": [
+  "constance.base.AsyncValueProxy._get_sync_value"
+ ],
+ "constance.base.AsyncValueProxy._get_sync_value": [
+  "constance.base.AsyncValueProxy.__init__"
+ ],
+ "constance.base.AsyncValueProxy._get_value": [
+  "constance.base.AsyncValueProxy.__init__"
+ ],
+ "constance.base.Config.__getattr__": [
+  "constance.base.AsyncValueProxy.__init__",
+  "constance.base.Config._get_sync_value"
+ ],
+ "constance.base.Config.__init__": [
+  "constance.utils.import_module_attr"
+ ],
+ "constance.base.Config.__setattr__": [
+  "constance.base.Config.__init__"
+ ],
+ "constance.base.Config._get_sync_value": [
+  "constance.base.Config.__init__"
+ ],
+ "constance.base.Config.amget": [
+  "constance.base.Config.__init__"
+ ],
+ "constance.base.Config.aset": [
+  "constance.base.Config.__init__"
+ ],
+ "constance.checks.check_fieldsets": [
+  "constance.checks.get_inconsistent_fieldnames"
+ ],
+ "constance.checks.get_inconsistent_fieldnames": [
+  "constance.backends.Backend.set",
+  "constance.backends.database.DatabaseBackend.set",
+  "constance.backends.memory.MemoryBackend.set",
+  "constance.backends.redisd.CachingRedisBackend.set",
+  "constance.backends.redisd.RedisBackend.set"
+ ],
+ "constance.codecs": [
+  "constance.codecs._register_default_types",
+  "constance.codecs.dumps"
+ ],
+ "constance.codecs.JSONEncoder.default": [
+  "constance.codecs._as"
+ ],
+ "constance.codecs._register_default_types": [
+  "constance.codecs.register_type"
+ ],
+ "constance.codecs.dumps": [
+  "constance.codecs._as"
+ ],
+ "constance.codecs.loads": [
+  "constance.codecs.loads",
+  "constance.codecs.object_hook"
+ ],
+ "constance.forms": [
+  "constance.forms.parse_additional_fields"
+ ],
+ "constance.forms.ConstanceForm.clean": [
+  "constance.checks.get_inconsistent_fieldnames"
+ ],
+ "constance.management.commands.constance.Command.handle": [
+  "constance.codecs.dumps",
+  "constance.management.commands.constance._set_constance_value",
+  "constance.utils.get_values"
+ ],
+ "constance.management.commands.constance._set_constance_value": [
+  "constance.forms.ConstanceForm.__init__",
+  "constance.utils.get_values"
+ ],
+ "constance.migrations.0002_migrate_from_old_table.Migration": [
+  "constance.migrations.0002_migrate_from_old_table._migrate_from_old_table"
+ ],
+ "constance.migrations.0003_drop_pickle.Migration": [
+  "constance.migrations.0003_drop_pickle.migrate_pickled_data"
+ ],
+ "constance.migrations.0003_drop_pickle.is_already_migrated": [
+  "constance.backends.Backend.set",
+  "constance.backends.database.DatabaseBackend.set",
+  "constance.backends.memory.MemoryBackend.set",
+  "constance.backends.redisd.CachingRedisBackend.set",
+  "constance.backends.redisd.RedisBackend.set"
+ ],
+ "constance.migrations.0003_drop_pickle.migrate_pickled_data": [
+  "constance.codecs.dumps",
+  "constance.migrations.0003_drop_pickle.import_module_attr",
+  "constance.migrations.0003_drop_pickle.is_already_migrated"
+ ],
+ "constance.test.pytest.override_config.__enter__": [
+  "constance.test.pytest.override_config.enable"
+ ],
+ "constance.test.pytest.override_config.__exit__": [
+  "constance.test.pytest.override_config.disable"
+ ],
+ "constance.test.pytest.override_config.disable": [
+  "constance.test.pytest.override_config.__init__"
+ ],
+ "constance.test.pytest.pytest_runtest_call": [
+  "constance.test.pytest.override_config.__enter__",
+  "constance.test.pytest.override_config.__exit__",
+  "constance.test.pytest.override_config.__init__"
+ ],
+ "constance.test.unittest.override_config.__call__": [
+  "constance.test.unittest.override_config.__call__.inner",
+  "constance.test.unittest.override_config.modify_test_case"
+ ],
+ "constance.test.unittest.override_config.__call__.inner": [
+  "constance.test.unittest.override_config.disable",
+  "constance.test.unittest.override_config.enable"
+ ],
+ "constance.test.unittest.override_config.disable": [
+  "constance.test.unittest.override_config.unpack_values"
+ ],
+ "constance.test.unittest.override_config.enable": [
+  "constance.test.unittest.override_config.unpack_values"
+ ],
+ "constance.test.unittest.override_config.modify_test_case": [
+  "constance.test.unittest.override_config.modify_test_case._post_teardown",
+  "constance.test.unittest.override_config.modify_test_case._pre_setup"
+ ],
+ "constance.test.unittest.override_config.modify_test_case._post_teardown": [
+  "constance.test.unittest.override_config.disable"
+ ],
+ "constance.test.unittest.override_config.modify_test_case._pre_setup": [
+  "constance.test.unittest.override_config.enable"
+ ],
+ "constance.utils.aget_values_for_keys": [
+  "constance.backends.Backend.set",
+  "constance.backends.database.DatabaseBackend.set",
+  "constance.backends.memory.MemoryBackend.set",
+  "constance.backends.redisd.CachingRedisBackend.set",
+  "constance.backends.redisd.RedisBackend.set"
+ ],
+ "constance.utils.get_values_for_keys": [
+  "constance.backends.Backend.set",
+  "constance.backends.database.DatabaseBackend.set",
+  "constance.backends.memory.MemoryBackend.set",
+  "constance.backends.redisd.CachingRedisBackend.set",
+  "constance.backends.redisd.RedisBackend.set"
+ ]
+}

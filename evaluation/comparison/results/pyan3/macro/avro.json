@@ -1,0 +1,1191 @@
+{
+ "avro.__main__": [
+  "avro.__main__.main"
+ ],
+ "avro.__main__._parse_args": [
+  "avro.__main__.csv_arg"
+ ],
+ "avro.__main__.cat": [
+  "avro.__main__.print_avro",
+  "avro.__main__.print_schema"
+ ],
+ "avro.__main__.convert": [
+  "avro.__main__.convert_union"
+ ],
+ "avro.__main__.convert_union": [
+  "avro.__main__.convert"
+ ],
+ "avro.__main__.field_selector": [
+  "avro.__main__._passthrough_keys_filter",
+  "avro.__main__.field_selector.keys_filter"
+ ],
+ "avro.__main__.iter_csv": [
+  "avro.__main__.convert",
+  "avro.datafile._DataFileMetadata.schema"
+ ],
+ "avro.__main__.main": [
+  "avro.__main__._parse_args",
+  "avro.__main__.cat",
+  "avro.__main__.write"
+ ],
+ "avro.__main__.print_avro": [
+  "avro.__main__.field_selector",
+  "avro.__main__.record_match",
+  "avro.__main__.select_printer"
+ ],
+ "avro.__main__.select_printer": [
+  "avro.__main__.print_csv",
+  "avro.__main__.print_json",
+  "avro.__main__.print_json_pretty"
+ ],
+ "avro.__main__.write": [
+  "avro.__main__.guess_input_type",
+  "avro.__main__.iter_csv",
+  "avro.__main__.iter_json",
+  "avro.datafile._DataFileMetadata.schema"
+ ],
+ "avro.codecs.BZip2Codec.decompress": [
+  "avro.codecs._decompress_read_ceiling",
+  "avro.codecs._max_decompress_length",
+  "avro.codecs._raise_decompression_too_large"
+ ],
+ "avro.codecs.DeflateCodec.decompress": [
+  "avro.codecs._decompress_read_ceiling",
+  "avro.codecs._max_decompress_length",
+  "avro.codecs._raise_decompression_too_large"
+ ],
+ "avro.codecs.SnappyCodec.decompress": [
+  "avro.codecs._check_crc32",
+  "avro.codecs._max_decompress_length",
+  "avro.codecs._raise_decompression_too_large",
+  "avro.codecs._snappy_uncompressed_length"
+ ],
+ "avro.codecs.ZstandardCodec.decompress": [
+  "avro.codecs._max_decompress_length",
+  "avro.codecs._raise_decompression_too_large"
+ ],
+ "avro.compatibility.ReaderWriterCompatibilityChecker.calculate_compatibility": [
+  "avro.compatibility.ReaderWriterCompatibilityChecker.check_reader_writer_record_fields",
+  "avro.compatibility.ReaderWriterCompatibilityChecker.get_compatibility",
+  "avro.compatibility.check_fixed_size",
+  "avro.compatibility.check_reader_enum_contains_writer_enum",
+  "avro.compatibility.check_schema_names",
+  "avro.compatibility.incompatible",
+  "avro.compatibility.merge",
+  "avro.compatibility.type_mismatch"
+ ],
+ "avro.compatibility.ReaderWriterCompatibilityChecker.check_reader_writer_record_fields": [
+  "avro.compatibility.ReaderWriterCompatibilityChecker.get_compatibility",
+  "avro.compatibility.incompatible",
+  "avro.compatibility.lookup_writer_field",
+  "avro.compatibility.merge",
+  "avro.schema.RecordSchema.fields"
+ ],
+ "avro.compatibility.ReaderWriterCompatibilityChecker.get_compatibility": [
+  "avro.compatibility.ReaderWriter.__init__",
+  "avro.compatibility.ReaderWriterCompatibilityChecker.calculate_compatibility",
+  "avro.compatibility.SchemaCompatibilityResult.__init__"
+ ],
+ "avro.compatibility.check_fixed_size": [
+  "avro.compatibility.incompatible",
+  "avro.schema.FixedSchema.size"
+ ],
+ "avro.compatibility.check_reader_enum_contains_writer_enum": [
+  "avro.compatibility.incompatible",
+  "avro.schema.EnumSchema.symbols",
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.compatibility.check_schema_names": [
+  "avro.compatibility.incompatible",
+  "avro.compatibility.schema_name_equals",
+  "avro.schema.NamedSchema.fullname"
+ ],
+ "avro.compatibility.incompatible": [
+  "avro.compatibility.SchemaCompatibilityResult.__init__"
+ ],
+ "avro.compatibility.lookup_writer_field": [
+  "avro.schema.PropertiesMixin.props",
+  "avro.schema.RecordSchema.fields_dict"
+ ],
+ "avro.compatibility.merge": [
+  "avro.compatibility.SchemaCompatibilityResult.__init__",
+  "avro.protocol.Protocol.messages"
+ ],
+ "avro.compatibility.schema_name_equals": [
+  "avro.schema.NamedSchema.fullname",
+  "avro.schema.NamedSchema.name",
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.compatibility.type_mismatch": [
+  "avro.compatibility.incompatible"
+ ],
+ "avro.datafile.DataFileReader.__exit__": [
+  "avro.datafile.DataFileReader.close"
+ ],
+ "avro.datafile.DataFileReader.__init__": [
+  "avro.datafile.DataFileReader._read_header",
+  "avro.datafile.DataFileReader.datum_reader",
+  "avro.datafile.DataFileReader.determine_file_length",
+  "avro.datafile._DataFileMetadata.schema"
+ ],
+ "avro.datafile.DataFileReader.__next__": [
+  "avro.datafile.DataFileReader._read_block_header",
+  "avro.datafile.DataFileReader._skip_sync",
+  "avro.datafile.DataFileReader.datum_decoder",
+  "avro.datafile.DataFileReader.datum_reader",
+  "avro.datafile.DataFileReader.is_EOF"
+ ],
+ "avro.datafile.DataFileReader._read_block_header": [
+  "avro.datafile.DataFileReader.raw_decoder",
+  "avro.datafile._DataFileMetadata.codec"
+ ],
+ "avro.datafile.DataFileReader._read_header": [
+  "avro.datafile.DataFileReader.datum_reader",
+  "avro.datafile.DataFileReader.raw_decoder",
+  "avro.datafile.DataFileReader.reader"
+ ],
+ "avro.datafile.DataFileReader._skip_sync": [
+  "avro.datafile.DataFileReader.reader"
+ ],
+ "avro.datafile.DataFileReader.close": [
+  "avro.datafile.DataFileReader.reader"
+ ],
+ "avro.datafile.DataFileReader.determine_file_length": [
+  "avro.datafile.DataFileReader.reader"
+ ],
+ "avro.datafile.DataFileReader.file_length": [
+  "avro.datafile.DataFileReader.determine_file_length"
+ ],
+ "avro.datafile.DataFileReader.is_EOF": [
+  "avro.datafile.DataFileReader.file_length",
+  "avro.datafile.DataFileReader.reader"
+ ],
+ "avro.datafile.DataFileWriter.__exit__": [
+  "avro.datafile.DataFileWriter.close"
+ ],
+ "avro.datafile.DataFileWriter.__init__": [
+  "avro.datafile.DataFileReader.__init__",
+  "avro.datafile.DataFileWriter.datum_writer",
+  "avro.datafile._DataFileMetadata.codec",
+  "avro.datafile._DataFileMetadata.schema"
+ ],
+ "avro.datafile.DataFileWriter._write_block": [
+  "avro.datafile.DataFileWriter._write_header",
+  "avro.datafile.DataFileWriter.buffer_writer",
+  "avro.datafile.DataFileWriter.encoder",
+  "avro.datafile.DataFileWriter.writer"
+ ],
+ "avro.datafile.DataFileWriter._write_header": [
+  "avro.datafile.DataFileWriter.datum_writer",
+  "avro.datafile.DataFileWriter.encoder",
+  "avro.datafile._DataFileMetadata.meta"
+ ],
+ "avro.datafile.DataFileWriter.append": [
+  "avro.datafile.DataFileWriter._write_block",
+  "avro.datafile.DataFileWriter.buffer_encoder",
+  "avro.datafile.DataFileWriter.buffer_writer",
+  "avro.datafile.DataFileWriter.datum_writer"
+ ],
+ "avro.datafile.DataFileWriter.close": [
+  "avro.datafile.DataFileWriter.flush",
+  "avro.datafile.DataFileWriter.writer"
+ ],
+ "avro.datafile.DataFileWriter.flush": [
+  "avro.datafile.DataFileWriter._write_block",
+  "avro.datafile.DataFileWriter.writer"
+ ],
+ "avro.datafile.DataFileWriter.sync": [
+  "avro.datafile.DataFileWriter._write_block",
+  "avro.datafile.DataFileWriter.writer"
+ ],
+ "avro.datafile._DataFileMetadata": [
+  "avro.datafile._DataFileMetadata.codec",
+  "avro.datafile._DataFileMetadata.get_meta",
+  "avro.datafile._DataFileMetadata.schema"
+ ],
+ "avro.datafile._DataFileMetadata.codec": [
+  "avro.datafile._DataFileMetadata.codec",
+  "avro.datafile._DataFileMetadata.del_meta",
+  "avro.datafile._DataFileMetadata.get_meta",
+  "avro.datafile._DataFileMetadata.set_meta"
+ ],
+ "avro.datafile._DataFileMetadata.del_meta": [
+  "avro.datafile._DataFileMetadata.meta"
+ ],
+ "avro.datafile._DataFileMetadata.get_meta": [
+  "avro.datafile._DataFileMetadata.meta"
+ ],
+ "avro.datafile._DataFileMetadata.schema": [
+  "avro.datafile._DataFileMetadata.get_meta",
+  "avro.datafile._DataFileMetadata.schema",
+  "avro.datafile._DataFileMetadata.set_meta"
+ ],
+ "avro.datafile._DataFileMetadata.set_meta": [
+  "avro.datafile._DataFileMetadata.meta"
+ ],
+ "avro.errors.AvroOutOfScaleException.__init__": [
+  "avro.errors.AvroTypeException.__init__"
+ ],
+ "avro.errors.SchemaResolutionException.__init__": [
+  "avro.errors._safe_pretty"
+ ],
+ "avro.io": [
+  "avro.io._array_iterator",
+  "avro.io._map_iterator",
+  "avro.io._record_iterator"
+ ],
+ "avro.io.BinaryDecoder.bytes_remaining": [
+  "avro.io.BinaryDecoder.reader"
+ ],
+ "avro.io.BinaryDecoder.read": [
+  "avro.io.BinaryDecoder.bytes_remaining",
+  "avro.io.BinaryDecoder.reader"
+ ],
+ "avro.io.BinaryDecoder.read_boolean": [
+  "avro.io.BinaryDecoder.read"
+ ],
+ "avro.io.BinaryDecoder.read_bytes": [
+  "avro.io.BinaryDecoder.read",
+  "avro.io.BinaryDecoder.read_long"
+ ],
+ "avro.io.BinaryDecoder.read_date_from_int": [
+  "avro.io.BinaryDecoder.read_int"
+ ],
+ "avro.io.BinaryDecoder.read_decimal_from_bytes": [
+  "avro.io.BinaryDecoder.read_decimal_from_fixed",
+  "avro.io.BinaryDecoder.read_long"
+ ],
+ "avro.io.BinaryDecoder.read_decimal_from_fixed": [
+  "avro.io.BinaryDecoder.read"
+ ],
+ "avro.io.BinaryDecoder.read_double": [
+  "avro.io.BinaryDecoder.read"
+ ],
+ "avro.io.BinaryDecoder.read_float": [
+  "avro.io.BinaryDecoder.read"
+ ],
+ "avro.io.BinaryDecoder.read_int": [
+  "avro.io.BinaryDecoder.read_long"
+ ],
+ "avro.io.BinaryDecoder.read_long": [
+  "avro.io.BinaryDecoder.read"
+ ],
+ "avro.io.BinaryDecoder.read_time_micros_from_long": [
+  "avro.io.BinaryDecoder._build_time_object",
+  "avro.io.BinaryDecoder.read_long"
+ ],
+ "avro.io.BinaryDecoder.read_time_millis_from_int": [
+  "avro.io.BinaryDecoder._build_time_object",
+  "avro.io.BinaryDecoder.read_int"
+ ],
+ "avro.io.BinaryDecoder.read_timestamp_micros_from_long": [
+  "avro.io.BinaryDecoder.read_long"
+ ],
+ "avro.io.BinaryDecoder.read_timestamp_millis_from_long": [
+  "avro.io.BinaryDecoder.read_long"
+ ],
+ "avro.io.BinaryDecoder.read_utf8": [
+  "avro.io.BinaryDecoder.read_bytes"
+ ],
+ "avro.io.BinaryDecoder.skip": [
+  "avro.io.BinaryDecoder.reader"
+ ],
+ "avro.io.BinaryDecoder.skip_boolean": [
+  "avro.io.BinaryDecoder.skip"
+ ],
+ "avro.io.BinaryDecoder.skip_bytes": [
+  "avro.io.BinaryDecoder.bytes_remaining",
+  "avro.io.BinaryDecoder.read_long",
+  "avro.io.BinaryDecoder.skip"
+ ],
+ "avro.io.BinaryDecoder.skip_double": [
+  "avro.io.BinaryDecoder.skip"
+ ],
+ "avro.io.BinaryDecoder.skip_float": [
+  "avro.io.BinaryDecoder.skip"
+ ],
+ "avro.io.BinaryDecoder.skip_int": [
+  "avro.io.BinaryDecoder.skip_long"
+ ],
+ "avro.io.BinaryDecoder.skip_long": [
+  "avro.io.BinaryDecoder.read"
+ ],
+ "avro.io.BinaryDecoder.skip_utf8": [
+  "avro.io.BinaryDecoder.skip_bytes"
+ ],
+ "avro.io.BinaryEncoder.write": [
+  "avro.io.BinaryEncoder.writer"
+ ],
+ "avro.io.BinaryEncoder.write_boolean": [
+  "avro.io.BinaryEncoder.write"
+ ],
+ "avro.io.BinaryEncoder.write_bytes": [
+  "avro.io.BinaryEncoder.write",
+  "avro.io.BinaryEncoder.write_long"
+ ],
+ "avro.io.BinaryEncoder.write_date_int": [
+  "avro.io.BinaryEncoder.write_int"
+ ],
+ "avro.io.BinaryEncoder.write_decimal_bytes": [
+  "avro.io.BinaryEncoder.write",
+  "avro.io.BinaryEncoder.write_long"
+ ],
+ "avro.io.BinaryEncoder.write_decimal_fixed": [
+  "avro.io.BinaryEncoder.write"
+ ],
+ "avro.io.BinaryEncoder.write_double": [
+  "avro.io.BinaryEncoder.write"
+ ],
+ "avro.io.BinaryEncoder.write_float": [
+  "avro.io.BinaryEncoder.write"
+ ],
+ "avro.io.BinaryEncoder.write_int": [
+  "avro.io.BinaryEncoder.write_long"
+ ],
+ "avro.io.BinaryEncoder.write_long": [
+  "avro.io.BinaryEncoder.write"
+ ],
+ "avro.io.BinaryEncoder.write_time_micros_long": [
+  "avro.io.BinaryEncoder.write_long"
+ ],
+ "avro.io.BinaryEncoder.write_time_millis_int": [
+  "avro.io.BinaryEncoder.write_int"
+ ],
+ "avro.io.BinaryEncoder.write_timestamp_micros_long": [
+  "avro.io.BinaryEncoder._timedelta_total_microseconds",
+  "avro.io.BinaryEncoder.write_long"
+ ],
+ "avro.io.BinaryEncoder.write_timestamp_millis_long": [
+  "avro.io.BinaryEncoder._timedelta_total_microseconds",
+  "avro.io.BinaryEncoder.write_long"
+ ],
+ "avro.io.BinaryEncoder.write_utf8": [
+  "avro.io.BinaryEncoder.write_bytes"
+ ],
+ "avro.io.DatumReader": [
+  "avro.io.DatumReader.readers_schema",
+  "avro.io.DatumReader.writers_schema"
+ ],
+ "avro.io.DatumReader._ensure_collection_available": [
+  "avro.io.BinaryDecoder.bytes_remaining"
+ ],
+ "avro.io.DatumReader._read_default_value": [
+  "avro.io.DatumReader._read_default_value",
+  "avro.io.DatumReader.read_record"
+ ],
+ "avro.io.DatumReader._skip_block_bytes": [
+  "avro.io.BinaryDecoder.bytes_remaining",
+  "avro.io.BinaryDecoder.skip"
+ ],
+ "avro.io.DatumReader.read": [
+  "avro.io.DatumReader.read_data",
+  "avro.io.DatumReader.readers_schema",
+  "avro.io.DatumReader.writers_schema"
+ ],
+ "avro.io.DatumReader.read_array": [
+  "avro.io.BinaryDecoder.read_long",
+  "avro.io.BinaryDecoder.skip_long",
+  "avro.io.DatumReader._ensure_collection_available",
+  "avro.io.DatumReader.read_data",
+  "avro.io._collection_limits",
+  "avro.io._min_bytes_per_element"
+ ],
+ "avro.io.DatumReader.read_data": [
+  "avro.io.DatumReader.read_array",
+  "avro.io.DatumReader.read_data",
+  "avro.io.DatumReader.read_enum",
+  "avro.io.DatumReader.read_fixed",
+  "avro.io.DatumReader.read_map",
+  "avro.io.DatumReader.read_record",
+  "avro.io.DatumReader.read_union"
+ ],
+ "avro.io.DatumReader.read_enum": [
+  "avro.io.BinaryDecoder.read_int",
+  "avro.schema.EnumSchema.default",
+  "avro.schema.Field.default"
+ ],
+ "avro.io.DatumReader.read_fixed": [
+  "avro.io.BinaryDecoder.read"
+ ],
+ "avro.io.DatumReader.read_map": [
+  "avro.io.BinaryDecoder.read_long",
+  "avro.io.BinaryDecoder.read_utf8",
+  "avro.io.BinaryDecoder.skip_long",
+  "avro.io.DatumReader._ensure_collection_available",
+  "avro.io.DatumReader.read_data",
+  "avro.io._collection_limits",
+  "avro.io._min_bytes_per_element"
+ ],
+ "avro.io.DatumReader.read_record": [
+  "avro.io.DatumReader._read_default_value",
+  "avro.io.DatumReader.read_data",
+  "avro.io.DatumReader.read_record",
+  "avro.io.DatumReader.skip_data"
+ ],
+ "avro.io.DatumReader.read_union": [
+  "avro.io.BinaryDecoder.read_long",
+  "avro.io.DatumReader.read_data"
+ ],
+ "avro.io.DatumReader.readers_schema": [
+  "avro.io.DatumReader.readers_schema"
+ ],
+ "avro.io.DatumReader.skip_array": [
+  "avro.io.BinaryDecoder.read_long",
+  "avro.io.DatumReader._ensure_collection_available",
+  "avro.io.DatumReader._skip_block_bytes",
+  "avro.io.DatumReader.skip_data",
+  "avro.io._collection_limits",
+  "avro.io._min_bytes_per_element"
+ ],
+ "avro.io.DatumReader.skip_data": [
+  "avro.io.BinaryDecoder.skip_boolean",
+  "avro.io.BinaryDecoder.skip_bytes",
+  "avro.io.BinaryDecoder.skip_double",
+  "avro.io.BinaryDecoder.skip_float",
+  "avro.io.BinaryDecoder.skip_int",
+  "avro.io.BinaryDecoder.skip_long",
+  "avro.io.BinaryDecoder.skip_null",
+  "avro.io.BinaryDecoder.skip_utf8",
+  "avro.io.DatumReader.skip_array",
+  "avro.io.DatumReader.skip_enum",
+  "avro.io.DatumReader.skip_fixed",
+  "avro.io.DatumReader.skip_map",
+  "avro.io.DatumReader.skip_record",
+  "avro.io.DatumReader.skip_union"
+ ],
+ "avro.io.DatumReader.skip_enum": [
+  "avro.io.BinaryDecoder.skip_int"
+ ],
+ "avro.io.DatumReader.skip_fixed": [
+  "avro.io.BinaryDecoder.skip"
+ ],
+ "avro.io.DatumReader.skip_map": [
+  "avro.io.BinaryDecoder.read_long",
+  "avro.io.BinaryDecoder.skip_utf8",
+  "avro.io.DatumReader._ensure_collection_available",
+  "avro.io.DatumReader._skip_block_bytes",
+  "avro.io.DatumReader.skip_data",
+  "avro.io._collection_limits",
+  "avro.io._min_bytes_per_element"
+ ],
+ "avro.io.DatumReader.skip_record": [
+  "avro.io.DatumReader.skip_data"
+ ],
+ "avro.io.DatumReader.skip_union": [
+  "avro.io.BinaryDecoder.read_long",
+  "avro.io.DatumReader.skip_data"
+ ],
+ "avro.io.DatumReader.writers_schema": [
+  "avro.io.DatumReader.writers_schema"
+ ],
+ "avro.io.DatumWriter": [
+  "avro.io.DatumWriter.writers_schema"
+ ],
+ "avro.io.DatumWriter.write": [
+  "avro.io.DatumWriter.write_data",
+  "avro.io.DatumWriter.writers_schema",
+  "avro.io.validate"
+ ],
+ "avro.io.DatumWriter.write_array": [
+  "avro.io.BinaryEncoder.write_long",
+  "avro.io.DatumWriter.write_data"
+ ],
+ "avro.io.DatumWriter.write_data": [
+  "avro.io.BinaryEncoder.write_boolean",
+  "avro.io.BinaryEncoder.write_bytes",
+  "avro.io.BinaryEncoder.write_date_int",
+  "avro.io.BinaryEncoder.write_decimal_bytes",
+  "avro.io.BinaryEncoder.write_decimal_fixed",
+  "avro.io.BinaryEncoder.write_double",
+  "avro.io.BinaryEncoder.write_float",
+  "avro.io.BinaryEncoder.write_int",
+  "avro.io.BinaryEncoder.write_long",
+  "avro.io.BinaryEncoder.write_null",
+  "avro.io.BinaryEncoder.write_time_micros_long",
+  "avro.io.BinaryEncoder.write_time_millis_int",
+  "avro.io.BinaryEncoder.write_timestamp_micros_long",
+  "avro.io.BinaryEncoder.write_timestamp_millis_long",
+  "avro.io.BinaryEncoder.write_utf8",
+  "avro.io.DatumWriter.write_array",
+  "avro.io.DatumWriter.write_enum",
+  "avro.io.DatumWriter.write_fixed",
+  "avro.io.DatumWriter.write_map",
+  "avro.io.DatumWriter.write_record",
+  "avro.io.DatumWriter.write_union",
+  "avro.schema.FixedSchema.size"
+ ],
+ "avro.io.DatumWriter.write_enum": [
+  "avro.io.BinaryEncoder.write_int"
+ ],
+ "avro.io.DatumWriter.write_fixed": [
+  "avro.io.BinaryEncoder.write"
+ ],
+ "avro.io.DatumWriter.write_map": [
+  "avro.io.BinaryEncoder.write_long",
+  "avro.io.BinaryEncoder.write_utf8",
+  "avro.io.DatumWriter.write_data"
+ ],
+ "avro.io.DatumWriter.write_record": [
+  "avro.io.DatumWriter.write_data"
+ ],
+ "avro.io.DatumWriter.write_union": [
+  "avro.io.BinaryEncoder.write_long",
+  "avro.io.DatumWriter.write_data",
+  "avro.io.validate"
+ ],
+ "avro.io.DatumWriter.writers_schema": [
+  "avro.io.DatumWriter.writers_schema"
+ ],
+ "avro.io._iterate_node": [
+  "avro.io._default_iterator"
+ ],
+ "avro.io._max_collection_items": [
+  "avro.io._collection_limits"
+ ],
+ "avro.io._min_bytes_per_element": [
+  "avro.io._min_bytes_per_element"
+ ],
+ "avro.io.validate": [
+  "avro.io._iterate_node"
+ ],
+ "avro.ipc": [
+  "avro.ipc._load"
+ ],
+ "avro.ipc.BaseRequestor": [
+  "avro.ipc.BaseRequestor.remote_hash",
+  "avro.ipc.BaseRequestor.remote_protocol",
+  "avro.ipc.BaseRequestor.send_protocol"
+ ],
+ "avro.ipc.BaseRequestor.read_call_response": [
+  "avro.ipc.BaseRequestor.local_protocol",
+  "avro.ipc.BaseRequestor.read_response"
+ ],
+ "avro.ipc.BaseRequestor.read_handshake_response": [
+  "avro.ipc.BaseRequestor.send_protocol"
+ ],
+ "avro.ipc.BaseRequestor.remote_hash": [
+  "avro.ipc.BaseRequestor.remote_hash",
+  "avro.ipc.BaseRequestor.transceiver"
+ ],
+ "avro.ipc.BaseRequestor.remote_protocol": [
+  "avro.ipc.BaseRequestor.remote_protocol",
+  "avro.ipc.BaseRequestor.transceiver"
+ ],
+ "avro.ipc.BaseRequestor.request": [
+  "avro.ipc.BaseRequestor.__init__",
+  "avro.ipc.BaseRequestor.write_call_request",
+  "avro.ipc.BaseRequestor.write_handshake_request"
+ ],
+ "avro.ipc.BaseRequestor.send_protocol": [
+  "avro.ipc.BaseRequestor.send_protocol"
+ ],
+ "avro.ipc.BaseRequestor.write_call_request": [
+  "avro.ipc.BaseRequestor.local_protocol",
+  "avro.ipc.BaseRequestor.write_request"
+ ],
+ "avro.ipc.BaseRequestor.write_handshake_request": [
+  "avro.ipc.BaseRequestor.local_protocol",
+  "avro.ipc.BaseRequestor.send_protocol",
+  "avro.ipc.BaseRequestor.transceiver"
+ ],
+ "avro.ipc.FramedReader._read_buffer_length": [
+  "avro.io.BinaryDecoder.read",
+  "avro.io.DatumReader.read",
+  "avro.ipc.FramedReader.reader"
+ ],
+ "avro.ipc.FramedReader.read_framed_message": [
+  "avro.ipc.FramedReader._read_buffer_length",
+  "avro.ipc.FramedReader.reader"
+ ],
+ "avro.ipc.FramedWriter.write_buffer": [
+  "avro.ipc.FramedWriter.write_buffer_length",
+  "avro.ipc.FramedWriter.writer"
+ ],
+ "avro.ipc.FramedWriter.write_buffer_length": [
+  "avro.ipc.FramedWriter.writer"
+ ],
+ "avro.ipc.FramedWriter.write_framed_message": [
+  "avro.ipc.FramedWriter.write_buffer",
+  "avro.ipc.FramedWriter.write_buffer_length"
+ ],
+ "avro.ipc.HTTPTransceiver.read_framed_message": [
+  "avro.ipc.FramedReader.__init__",
+  "avro.ipc.FramedReader.read_framed_message"
+ ],
+ "avro.ipc.HTTPTransceiver.transceive": [
+  "avro.ipc.HTTPTransceiver.read_framed_message",
+  "avro.ipc.HTTPTransceiver.write_framed_message"
+ ],
+ "avro.ipc.HTTPTransceiver.write_framed_message": [
+  "avro.ipc.FramedWriter.__init__",
+  "avro.ipc.FramedWriter.write_framed_message",
+  "avro.ipc.FramedWriter.writer"
+ ],
+ "avro.ipc.Requestor.issue_request": [
+  "avro.ipc.BaseRequestor.read_call_response",
+  "avro.ipc.BaseRequestor.read_handshake_response",
+  "avro.ipc.BaseRequestor.request",
+  "avro.ipc.BaseRequestor.transceiver"
+ ],
+ "avro.ipc.Responder.__init__": [
+  "avro.ipc.Responder.local_hash",
+  "avro.ipc.Responder.local_protocol",
+  "avro.ipc.Responder.set_protocol_cache"
+ ],
+ "avro.ipc.Responder.get_protocol_cache": [
+  "avro.ipc.Responder.protocol_cache"
+ ],
+ "avro.ipc.Responder.local_hash": [
+  "avro.ipc.Responder.local_protocol"
+ ],
+ "avro.ipc.Responder.process_handshake": [
+  "avro.ipc.Responder.get_protocol_cache",
+  "avro.ipc.Responder.local_hash",
+  "avro.ipc.Responder.local_protocol",
+  "avro.ipc.Responder.set_protocol_cache"
+ ],
+ "avro.ipc.Responder.respond": [
+  "avro.ipc.BaseRequestor.request",
+  "avro.ipc.Responder.invoke",
+  "avro.ipc.Responder.local_protocol",
+  "avro.ipc.Responder.process_handshake",
+  "avro.ipc.Responder.read_request",
+  "avro.ipc.Responder.write_error",
+  "avro.ipc.Responder.write_response",
+  "avro.protocol.Message.request",
+  "avro.protocol.Message.response",
+  "avro.tether.tether_task.HTTPRequestor.request"
+ ],
+ "avro.ipc.Responder.set_protocol_cache": [
+  "avro.ipc.Responder.protocol_cache"
+ ],
+ "avro.ipc._load": [
+  "avro.tether.tether_task.TetherTask.open"
+ ],
+ "avro.name.Name.__eq__": [
+  "avro.name.Name.fullname"
+ ],
+ "avro.name.Name.__init__": [
+  "avro.name._validate_fullname"
+ ],
+ "avro.name.Name.get_space": [
+  "avro.name.Name.space"
+ ],
+ "avro.name.Names.add_name": [
+  "avro.name.Name.__init__",
+  "avro.name.Name.fullname"
+ ],
+ "avro.name.Names.get_name": [
+  "avro.name.Name.__init__",
+  "avro.name.Names.__init__"
+ ],
+ "avro.name.Names.has_name": [
+  "avro.name.Name.__init__"
+ ],
+ "avro.name._validate_fullname": [
+  "avro.name.validate_basename"
+ ],
+ "avro.protocol.Message.__init__": [
+  "avro.protocol._parse_errors",
+  "avro.protocol._parse_request",
+  "avro.protocol._parse_response"
+ ],
+ "avro.protocol.Message.__str__": [
+  "avro.protocol.Message.to_json"
+ ],
+ "avro.protocol.Message.errors": [
+  "avro.protocol._parse_errors"
+ ],
+ "avro.protocol.Message.request": [
+  "avro.protocol._parse_request"
+ ],
+ "avro.protocol.Message.response": [
+  "avro.protocol._parse_response"
+ ],
+ "avro.protocol.Message.to_json": [
+  "avro.protocol.Message.errors",
+  "avro.protocol.Message.request",
+  "avro.protocol.Message.response"
+ ],
+ "avro.protocol.Protocol.__eq__": [
+  "avro.protocol.Protocol.__str__"
+ ],
+ "avro.protocol.Protocol.__init__": [
+  "avro.protocol.Protocol.__str__",
+  "avro.protocol._parse_messages",
+  "avro.protocol._parse_types"
+ ],
+ "avro.protocol.Protocol.__str__": [
+  "avro.protocol.Protocol.to_json"
+ ],
+ "avro.protocol.Protocol.fullname": [
+  "avro.protocol.Protocol.name",
+  "avro.protocol.Protocol.namespace"
+ ],
+ "avro.protocol.Protocol.to_json": [
+  "avro.protocol.Protocol.messages",
+  "avro.protocol.Protocol.name",
+  "avro.protocol.Protocol.namespace",
+  "avro.protocol.Protocol.types"
+ ],
+ "avro.protocol.Protocol.types_dict": [
+  "avro.protocol.Protocol.types"
+ ],
+ "avro.protocol._parse_messages": [
+  "avro.protocol.Message.__init__"
+ ],
+ "avro.protocol.make_avpr_object": [
+  "avro.protocol.Protocol.__init__"
+ ],
+ "avro.protocol.parse": [
+  "avro.protocol.make_avpr_object"
+ ],
+ "avro.schema.ArraySchema.__init__": [
+  "avro.schema.PropertiesMixin.set_prop",
+  "avro.schema.Schema.__init__",
+  "avro.schema.make_avsc_object"
+ ],
+ "avro.schema.ArraySchema.items": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.ArraySchema.match": [
+  "avro.schema.ArraySchema.items"
+ ],
+ "avro.schema.ArraySchema.to_canonical_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.CanonicalPropertiesMixin.canonical_properties",
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.ArraySchema.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.PropertiesMixin.get_prop",
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.BytesDecimalSchema.__init__": [
+  "avro.schema.DecimalLogicalSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__",
+  "avro.schema.PropertiesMixin.set_prop"
+ ],
+ "avro.schema.BytesDecimalSchema.precision": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.BytesDecimalSchema.scale": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.BytesDecimalSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.CanonicalPropertiesMixin.canonical_properties": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.DateSchema.__init__": [
+  "avro.schema.LogicalSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__"
+ ],
+ "avro.schema.DateSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.DecimalLogicalSchema.__init__": [
+  "avro.schema.LogicalSchema.__init__"
+ ],
+ "avro.schema.EnumSchema.__init__": [
+  "avro.name.validate_basename",
+  "avro.schema.EnumSchema.default",
+  "avro.schema.NamedSchema.__init__",
+  "avro.schema.PropertiesMixin.set_prop"
+ ],
+ "avro.schema.EnumSchema.default": [
+  "avro.schema.EnumSchema.symbols",
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.EnumSchema.doc": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.EnumSchema.match": [
+  "avro.schema.PropertiesMixin.check_props"
+ ],
+ "avro.schema.EnumSchema.symbols": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.EnumSchema.to_canonical_json": [
+  "avro.schema.CanonicalPropertiesMixin.canonical_properties",
+  "avro.schema.EnumSchema.to_json",
+  "avro.schema.NamedSchema.fullname"
+ ],
+ "avro.schema.EnumSchema.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.NamedSchema.fullname",
+  "avro.schema.NamedSchema.name_ref",
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.EnumSchema.validate": [
+  "avro.schema.EnumSchema.symbols"
+ ],
+ "avro.schema.EqualByPropsMixin.__eq__": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.ErrorUnionSchema.__init__": [
+  "avro.schema.UnionSchema.__init__"
+ ],
+ "avro.schema.ErrorUnionSchema.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.UnionSchema.schemas"
+ ],
+ "avro.schema.Field.__init__": [
+  "avro.schema.PropertiesMixin.props",
+  "avro.schema.PropertiesMixin.set_prop",
+  "avro.schema.make_avsc_object"
+ ],
+ "avro.schema.Field.__str__": [
+  "avro.schema.Field.to_json"
+ ],
+ "avro.schema.Field.default": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.Field.doc": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.Field.order": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.Field.to_canonical_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.CanonicalPropertiesMixin.canonical_properties",
+  "avro.schema.make_avsc_object"
+ ],
+ "avro.schema.Field.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.PropertiesMixin.props",
+  "avro.schema.make_avsc_object"
+ ],
+ "avro.schema.FixedDecimalSchema.__init__": [
+  "avro.schema.DecimalLogicalSchema.__init__",
+  "avro.schema.FixedSchema.__init__",
+  "avro.schema.PropertiesMixin.set_prop"
+ ],
+ "avro.schema.FixedDecimalSchema.precision": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.FixedDecimalSchema.scale": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.FixedDecimalSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.FixedSchema.__init__": [
+  "avro.schema.NamedSchema.__init__",
+  "avro.schema.PropertiesMixin.set_prop"
+ ],
+ "avro.schema.FixedSchema.match": [
+  "avro.schema.PropertiesMixin.check_props"
+ ],
+ "avro.schema.FixedSchema.size": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.FixedSchema.to_canonical_json": [
+  "avro.schema.CanonicalPropertiesMixin.canonical_properties",
+  "avro.schema.NamedSchema.fullname"
+ ],
+ "avro.schema.FixedSchema.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.NamedSchema.fullname",
+  "avro.schema.NamedSchema.name_ref",
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.FixedSchema.validate": [
+  "avro.schema.FixedSchema.size"
+ ],
+ "avro.schema.MapSchema.__init__": [
+  "avro.schema.PropertiesMixin.set_prop",
+  "avro.schema.Schema.__init__",
+  "avro.schema.make_avsc_object"
+ ],
+ "avro.schema.MapSchema.match": [
+  "avro.schema.MapSchema.values"
+ ],
+ "avro.schema.MapSchema.to_canonical_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.CanonicalPropertiesMixin.canonical_properties",
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.MapSchema.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.PropertiesMixin.get_prop",
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.MapSchema.values": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.NamedSchema.__init__": [
+  "avro.name.Name.name",
+  "avro.name.Names.__init__",
+  "avro.protocol.Message.name",
+  "avro.protocol.Protocol.name",
+  "avro.schema.NamedSchema.name",
+  "avro.schema.PropertiesMixin.set_prop",
+  "avro.schema.Schema.__init__"
+ ],
+ "avro.schema.NamedSchema.name": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.NamedSchema.name_ref": [
+  "avro.schema.NamedSchema.fullname",
+  "avro.schema.NamedSchema.name",
+  "avro.schema.NamedSchema.namespace"
+ ],
+ "avro.schema.NamedSchema.namespace": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.PrimitiveSchema.__init__": [
+  "avro.schema.Schema.__init__"
+ ],
+ "avro.schema.PrimitiveSchema.to_canonical_json": [
+  "avro.schema.CanonicalPropertiesMixin.canonical_properties",
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.PrimitiveSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.PrimitiveSchema.validate": [
+  "avro.schema.PrimitiveSchema.__init__"
+ ],
+ "avro.schema.PropertiesMixin.get_prop": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.PropertiesMixin.other_props": [
+  "avro.schema.PropertiesMixin.props",
+  "avro.schema.get_other_props"
+ ],
+ "avro.schema.PropertiesMixin.set_prop": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.RecordSchema.__init__": [
+  "avro.name.Name.__init__",
+  "avro.name.Names.__init__",
+  "avro.schema.NamedSchema.__init__",
+  "avro.schema.PropertiesMixin.set_prop",
+  "avro.schema.RecordSchema.make_field_objects",
+  "avro.schema.Schema.__init__"
+ ],
+ "avro.schema.RecordSchema.doc": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.RecordSchema.fields": [
+  "avro.schema.PropertiesMixin.get_prop"
+ ],
+ "avro.schema.RecordSchema.fields_dict": [
+  "avro.schema.RecordSchema.fields",
+  "avro.schema.RecordSchema.fields_dict"
+ ],
+ "avro.schema.RecordSchema.make_field_objects": [
+  "avro.schema.Field.__init__",
+  "avro.schema.get_other_props"
+ ],
+ "avro.schema.RecordSchema.match": [
+  "avro.schema.PropertiesMixin.check_props"
+ ],
+ "avro.schema.RecordSchema.to_canonical_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.CanonicalPropertiesMixin.canonical_properties",
+  "avro.schema.NamedSchema.fullname",
+  "avro.schema.NamedSchema.name_ref",
+  "avro.schema.RecordSchema.fields"
+ ],
+ "avro.schema.RecordSchema.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.NamedSchema.fullname",
+  "avro.schema.NamedSchema.name_ref",
+  "avro.schema.PropertiesMixin.props",
+  "avro.schema.RecordSchema.fields"
+ ],
+ "avro.schema.RecordSchema.validate": [
+  "avro.schema.RecordSchema.fields"
+ ],
+ "avro.schema.Schema.__init__": [
+  "avro.schema.PropertiesMixin.props",
+  "avro.schema.PropertiesMixin.set_prop"
+ ],
+ "avro.schema.Schema.__str__": [
+  "avro.schema.Schema.to_json"
+ ],
+ "avro.schema.Schema.canonical_form": [
+  "avro.schema.Schema.to_canonical_json"
+ ],
+ "avro.schema.Schema.fingerprint": [
+  "avro.schema.Schema.canonical_form",
+  "avro.schema._crc_64_fingerprint"
+ ],
+ "avro.schema.TimeMicrosSchema.__init__": [
+  "avro.schema.LogicalSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__"
+ ],
+ "avro.schema.TimeMicrosSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.TimeMillisSchema.__init__": [
+  "avro.schema.LogicalSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__"
+ ],
+ "avro.schema.TimeMillisSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.TimestampMicrosSchema.__init__": [
+  "avro.schema.LogicalSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__"
+ ],
+ "avro.schema.TimestampMicrosSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.TimestampMicrosSchema.validate": [
+  "avro.schema._is_timezone_aware_datetime"
+ ],
+ "avro.schema.TimestampMillisSchema.__init__": [
+  "avro.schema.LogicalSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__"
+ ],
+ "avro.schema.TimestampMillisSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.TimestampMillisSchema.validate": [
+  "avro.schema._is_timezone_aware_datetime"
+ ],
+ "avro.schema.UUIDSchema.__init__": [
+  "avro.schema.LogicalSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__"
+ ],
+ "avro.schema.UUIDSchema.to_json": [
+  "avro.schema.PropertiesMixin.props"
+ ],
+ "avro.schema.UnionSchema.__init__": [
+  "avro.schema.Schema.__init__",
+  "avro.schema.make_avsc_object"
+ ],
+ "avro.schema.UnionSchema.match": [
+  "avro.schema.UnionSchema.schemas"
+ ],
+ "avro.schema.UnionSchema.to_canonical_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.UnionSchema.schemas"
+ ],
+ "avro.schema.UnionSchema.to_json": [
+  "avro.name.Names.__init__",
+  "avro.schema.UnionSchema.schemas"
+ ],
+ "avro.schema.UnionSchema.validate": [
+  "avro.schema.UnionSchema.schemas"
+ ],
+ "avro.schema.from_path": [
+  "avro.schema.parse"
+ ],
+ "avro.schema.make_avsc_object": [
+  "avro.name.Names.__init__",
+  "avro.schema.ArraySchema.__init__",
+  "avro.schema.EnumSchema.__init__",
+  "avro.schema.ErrorUnionSchema.__init__",
+  "avro.schema.FixedDecimalSchema.__init__",
+  "avro.schema.FixedSchema.__init__",
+  "avro.schema.MapSchema.__init__",
+  "avro.schema.PrimitiveSchema.__init__",
+  "avro.schema.RecordSchema.__init__",
+  "avro.schema.UnionSchema.__init__",
+  "avro.schema.get_other_props",
+  "avro.schema.make_logical_schema"
+ ],
+ "avro.schema.make_bytes_decimal_schema": [
+  "avro.schema.BytesDecimalSchema.__init__"
+ ],
+ "avro.schema.make_logical_schema": [
+  "avro.schema.make_bytes_decimal_schema"
+ ],
+ "avro.schema.parse": [
+  "avro.name.Names.__init__",
+  "avro.schema.make_avsc_object"
+ ],
+ "avro.tether": [
+  "avro.tether.util.find_port"
+ ],
+ "avro.tether.tether_task": [
+  "avro.tether.tether_task.TetherTask.open"
+ ],
+ "avro.tether.tether_task.Collector.collect": [
+  "avro.tether.tether_task.Collector.__init__"
+ ],
+ "avro.tether.tether_task.TetherTask": [
+  "avro.tether.tether_task.TetherTask.partitions"
+ ],
+ "avro.tether.tether_task.TetherTask.close": [
+  "avro.tether.tether_task.TetherTask.__init__"
+ ],
+ "avro.tether.tether_task.TetherTask.complete": [
+  "avro.tether.tether_task.HTTPRequestor.request",
+  "avro.tether.tether_task.TetherTask.fail",
+  "avro.tether.tether_task.TetherTask.reduceFlush"
+ ],
+ "avro.tether.tether_task.TetherTask.configure": [
+  "avro.tether.tether_task.Collector.__init__",
+  "avro.tether.tether_task.TetherTask.fail"
+ ],
+ "avro.tether.tether_task.TetherTask.count": [
+  "avro.tether.tether_task.HTTPRequestor.request"
+ ],
+ "avro.tether.tether_task.TetherTask.fail": [
+  "avro.tether.tether_task.HTTPRequestor.request",
+  "avro.tether.tether_task.TetherTask.close"
+ ],
+ "avro.tether.tether_task.TetherTask.input": [
+  "avro.tether.tether_task.TetherTask.fail",
+  "avro.tether.tether_task.TetherTask.map",
+  "avro.tether.tether_task.TetherTask.reduce",
+  "avro.tether.tether_task.TetherTask.reduceFlush",
+  "avro.tether.tether_task.keys_are_equal"
+ ],
+ "avro.tether.tether_task.TetherTask.open": [
+  "avro.tether.tether_task.HTTPRequestor.__init__",
+  "avro.tether.tether_task.HTTPRequestor.request",
+  "avro.tether.tether_task.TetherTask.fail"
+ ],
+ "avro.tether.tether_task.TetherTask.partitions": [
+  "avro.tether.tether_task.TetherTask.partitions"
+ ],
+ "avro.tether.tether_task.TetherTask.status": [
+  "avro.tether.tether_task.HTTPRequestor.request"
+ ],
+ "avro.tether.tether_task_runner": [
+  "avro.tether.tether_task_runner.TaskRunner.start"
+ ],
+ "avro.tether.tether_task_runner.HTTPHandlerGen.TaskRunnerHTTPHandler.do_POST": [
+  "avro.tether.tether_task_runner.HTTPHandlerGen.TaskRunnerHTTPHandler.__init__",
+  "avro.tether.tether_task_runner.TaskRunnerResponder.__init__"
+ ],
+ "avro.tether.tether_task_runner.TaskRunner.close": [
+  "avro.tether.tether_task_runner.TaskRunner.__init__"
+ ],
+ "avro.tether.tether_task_runner.TaskRunner.start": [
+  "avro.tether.tether_task_runner.TaskRunner.__init__",
+  "avro.tether.tether_task_runner.TaskRunner.start.thread_run"
+ ],
+ "avro.tether.tether_task_runner.TaskRunner.start.thread_run": [
+  "avro.tether.tether_task_runner.HTTPHandlerGen"
+ ],
+ "avro.tool": [
+  "avro.tool.main"
+ ],
+ "avro.tool.main": [
+  "avro.tool._parse_args",
+  "avro.tool.main_dump",
+  "avro.tool.main_rpcreceive",
+  "avro.tool.main_rpcsend"
+ ],
+ "avro.tool.main_rpcreceive": [
+  "avro.tool.run_server"
+ ],
+ "avro.tool.main_rpcsend": [
+  "avro.tool.send_message"
+ ],
+ "avro.tool.run_server": [
+  "avro.tool.GenericResponder.__init__"
+ ],
+ "avro.utils": [
+  "avro.utils._randbytes"
+ ]
+}

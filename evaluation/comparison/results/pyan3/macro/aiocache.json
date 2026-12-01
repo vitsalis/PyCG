@@ -1,0 +1,399 @@
+{
+ "aiocache.backends.memcached.MemcachedBackend.__init__": [
+  "aiocache.base.BaseCache.__init__"
+ ],
+ "aiocache.backends.memcached.MemcachedBackend._increment": [
+  "aiocache.backends.memcached.MemcachedBackend._set"
+ ],
+ "aiocache.backends.memcached.MemcachedBackend._redlock_release": [
+  "aiocache.backends.memcached.MemcachedBackend._delete"
+ ],
+ "aiocache.backends.memcached.MemcachedBackend._set": [
+  "aiocache.backends.memcached.MemcachedBackend._cas"
+ ],
+ "aiocache.backends.memcached.MemcachedCache.__init__": [
+  "aiocache.backends.memcached.MemcachedBackend.__init__"
+ ],
+ "aiocache.backends.memcached.MemcachedCache._build_key": [
+  "aiocache.base.BaseCache._build_key"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend.__delete": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend.__init__": [
+  "aiocache.base.BaseCache.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._add": [
+  "aiocache.backends.memory.SimpleMemoryBackend._set"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._clear": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__delete",
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._delete": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__delete",
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._expire": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__delete",
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._get": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._gets": [
+  "aiocache.backends.memory.SimpleMemoryBackend._get"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._multi_get": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._multi_set": [
+  "aiocache.backends.memory.SimpleMemoryBackend._set"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._redlock_release": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__delete",
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryBackend._set": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__delete",
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.memory.SimpleMemoryCache.__init__": [
+  "aiocache.backends.memory.SimpleMemoryBackend.__init__"
+ ],
+ "aiocache.backends.redis.RedisBackend.__init__": [
+  "aiocache.base.BaseCache.__init__"
+ ],
+ "aiocache.backends.redis.RedisBackend._cas": [
+  "aiocache.backends.redis.RedisBackend._raw"
+ ],
+ "aiocache.backends.redis.RedisBackend._gets": [
+  "aiocache.backends.redis.RedisBackend._get"
+ ],
+ "aiocache.backends.redis.RedisBackend._multi_set": [
+  "aiocache.backends.redis.RedisBackend.__init__",
+  "aiocache.backends.redis.RedisBackend.__multi_set_ttl"
+ ],
+ "aiocache.backends.redis.RedisBackend._redlock_release": [
+  "aiocache.backends.redis.RedisBackend._raw"
+ ],
+ "aiocache.backends.redis.RedisBackend._set": [
+  "aiocache.backends.redis.RedisBackend._cas"
+ ],
+ "aiocache.backends.redis.RedisCache.__init__": [
+  "aiocache.backends.redis.RedisBackend.__init__"
+ ],
+ "aiocache.backends.redis.RedisCache._build_key": [
+  "aiocache.base._ensure_key"
+ ],
+ "aiocache.base": [
+  "aiocache.base._Conn._inject_conn"
+ ],
+ "aiocache.base.API": [
+  "aiocache.base.BaseCache.set"
+ ],
+ "aiocache.base.API.aiocache_enabled": [
+  "aiocache.base.API.aiocache_enabled.enabled"
+ ],
+ "aiocache.base.API.aiocache_enabled.enabled": [
+  "aiocache.base.API.aiocache_enabled.enabled._enabled"
+ ],
+ "aiocache.base.API.plugins": [
+  "aiocache.base.API.plugins._plugins"
+ ],
+ "aiocache.base.API.timeout": [
+  "aiocache.base.API.timeout._timeout"
+ ],
+ "aiocache.base.API.timeout._timeout": [
+  "aiocache.base.API.timeout"
+ ],
+ "aiocache.base.BaseCache": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.plugins",
+  "aiocache.base.BaseCache.serializer"
+ ],
+ "aiocache.base.BaseCache.__aexit__": [
+  "aiocache.base.BaseCache.close"
+ ],
+ "aiocache.base.BaseCache.__init__": [
+  "aiocache.base.BaseCache._build_key"
+ ],
+ "aiocache.base.BaseCache._build_key": [
+  "aiocache.base._ensure_key"
+ ],
+ "aiocache.base.BaseCache.add": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._add",
+  "aiocache.base.BaseCache._get_ttl",
+  "aiocache.base.BaseCache.serializer",
+  "aiocache.serializers.serializers.BaseSerializer.dumps",
+  "aiocache.serializers.serializers.JsonSerializer.dumps",
+  "aiocache.serializers.serializers.MsgPackSerializer.dumps",
+  "aiocache.serializers.serializers.NullSerializer.dumps",
+  "aiocache.serializers.serializers.PickleSerializer.dumps",
+  "aiocache.serializers.serializers.StringSerializer.dumps"
+ ],
+ "aiocache.base.BaseCache.clear": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache._clear"
+ ],
+ "aiocache.base.BaseCache.close": [
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache._close"
+ ],
+ "aiocache.base.BaseCache.delete": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._delete"
+ ],
+ "aiocache.base.BaseCache.exists": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._exists"
+ ],
+ "aiocache.base.BaseCache.expire": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._expire"
+ ],
+ "aiocache.base.BaseCache.get": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._get",
+  "aiocache.base.BaseCache.serializer",
+  "aiocache.serializers.serializers.BaseSerializer.loads",
+  "aiocache.serializers.serializers.JsonSerializer.loads",
+  "aiocache.serializers.serializers.MsgPackSerializer.loads",
+  "aiocache.serializers.serializers.NullSerializer.loads",
+  "aiocache.serializers.serializers.PickleSerializer.loads",
+  "aiocache.serializers.serializers.StringSerializer.loads"
+ ],
+ "aiocache.base.BaseCache.get_connection": [
+  "aiocache.base._Conn.__init__"
+ ],
+ "aiocache.base.BaseCache.increment": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._increment"
+ ],
+ "aiocache.base.BaseCache.multi_get": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._multi_get",
+  "aiocache.base.BaseCache.serializer",
+  "aiocache.serializers.serializers.BaseSerializer.loads",
+  "aiocache.serializers.serializers.JsonSerializer.loads",
+  "aiocache.serializers.serializers.MsgPackSerializer.loads",
+  "aiocache.serializers.serializers.NullSerializer.loads",
+  "aiocache.serializers.serializers.PickleSerializer.loads",
+  "aiocache.serializers.serializers.StringSerializer.loads"
+ ],
+ "aiocache.base.BaseCache.multi_set": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._get_ttl",
+  "aiocache.base.BaseCache._multi_set",
+  "aiocache.base.BaseCache.serializer",
+  "aiocache.serializers.serializers.BaseSerializer.dumps",
+  "aiocache.serializers.serializers.JsonSerializer.dumps",
+  "aiocache.serializers.serializers.MsgPackSerializer.dumps",
+  "aiocache.serializers.serializers.NullSerializer.dumps",
+  "aiocache.serializers.serializers.PickleSerializer.dumps",
+  "aiocache.serializers.serializers.StringSerializer.dumps"
+ ],
+ "aiocache.base.BaseCache.plugins": [
+  "aiocache.base.BaseCache.plugins"
+ ],
+ "aiocache.base.BaseCache.raw": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache._raw",
+  "aiocache.base.BaseCache.serializer"
+ ],
+ "aiocache.base.BaseCache.serializer": [
+  "aiocache.base.BaseCache.serializer"
+ ],
+ "aiocache.base.BaseCache.set": [
+  "aiocache.base.API.aiocache_enabled",
+  "aiocache.base.API.plugins",
+  "aiocache.base.API.register",
+  "aiocache.base.API.timeout",
+  "aiocache.base.BaseCache.__init__",
+  "aiocache.base.BaseCache._get_ttl",
+  "aiocache.base.BaseCache._set",
+  "aiocache.base.BaseCache.serializer",
+  "aiocache.serializers.serializers.BaseSerializer.dumps",
+  "aiocache.serializers.serializers.JsonSerializer.dumps",
+  "aiocache.serializers.serializers.MsgPackSerializer.dumps",
+  "aiocache.serializers.serializers.NullSerializer.dumps",
+  "aiocache.serializers.serializers.PickleSerializer.dumps",
+  "aiocache.serializers.serializers.StringSerializer.dumps"
+ ],
+ "aiocache.base._Conn.__aenter__": [
+  "aiocache.base._Conn.__init__"
+ ],
+ "aiocache.base._Conn.__aexit__": [
+  "aiocache.base._Conn.__init__"
+ ],
+ "aiocache.base._Conn.__getattr__": [
+  "aiocache.base._Conn.__init__"
+ ],
+ "aiocache.base._Conn._inject_conn": [
+  "aiocache.base._Conn._inject_conn._do_inject_conn"
+ ],
+ "aiocache.decorators.cached.__call__": [
+  "aiocache.decorators._get_cache",
+  "aiocache.decorators.cached.__call__.wrapper"
+ ],
+ "aiocache.decorators.cached.__call__.wrapper": [
+  "aiocache.decorators.cached.decorator"
+ ],
+ "aiocache.decorators.cached.decorator": [
+  "aiocache.decorators.cached.get_cache_key",
+  "aiocache.decorators.cached.get_from_cache",
+  "aiocache.decorators.cached.set_in_cache"
+ ],
+ "aiocache.decorators.cached.get_cache_key": [
+  "aiocache.decorators.cached._key_from_args"
+ ],
+ "aiocache.decorators.cached.get_from_cache": [
+  "aiocache.decorators._get_cache"
+ ],
+ "aiocache.decorators.cached.set_in_cache": [
+  "aiocache.decorators._get_cache"
+ ],
+ "aiocache.decorators.cached_stampede.__init__": [
+  "aiocache.decorators.cached.__init__"
+ ],
+ "aiocache.decorators.cached_stampede.decorator": [
+  "aiocache.decorators._get_cache",
+  "aiocache.decorators.cached.get_cache_key",
+  "aiocache.decorators.cached.get_from_cache",
+  "aiocache.decorators.cached.set_in_cache",
+  "aiocache.lock.RedLock.__aenter__",
+  "aiocache.lock.RedLock.__aexit__",
+  "aiocache.lock.RedLock.__init__"
+ ],
+ "aiocache.decorators.multi_cached.__call__": [
+  "aiocache.decorators._get_cache",
+  "aiocache.decorators.multi_cached.__call__.wrapper"
+ ],
+ "aiocache.decorators.multi_cached.__call__.wrapper": [
+  "aiocache.decorators.multi_cached.decorator"
+ ],
+ "aiocache.decorators.multi_cached.decorator": [
+  "aiocache.decorators.multi_cached.get_cache_keys",
+  "aiocache.decorators.multi_cached.get_from_cache",
+  "aiocache.decorators.multi_cached.set_in_cache"
+ ],
+ "aiocache.decorators.multi_cached.get_cache_keys": [
+  "aiocache.decorators._get_args_dict",
+  "aiocache.decorators.multi_cached.__init__"
+ ],
+ "aiocache.decorators.multi_cached.get_from_cache": [
+  "aiocache.decorators._get_cache"
+ ],
+ "aiocache.decorators.multi_cached.set_in_cache": [
+  "aiocache.decorators._get_cache",
+  "aiocache.decorators.multi_cached.__init__"
+ ],
+ "aiocache.factory.Cache.from_url": [
+  "aiocache.factory.Cache.get_scheme_class"
+ ],
+ "aiocache.factory.Cache.get_scheme_class": [
+  "aiocache.factory.Cache._get_cache_class"
+ ],
+ "aiocache.factory.CacheHandler.create": [
+  "aiocache.factory.CacheHandler.get_alias_config",
+  "aiocache.factory._create_cache"
+ ],
+ "aiocache.factory.CacheHandler.get": [
+  "aiocache.factory.CacheHandler.get_alias_config",
+  "aiocache.factory._create_cache"
+ ],
+ "aiocache.factory.CacheHandler.get_alias_config": [
+  "aiocache.factory.CacheHandler.get_config"
+ ],
+ "aiocache.factory.CacheHandler.set_config": [
+  "aiocache.factory.CacheHandler.__init__"
+ ],
+ "aiocache.factory._create_cache": [
+  "aiocache.factory._class_from_string"
+ ],
+ "aiocache.lock.OptimisticLock.__aenter__": [
+  "aiocache.lock.OptimisticLock._acquire"
+ ],
+ "aiocache.lock.OptimisticLock.__init__": [
+  "aiocache.base.BaseCache.__init__"
+ ],
+ "aiocache.lock.OptimisticLock._acquire": [
+  "aiocache.base.BaseCache._gets"
+ ],
+ "aiocache.lock.OptimisticLock.cas": [
+  "aiocache.base.BaseCache.set"
+ ],
+ "aiocache.lock.RedLock.__aenter__": [
+  "aiocache.lock.RedLock._acquire"
+ ],
+ "aiocache.lock.RedLock.__aexit__": [
+  "aiocache.lock.RedLock._release"
+ ],
+ "aiocache.lock.RedLock.__init__": [
+  "aiocache.base.BaseCache.__init__"
+ ],
+ "aiocache.lock.RedLock._acquire": [
+  "aiocache.base.BaseCache._add",
+  "aiocache.lock.RedLock._wait_for_release"
+ ],
+ "aiocache.lock.RedLock._release": [
+  "aiocache.base.BaseCache._redlock_release",
+  "aiocache.lock.RedLock.__init__"
+ ],
+ "aiocache.plugins": [
+  "aiocache.plugins.BasePlugin.add_hook",
+  "aiocache.plugins.BasePlugin.do_nothing",
+  "aiocache.plugins.TimingPlugin.save_time"
+ ],
+ "aiocache.plugins.TimingPlugin.save_time": [
+  "aiocache.plugins.TimingPlugin.save_time.do_save_time"
+ ],
+ "aiocache.serializers.serializers.MsgPackSerializer.__init__": [
+  "aiocache.serializers.serializers.BaseSerializer.__init__"
+ ],
+ "aiocache.serializers.serializers.PickleSerializer.__init__": [
+  "aiocache.serializers.serializers.BaseSerializer.__init__"
+ ]
+}

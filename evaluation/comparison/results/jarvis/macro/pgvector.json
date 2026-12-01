@@ -1,0 +1,768 @@
+{
+ "<builtin>.RuntimeError": [],
+ "<builtin>.ValueError": [],
+ "<builtin>.classmethod": [],
+ "<builtin>.dict": [],
+ "<builtin>.enumerate": [],
+ "<builtin>.float": [],
+ "<builtin>.format": [],
+ "<builtin>.hasattr": [],
+ "<builtin>.int": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.len": [],
+ "<builtin>.list": [],
+ "<builtin>.memoryview": [],
+ "<builtin>.set": [],
+ "<builtin>.str": [],
+ "<builtin>.str.encode": [],
+ "<builtin>.str.join": [],
+ "<builtin>.super": [],
+ "<builtin>.type": [],
+ "<builtin>.zip": [],
+ "append": [],
+ "array.array": [],
+ "django.db.models.FloatField": [],
+ "django.db.models.Value": [],
+ "peewee.Expression": [],
+ "pgvector": [
+  "pgvector.bit",
+  "pgvector.halfvec",
+  "pgvector.sparsevec",
+  "pgvector.vector"
+ ],
+ "pgvector._utils": [],
+ "pgvector._utils.is_ndarray": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector._utils.is_sparse_array": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.asyncpg": [
+  "pgvector.asyncpg.register"
+ ],
+ "pgvector.asyncpg.register": [
+  "pgvector"
+ ],
+ "pgvector.asyncpg.register.register_vector": [
+  "<builtin>.str"
+ ],
+ "pgvector.bit": [
+  "pgvector._utils"
+ ],
+ "pgvector.bit.Bit": [
+  "<builtin>.classmethod"
+ ],
+ "pgvector.bit.Bit.__eq__": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.bit.Bit.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.int",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.set",
+  "<builtin>.str.join",
+  "pgvector._utils.is_ndarray"
+ ],
+ "pgvector.bit.Bit.__repr__": [
+  "pgvector.bit.Bit.to_text"
+ ],
+ "pgvector.bit.Bit.from_binary": [
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "<builtin>.memoryview",
+  "struct.unpack_from"
+ ],
+ "pgvector.bit.Bit.from_text": [
+  "<builtin>.str"
+ ],
+ "pgvector.bit.Bit.to_binary": [
+  "struct.pack"
+ ],
+ "pgvector.bit.Bit.to_list": [
+  "pgvector.bit.Bit.to_text"
+ ],
+ "pgvector.bit.Bit.to_text": [
+  "<builtin>.format"
+ ],
+ "pgvector.django": [
+  "pgvector.django.bit",
+  "pgvector.django.extensions",
+  "pgvector.django.functions",
+  "pgvector.django.halfvec",
+  "pgvector.django.indexes",
+  "pgvector.django.sparsevec",
+  "pgvector.django.vector"
+ ],
+ "pgvector.django.bit": [],
+ "pgvector.django.bit.BitField": [],
+ "pgvector.django.bit.BitField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.bit.BitField.deconstruct": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.bit.BitField.formfield": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.bit.BitFormField": [],
+ "pgvector.django.bit.BitFormField.to_python": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pgvector.django.extensions": [],
+ "pgvector.django.extensions.VectorExtension": [],
+ "pgvector.django.extensions.VectorExtension.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.functions": [
+  "pgvector"
+ ],
+ "pgvector.django.functions.BitDistanceBase": [
+  "django.db.models.FloatField"
+ ],
+ "pgvector.django.functions.BitDistanceBase.__init__": [
+  "<builtin>.hasattr",
+  "<builtin>.super",
+  "django.db.models.Value"
+ ],
+ "pgvector.django.functions.CosineDistance": [],
+ "pgvector.django.functions.DistanceBase": [
+  "django.db.models.FloatField"
+ ],
+ "pgvector.django.functions.DistanceBase.__init__": [
+  "<builtin>.hasattr",
+  "<builtin>.isinstance",
+  "<builtin>.super",
+  "django.db.models.Value",
+  "pgvector.vector.Vector.__init__",
+  "pgvector.vector.Vector.to_text"
+ ],
+ "pgvector.django.functions.HammingDistance": [],
+ "pgvector.django.functions.JaccardDistance": [],
+ "pgvector.django.functions.L1Distance": [],
+ "pgvector.django.functions.L2Distance": [],
+ "pgvector.django.functions.MaxInnerProduct": [],
+ "pgvector.django.halfvec": [
+  "pgvector"
+ ],
+ "pgvector.django.halfvec.HalfVectorField": [],
+ "pgvector.django.halfvec.HalfVectorField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.halfvec.HalfVectorField.deconstruct": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.halfvec.HalfVectorField.formfield": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.halfvec.HalfVectorField.from_db_value": [
+  "pgvector.halfvec.HalfVector._from_db"
+ ],
+ "pgvector.django.halfvec.HalfVectorField.get_prep_value": [
+  "pgvector.halfvec.HalfVector._to_db"
+ ],
+ "pgvector.django.halfvec.HalfVectorField.to_python": [
+  "<builtin>.isinstance",
+  "pgvector.halfvec.HalfVector._from_db"
+ ],
+ "pgvector.django.halfvec.HalfVectorField.value_to_string": [
+  "pgvector.django.halfvec.HalfVectorField.get_prep_value"
+ ],
+ "pgvector.django.halfvec.HalfVectorFormField": [],
+ "pgvector.django.halfvec.HalfVectorFormField.to_python": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pgvector.django.indexes": [],
+ "pgvector.django.indexes.HnswIndex": [],
+ "pgvector.django.indexes.HnswIndex.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.indexes.HnswIndex.deconstruct": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.indexes.HnswIndex.get_with_params": [
+  "append"
+ ],
+ "pgvector.django.indexes.IvfflatIndex": [],
+ "pgvector.django.indexes.IvfflatIndex.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.indexes.IvfflatIndex.deconstruct": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.indexes.IvfflatIndex.get_with_params": [
+  "append"
+ ],
+ "pgvector.django.sparsevec": [
+  "pgvector"
+ ],
+ "pgvector.django.sparsevec.SparseVectorField": [],
+ "pgvector.django.sparsevec.SparseVectorField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.sparsevec.SparseVectorField.deconstruct": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.sparsevec.SparseVectorField.formfield": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.sparsevec.SparseVectorField.from_db_value": [
+  "pgvector.sparsevec.SparseVector._from_db"
+ ],
+ "pgvector.django.sparsevec.SparseVectorField.get_prep_value": [
+  "pgvector.sparsevec.SparseVector._to_db"
+ ],
+ "pgvector.django.sparsevec.SparseVectorField.to_python": [
+  "pgvector.sparsevec.SparseVector._from_db"
+ ],
+ "pgvector.django.sparsevec.SparseVectorField.value_to_string": [
+  "pgvector.django.sparsevec.SparseVectorField.get_prep_value"
+ ],
+ "pgvector.django.sparsevec.SparseVectorFormField": [],
+ "pgvector.django.sparsevec.SparseVectorFormField.to_python": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pgvector.django.sparsevec.SparseVectorWidget": [],
+ "pgvector.django.sparsevec.SparseVectorWidget.format_value": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pgvector.django.vector": [
+  "pgvector"
+ ],
+ "pgvector.django.vector.VectorField": [],
+ "pgvector.django.vector.VectorField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.vector.VectorField.deconstruct": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.vector.VectorField.formfield": [
+  "<builtin>.super"
+ ],
+ "pgvector.django.vector.VectorField.from_db_value": [
+  "pgvector.vector.Vector._from_db"
+ ],
+ "pgvector.django.vector.VectorField.get_prep_value": [
+  "pgvector.vector.Vector._to_db"
+ ],
+ "pgvector.django.vector.VectorField.to_python": [
+  "<builtin>.isinstance",
+  "pgvector.vector.Vector._from_db"
+ ],
+ "pgvector.django.vector.VectorField.value_to_string": [
+  "pgvector.django.vector.VectorField.get_prep_value"
+ ],
+ "pgvector.django.vector.VectorFormField": [],
+ "pgvector.django.vector.VectorFormField.to_python": [
+  "<builtin>.isinstance",
+  "<builtin>.super"
+ ],
+ "pgvector.halfvec": [
+  "pgvector._utils"
+ ],
+ "pgvector.halfvec.HalfVector": [
+  "<builtin>.classmethod"
+ ],
+ "pgvector.halfvec.HalfVector.__eq__": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.halfvec.HalfVector.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "array.array",
+  "pgvector._utils.is_ndarray"
+ ],
+ "pgvector.halfvec.HalfVector.__repr__": [
+  "pgvector.halfvec.HalfVector.to_list"
+ ],
+ "pgvector.halfvec.HalfVector._from_db": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.halfvec.HalfVector._from_text": [
+  "<builtin>.float"
+ ],
+ "pgvector.halfvec.HalfVector._to_db": [
+  "<builtin>.isinstance",
+  "<builtin>.str.join"
+ ],
+ "pgvector.halfvec.HalfVector.dimensions": [
+  "<builtin>.len"
+ ],
+ "pgvector.halfvec.HalfVector.from_binary": [
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "<builtin>.memoryview",
+  "array.array"
+ ],
+ "pgvector.halfvec.HalfVector.from_text": [],
+ "pgvector.halfvec.HalfVector.to_binary": [
+  "<builtin>.len",
+  "<builtin>.memoryview",
+  "array.array"
+ ],
+ "pgvector.halfvec.HalfVector.to_list": [
+  "<builtin>.len",
+  "<builtin>.list"
+ ],
+ "pgvector.halfvec.HalfVector.to_text": [
+  "<builtin>.str.join"
+ ],
+ "pgvector.peewee": [
+  "pgvector.peewee.bit",
+  "pgvector.peewee.halfvec",
+  "pgvector.peewee.sparsevec",
+  "pgvector.peewee.vector"
+ ],
+ "pgvector.peewee.bit": [],
+ "pgvector.peewee.bit.FixedBitField": [],
+ "pgvector.peewee.bit.FixedBitField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.peewee.bit.FixedBitField._distance": [
+  "peewee.Expression"
+ ],
+ "pgvector.peewee.bit.FixedBitField.hamming_distance": [
+  "pgvector.peewee.bit.FixedBitField._distance"
+ ],
+ "pgvector.peewee.bit.FixedBitField.jaccard_distance": [
+  "pgvector.peewee.bit.FixedBitField._distance"
+ ],
+ "pgvector.peewee.halfvec": [
+  "pgvector"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField": [],
+ "pgvector.peewee.halfvec.HalfVectorField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField._distance": [
+  "peewee.Expression"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField.cosine_distance": [
+  "pgvector.peewee.halfvec.HalfVectorField._distance"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField.db_value": [
+  "pgvector.halfvec.HalfVector._to_db"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField.l1_distance": [
+  "pgvector.peewee.halfvec.HalfVectorField._distance"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField.l2_distance": [
+  "pgvector.peewee.halfvec.HalfVectorField._distance"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField.max_inner_product": [
+  "pgvector.peewee.halfvec.HalfVectorField._distance"
+ ],
+ "pgvector.peewee.halfvec.HalfVectorField.python_value": [
+  "pgvector.halfvec.HalfVector._from_db"
+ ],
+ "pgvector.peewee.sparsevec": [
+  "pgvector"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField": [],
+ "pgvector.peewee.sparsevec.SparseVectorField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField._distance": [
+  "peewee.Expression"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField.cosine_distance": [
+  "pgvector.peewee.sparsevec.SparseVectorField._distance"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField.db_value": [
+  "pgvector.sparsevec.SparseVector._to_db"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField.l1_distance": [
+  "pgvector.peewee.sparsevec.SparseVectorField._distance"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField.l2_distance": [
+  "pgvector.peewee.sparsevec.SparseVectorField._distance"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField.max_inner_product": [
+  "pgvector.peewee.sparsevec.SparseVectorField._distance"
+ ],
+ "pgvector.peewee.sparsevec.SparseVectorField.python_value": [
+  "pgvector.sparsevec.SparseVector._from_db"
+ ],
+ "pgvector.peewee.vector": [
+  "pgvector"
+ ],
+ "pgvector.peewee.vector.VectorField": [],
+ "pgvector.peewee.vector.VectorField.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.peewee.vector.VectorField._distance": [
+  "peewee.Expression"
+ ],
+ "pgvector.peewee.vector.VectorField.cosine_distance": [
+  "pgvector.peewee.vector.VectorField._distance"
+ ],
+ "pgvector.peewee.vector.VectorField.db_value": [
+  "pgvector.vector.Vector._to_db"
+ ],
+ "pgvector.peewee.vector.VectorField.l1_distance": [
+  "pgvector.peewee.vector.VectorField._distance"
+ ],
+ "pgvector.peewee.vector.VectorField.l2_distance": [
+  "pgvector.peewee.vector.VectorField._distance"
+ ],
+ "pgvector.peewee.vector.VectorField.max_inner_product": [
+  "pgvector.peewee.vector.VectorField._distance"
+ ],
+ "pgvector.peewee.vector.VectorField.python_value": [
+  "pgvector.vector.Vector._from_db"
+ ],
+ "pgvector.pg8000": [
+  "pgvector.pg8000.register"
+ ],
+ "pgvector.pg8000.register": [
+  "pgvector"
+ ],
+ "pgvector.pg8000.register.register_vector": [
+  "<builtin>.RuntimeError",
+  "<builtin>.dict",
+  "typing.cast"
+ ],
+ "pgvector.psycopg": [
+  "pgvector.psycopg.register"
+ ],
+ "pgvector.psycopg.bit": [
+  "pgvector"
+ ],
+ "pgvector.psycopg.bit.BitBinaryDumper": [],
+ "pgvector.psycopg.bit.BitDumper": [],
+ "pgvector.psycopg.bit.register_bit_info": [
+  "<builtin>.type"
+ ],
+ "pgvector.psycopg.halfvec": [
+  "pgvector"
+ ],
+ "pgvector.psycopg.halfvec.HalfVectorBinaryDumper": [],
+ "pgvector.psycopg.halfvec.HalfVectorBinaryLoader": [],
+ "pgvector.psycopg.halfvec.HalfVectorBinaryLoader.load": [
+  "pgvector.halfvec.HalfVector.from_binary"
+ ],
+ "pgvector.psycopg.halfvec.HalfVectorDumper": [],
+ "pgvector.psycopg.halfvec.HalfVectorLoader": [],
+ "pgvector.psycopg.halfvec.HalfVectorLoader.load": [
+  "<builtin>.isinstance",
+  "pgvector.halfvec.HalfVector.from_text"
+ ],
+ "pgvector.psycopg.halfvec.register_halfvec_info": [
+  "<builtin>.type"
+ ],
+ "pgvector.psycopg.register": [
+  "pgvector.psycopg.bit",
+  "pgvector.psycopg.halfvec",
+  "pgvector.psycopg.sparsevec",
+  "pgvector.psycopg.vector"
+ ],
+ "pgvector.psycopg.register.register_vector": [
+  "pgvector.psycopg.bit.register_bit_info",
+  "pgvector.psycopg.halfvec.register_halfvec_info",
+  "pgvector.psycopg.sparsevec.register_sparsevec_info",
+  "pgvector.psycopg.vector.register_vector_info"
+ ],
+ "pgvector.psycopg.register.register_vector_async": [
+  "pgvector.psycopg.bit.register_bit_info",
+  "pgvector.psycopg.halfvec.register_halfvec_info",
+  "pgvector.psycopg.sparsevec.register_sparsevec_info",
+  "pgvector.psycopg.vector.register_vector_info"
+ ],
+ "pgvector.psycopg.sparsevec": [
+  "pgvector"
+ ],
+ "pgvector.psycopg.sparsevec.SparseVectorBinaryDumper": [],
+ "pgvector.psycopg.sparsevec.SparseVectorBinaryLoader": [],
+ "pgvector.psycopg.sparsevec.SparseVectorBinaryLoader.load": [
+  "pgvector.sparsevec.SparseVector.from_binary"
+ ],
+ "pgvector.psycopg.sparsevec.SparseVectorDumper": [],
+ "pgvector.psycopg.sparsevec.SparseVectorLoader": [],
+ "pgvector.psycopg.sparsevec.SparseVectorLoader.load": [
+  "<builtin>.isinstance",
+  "pgvector.sparsevec.SparseVector.from_text"
+ ],
+ "pgvector.psycopg.sparsevec.register_sparsevec_info": [
+  "<builtin>.type"
+ ],
+ "pgvector.psycopg.vector": [
+  "pgvector",
+  "pgvector._utils"
+ ],
+ "pgvector.psycopg.vector.VectorBinaryDumper": [],
+ "pgvector.psycopg.vector.VectorBinaryDumper.dump": [
+  "<builtin>.isinstance",
+  "pgvector.vector.Vector.__init__",
+  "pgvector.vector.Vector.to_binary"
+ ],
+ "pgvector.psycopg.vector.VectorBinaryLoader": [],
+ "pgvector.psycopg.vector.VectorBinaryLoader.load": [
+  "pgvector.vector.Vector.from_binary"
+ ],
+ "pgvector.psycopg.vector.VectorDumper": [],
+ "pgvector.psycopg.vector.VectorDumper.dump": [
+  "<builtin>.isinstance",
+  "<builtin>.str.encode",
+  "pgvector.vector.Vector.__init__",
+  "pgvector.vector.Vector.to_text"
+ ],
+ "pgvector.psycopg.vector.VectorLoader": [],
+ "pgvector.psycopg.vector.VectorLoader.load": [
+  "<builtin>.isinstance",
+  "pgvector.vector.Vector.from_text"
+ ],
+ "pgvector.psycopg.vector.register_vector_info": [
+  "<builtin>.type"
+ ],
+ "pgvector.psycopg2": [
+  "pgvector.psycopg2.register"
+ ],
+ "pgvector.psycopg2.halfvec": [
+  "pgvector"
+ ],
+ "pgvector.psycopg2.halfvec.HalfvecAdapter": [],
+ "pgvector.psycopg2.halfvec.HalfvecAdapter.getquoted": [
+  "psycopg2.extensions.adapt"
+ ],
+ "pgvector.psycopg2.halfvec.cast_halfvec": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "pgvector.halfvec.HalfVector.from_text"
+ ],
+ "pgvector.psycopg2.halfvec.register_halfvec_info": [
+  "psycopg2.extensions.new_array_type",
+  "psycopg2.extensions.new_type",
+  "psycopg2.extensions.register_adapter",
+  "psycopg2.extensions.register_type"
+ ],
+ "pgvector.psycopg2.register": [
+  "pgvector.psycopg2.halfvec",
+  "pgvector.psycopg2.sparsevec",
+  "pgvector.psycopg2.vector"
+ ],
+ "pgvector.psycopg2.register.register_vector": [
+  "<builtin>.dict",
+  "<builtin>.isinstance",
+  "pgvector.psycopg2.halfvec.register_halfvec_info",
+  "pgvector.psycopg2.sparsevec.register_sparsevec_info",
+  "pgvector.psycopg2.vector.register_vector_info"
+ ],
+ "pgvector.psycopg2.sparsevec": [
+  "pgvector"
+ ],
+ "pgvector.psycopg2.sparsevec.SparsevecAdapter": [],
+ "pgvector.psycopg2.sparsevec.SparsevecAdapter.getquoted": [
+  "psycopg2.extensions.adapt"
+ ],
+ "pgvector.psycopg2.sparsevec.cast_sparsevec": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "pgvector.sparsevec.SparseVector.from_text"
+ ],
+ "pgvector.psycopg2.sparsevec.register_sparsevec_info": [
+  "psycopg2.extensions.new_array_type",
+  "psycopg2.extensions.new_type",
+  "psycopg2.extensions.register_adapter",
+  "psycopg2.extensions.register_type"
+ ],
+ "pgvector.psycopg2.vector": [
+  "pgvector",
+  "pgvector._utils"
+ ],
+ "pgvector.psycopg2.vector.VectorAdapter": [],
+ "pgvector.psycopg2.vector.VectorAdapter.__init__": [
+  "<builtin>.isinstance",
+  "pgvector.vector.Vector.__init__"
+ ],
+ "pgvector.psycopg2.vector.VectorAdapter.getquoted": [
+  "pgvector.vector.Vector.to_text",
+  "psycopg2.extensions.adapt"
+ ],
+ "pgvector.psycopg2.vector.cast_vector": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "pgvector.vector.Vector.from_text"
+ ],
+ "pgvector.psycopg2.vector.register_vector_info": [
+  "psycopg2.extensions.new_array_type",
+  "psycopg2.extensions.new_type",
+  "psycopg2.extensions.register_adapter",
+  "psycopg2.extensions.register_type"
+ ],
+ "pgvector.sparsevec": [
+  "pgvector._utils"
+ ],
+ "pgvector.sparsevec.Sentinel": [],
+ "pgvector.sparsevec.SparseVector": [
+  "<builtin>.classmethod",
+  "typing.overload"
+ ],
+ "pgvector.sparsevec.SparseVector.__eq__": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.sparsevec.SparseVector.__repr__": [
+  "<builtin>.dict",
+  "<builtin>.zip"
+ ],
+ "pgvector.sparsevec.SparseVector._from_db": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.sparsevec.SparseVector._from_dense": [
+  "<builtin>.enumerate",
+  "<builtin>.float",
+  "<builtin>.len"
+ ],
+ "pgvector.sparsevec.SparseVector._from_dict": [
+  "<builtin>.float",
+  "<builtin>.int"
+ ],
+ "pgvector.sparsevec.SparseVector._from_sparse": [
+  "<builtin>.ValueError",
+  "<builtin>.float",
+  "<builtin>.hasattr",
+  "<builtin>.len",
+  "<builtin>.zip",
+  "typing.cast"
+ ],
+ "pgvector.sparsevec.SparseVector._to_db": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.sparsevec.SparseVector.from_binary": [
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "<builtin>.list",
+  "struct.unpack_from"
+ ],
+ "pgvector.sparsevec.SparseVector.from_text": [
+  "<builtin>.float",
+  "<builtin>.int",
+  "<builtin>.len"
+ ],
+ "pgvector.sparsevec.SparseVector.to_binary": [
+  "<builtin>.len",
+  "struct.pack"
+ ],
+ "pgvector.sparsevec.SparseVector.to_coo": [
+  "<builtin>.len",
+  "scipy.sparse.coo_array"
+ ],
+ "pgvector.sparsevec.SparseVector.to_list": [
+  "<builtin>.zip"
+ ],
+ "pgvector.sparsevec.SparseVector.to_numpy": [
+  "<builtin>.zip"
+ ],
+ "pgvector.sparsevec.SparseVector.to_text": [
+  "<builtin>.float",
+  "<builtin>.int",
+  "<builtin>.zip"
+ ],
+ "pgvector.sqlalchemy": [
+  "pgvector.sqlalchemy.bit",
+  "pgvector.sqlalchemy.functions",
+  "pgvector.sqlalchemy.halfvec",
+  "pgvector.sqlalchemy.sparsevec",
+  "pgvector.sqlalchemy.vector"
+ ],
+ "pgvector.sqlalchemy.bit": [],
+ "pgvector.sqlalchemy.bit.BIT": [],
+ "pgvector.sqlalchemy.bit.BIT.Comparator": [],
+ "pgvector.sqlalchemy.bit.BIT.process_bind_param": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.sqlalchemy.functions": [],
+ "pgvector.sqlalchemy.functions.avg": [],
+ "pgvector.sqlalchemy.halfvec": [
+  "pgvector"
+ ],
+ "pgvector.sqlalchemy.halfvec.HALFVEC": [
+  "sqlalchemy.types.String"
+ ],
+ "pgvector.sqlalchemy.halfvec.HALFVEC.Comparator": [],
+ "pgvector.sqlalchemy.halfvec.HALFVEC.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.sqlalchemy.sparsevec": [
+  "pgvector"
+ ],
+ "pgvector.sqlalchemy.sparsevec.SPARSEVEC": [
+  "sqlalchemy.types.String"
+ ],
+ "pgvector.sqlalchemy.sparsevec.SPARSEVEC.Comparator": [],
+ "pgvector.sqlalchemy.sparsevec.SPARSEVEC.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.sqlalchemy.vector": [
+  "pgvector"
+ ],
+ "pgvector.sqlalchemy.vector.VECTOR": [
+  "sqlalchemy.types.String"
+ ],
+ "pgvector.sqlalchemy.vector.VECTOR.Comparator": [],
+ "pgvector.sqlalchemy.vector.VECTOR.__init__": [
+  "<builtin>.super"
+ ],
+ "pgvector.vector": [
+  "pgvector._utils"
+ ],
+ "pgvector.vector.Vector": [
+  "<builtin>.classmethod"
+ ],
+ "pgvector.vector.Vector.__eq__": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.vector.Vector.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "array.array",
+  "pgvector._utils.is_ndarray"
+ ],
+ "pgvector.vector.Vector.__repr__": [
+  "pgvector.vector.Vector.to_list"
+ ],
+ "pgvector.vector.Vector._from_db": [
+  "<builtin>.isinstance"
+ ],
+ "pgvector.vector.Vector._from_text": [
+  "<builtin>.float"
+ ],
+ "pgvector.vector.Vector._to_db": [
+  "<builtin>.isinstance",
+  "<builtin>.str.join"
+ ],
+ "pgvector.vector.Vector.dimensions": [
+  "<builtin>.len"
+ ],
+ "pgvector.vector.Vector.from_binary": [
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "<builtin>.memoryview",
+  "array.array"
+ ],
+ "pgvector.vector.Vector.from_text": [],
+ "pgvector.vector.Vector.to_binary": [
+  "<builtin>.len",
+  "<builtin>.memoryview",
+  "array.array"
+ ],
+ "pgvector.vector.Vector.to_list": [],
+ "pgvector.vector.Vector.to_text": [
+  "<builtin>.str.join"
+ ],
+ "psycopg2.extensions.adapt": [],
+ "psycopg2.extensions.new_array_type": [],
+ "psycopg2.extensions.new_type": [],
+ "psycopg2.extensions.register_adapter": [],
+ "psycopg2.extensions.register_type": [],
+ "scipy.sparse.coo_array": [],
+ "sqlalchemy.types.String": [],
+ "struct.pack": [],
+ "struct.unpack_from": [],
+ "typing.cast": [],
+ "typing.overload": []
+}

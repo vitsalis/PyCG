@@ -1,0 +1,205 @@
+{
+ "nodeenv": [
+  "nodeenv.main"
+ ],
+ "nodeenv._comparator_constraints": [
+  "nodeenv._is_wildcard"
+ ],
+ "nodeenv._download_node_file": [
+  "nodeenv.create_logger",
+  "nodeenv.urlopen"
+ ],
+ "nodeenv._get_last_node_version": [
+  "nodeenv._get_last_node_version.version_filter",
+  "nodeenv._get_versions_json",
+  "nodeenv.create_logger",
+  "nodeenv.is_riscv64",
+  "nodeenv.is_x86_64_musl"
+ ],
+ "nodeenv._get_last_node_version.version_filter": [
+  "nodeenv._has_platform_build",
+  "nodeenv._is_prerelease"
+ ],
+ "nodeenv._get_versions_json": [
+  "nodeenv.urlopen"
+ ],
+ "nodeenv._has_platform_build": [
+  "nodeenv.is_riscv64",
+  "nodeenv.is_x86_64_musl"
+ ],
+ "nodeenv._parse_comparator": [
+  "nodeenv._comparator_constraints"
+ ],
+ "nodeenv.build_node_from_src": [
+  "nodeenv.callit",
+  "nodeenv.create_logger",
+  "nodeenv.mkdir",
+  "nodeenv.parse_version"
+ ],
+ "nodeenv.callit": [
+  "nodeenv.create_logger"
+ ],
+ "nodeenv.copy_node_from_prebuilt": [
+  "nodeenv.copytree",
+  "nodeenv.create_logger",
+  "nodeenv.make_executable",
+  "nodeenv.mkdir",
+  "nodeenv.writefile"
+ ],
+ "nodeenv.copytree": [
+  "nodeenv.copytree"
+ ],
+ "nodeenv.create_environment": [
+  "nodeenv.create_logger",
+  "nodeenv.get_installed_node_version",
+  "nodeenv.install_activate",
+  "nodeenv.install_node",
+  "nodeenv.install_npm",
+  "nodeenv.install_npm_win",
+  "nodeenv.install_packages",
+  "nodeenv.mkdir",
+  "nodeenv.node_version_from_args",
+  "nodeenv.parse_version",
+  "nodeenv.set_predeactivate_hook"
+ ],
+ "nodeenv.create_logger": [
+  "nodeenv.create_logger.emit"
+ ],
+ "nodeenv.download_node_src": [
+  "nodeenv._download_node_file",
+  "nodeenv._extract_zip",
+  "nodeenv.create_logger",
+  "nodeenv.tarfile_open"
+ ],
+ "nodeenv.find_system_node": [
+  "nodeenv.remove_env_bin_from_path"
+ ],
+ "nodeenv.get_env_dir": [
+  "nodeenv.create_logger"
+ ],
+ "nodeenv.get_installed_node_version": [
+  "nodeenv.clear_output",
+  "nodeenv.parse_version"
+ ],
+ "nodeenv.get_last_lts_node_version": [
+  "nodeenv._get_last_node_version"
+ ],
+ "nodeenv.get_last_stable_node_version": [
+  "nodeenv._get_last_node_version"
+ ],
+ "nodeenv.get_node_bin_url": [
+  "nodeenv.get_root_url",
+  "nodeenv.is_x86_64_musl"
+ ],
+ "nodeenv.get_node_src_url": [
+  "nodeenv.get_root_url"
+ ],
+ "nodeenv.get_node_versions": [
+  "nodeenv._get_versions_json"
+ ],
+ "nodeenv.get_root_url": [
+  "nodeenv.parse_version"
+ ],
+ "nodeenv.install_activate": [
+  "nodeenv.callit",
+  "nodeenv.create_logger",
+  "nodeenv.find_system_node",
+  "nodeenv.is_python_venv_script",
+  "nodeenv.mkdir",
+  "nodeenv.writefile"
+ ],
+ "nodeenv.install_node": [
+  "nodeenv.create_logger",
+  "nodeenv.install_node_wrapped"
+ ],
+ "nodeenv.install_node_wrapped": [
+  "nodeenv.build_node_from_src",
+  "nodeenv.copy_node_from_prebuilt",
+  "nodeenv.create_logger",
+  "nodeenv.download_node_src",
+  "nodeenv.get_node_bin_url",
+  "nodeenv.get_node_src_url",
+  "nodeenv.report_node_download_error"
+ ],
+ "nodeenv.install_npm": [
+  "nodeenv.create_logger"
+ ],
+ "nodeenv.install_npm_win": [
+  "nodeenv.create_logger",
+  "nodeenv.tarfile_open",
+  "nodeenv.urlopen"
+ ],
+ "nodeenv.install_packages": [
+  "nodeenv._read_packages",
+  "nodeenv.callit",
+  "nodeenv.create_logger"
+ ],
+ "nodeenv.main": [
+  "nodeenv.Config._dump",
+  "nodeenv.Config._load",
+  "nodeenv._is_exact_version",
+  "nodeenv.create_environment",
+  "nodeenv.create_logger",
+  "nodeenv.find_system_node",
+  "nodeenv.get_env_dir",
+  "nodeenv.get_last_lts_node_version",
+  "nodeenv.get_last_stable_node_version",
+  "nodeenv.install_packages",
+  "nodeenv.is_riscv64",
+  "nodeenv.is_x86_64_musl",
+  "nodeenv.make_certifi_context",
+  "nodeenv.parse_args",
+  "nodeenv.print_node_versions",
+  "nodeenv.resolve_node_version",
+  "nodeenv.split_url_auth"
+ ],
+ "nodeenv.make_certifi_context": [
+  "nodeenv.create_logger"
+ ],
+ "nodeenv.match_node_range": [
+  "nodeenv._pad_version"
+ ],
+ "nodeenv.mkdir": [
+  "nodeenv.create_logger"
+ ],
+ "nodeenv.node_version_from_args": [
+  "nodeenv.clear_output",
+  "nodeenv.find_system_node",
+  "nodeenv.parse_version"
+ ],
+ "nodeenv.parse_args": [
+  "nodeenv.make_parser"
+ ],
+ "nodeenv.parse_node_range": [
+  "nodeenv._parse_comparator"
+ ],
+ "nodeenv.print_node_versions": [
+  "nodeenv.create_logger",
+  "nodeenv.get_node_versions"
+ ],
+ "nodeenv.report_node_download_error": [
+  "nodeenv.create_logger"
+ ],
+ "nodeenv.resolve_node_version": [
+  "nodeenv._get_versions_json",
+  "nodeenv._has_platform_build",
+  "nodeenv._is_prerelease",
+  "nodeenv._pad_version",
+  "nodeenv.create_logger",
+  "nodeenv.match_node_range",
+  "nodeenv.parse_node_range",
+  "nodeenv.parse_version"
+ ],
+ "nodeenv.set_predeactivate_hook": [
+  "nodeenv.writefile"
+ ],
+ "nodeenv.urlopen": [
+  "nodeenv._urlopen",
+  "nodeenv.create_logger",
+  "nodeenv.get_proxy_settings"
+ ],
+ "nodeenv.writefile": [
+  "nodeenv.create_logger",
+  "nodeenv.make_executable"
+ ]
+}

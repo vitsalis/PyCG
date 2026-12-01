@@ -1,0 +1,457 @@
+{
+ "<builtin>.ValueError": [],
+ "<builtin>.all": [],
+ "<builtin>.any": [],
+ "<builtin>.bool": [],
+ "<builtin>.dict.get": [],
+ "<builtin>.dict.items": [],
+ "<builtin>.enumerate": [],
+ "<builtin>.getattr": [],
+ "<builtin>.hash": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.len": [],
+ "<builtin>.map": [],
+ "<builtin>.object": [],
+ "<builtin>.open": [],
+ "<builtin>.print": [],
+ "<builtin>.property": [],
+ "<builtin>.repr": [],
+ "<builtin>.reversed": [],
+ "<builtin>.set": [],
+ "<builtin>.sorted": [],
+ "<builtin>.staticmethod": [],
+ "<builtin>.str": [],
+ "<builtin>.str.encode": [],
+ "<builtin>.str.join": [],
+ "<builtin>.super": [],
+ "<builtin>.type": [],
+ "<builtin>.vars": [],
+ "append": [],
+ "collections.defaultdict": [],
+ "extend": [],
+ "functools.partial": [],
+ "pathlib.Path": [],
+ "vulture": [
+  "vulture.core",
+  "vulture.version"
+ ],
+ "vulture.__main__": [
+  "vulture.core",
+  "vulture.core.main"
+ ],
+ "vulture.config": [
+  "vulture.version"
+ ],
+ "vulture.config.InputError": [],
+ "vulture.config.InputError.__init__": [],
+ "vulture.config._check_input_config": [
+  "<builtin>.type",
+  "vulture.config.InputError.__init__"
+ ],
+ "vulture.config._check_output_config": [
+  "vulture.config.InputError.__init__"
+ ],
+ "vulture.config._parse_args": [
+  "<builtin>.object",
+  "<builtin>.vars",
+  "vulture.config._check_input_config"
+ ],
+ "vulture.config._parse_toml": [
+  "vulture.config._check_input_config"
+ ],
+ "vulture.config.make_config": [
+  "<builtin>.dict.items",
+  "<builtin>.open",
+  "<builtin>.print",
+  "<builtin>.str",
+  "vulture.config._check_output_config",
+  "vulture.config._parse_args",
+  "vulture.config._parse_toml"
+ ],
+ "vulture.core": [
+  "vulture.config",
+  "vulture.lines",
+  "vulture.noqa",
+  "vulture.reachability",
+  "vulture.utils"
+ ],
+ "vulture.core.Item": [
+  "<builtin>.property"
+ ],
+ "vulture.core.Item.__eq__": [
+  "vulture.core.Item._tuple"
+ ],
+ "vulture.core.Item.__hash__": [
+  "<builtin>.hash",
+  "vulture.core.Item._tuple"
+ ],
+ "vulture.core.Item.__init__": [],
+ "vulture.core.Item.__repr__": [
+  "<builtin>.repr"
+ ],
+ "vulture.core.Item._tuple": [],
+ "vulture.core.Item.get_report": [
+  "vulture.utils.format_path"
+ ],
+ "vulture.core.Item.get_whitelist_string": [
+  "vulture.utils.format_path"
+ ],
+ "vulture.core.Vulture": [
+  "<builtin>.property",
+  "<builtin>.staticmethod"
+ ],
+ "vulture.core.Vulture.__init__": [
+  "functools.partial",
+  "pathlib.Path",
+  "vulture.core.Vulture.__init__.get_list",
+  "vulture.reachability.Reachability.__init__",
+  "vulture.utils.LoggingSet.__init__"
+ ],
+ "vulture.core.Vulture.__init__.get_list": [
+  "vulture.utils.LoggingList.__init__"
+ ],
+ "vulture.core.Vulture._add_aliases": [
+  "<builtin>.isinstance",
+  "vulture.core.Vulture._define",
+  "vulture.utils.LoggingSet.add"
+ ],
+ "vulture.core.Vulture._define": [
+  "vulture.core.Item.__init__",
+  "vulture.core.Vulture._define.ignored",
+  "vulture.core.Vulture._log",
+  "vulture.lines.get_first_line_number",
+  "vulture.lines.get_last_line_number",
+  "vulture.utils.LoggingList.append"
+ ],
+ "vulture.core.Vulture._define.ignored": [
+  "vulture.core._ignore_function",
+  "vulture.core._ignore_import",
+  "vulture.core._ignore_method",
+  "vulture.core._ignore_variable",
+  "vulture.core._match",
+  "vulture.noqa.ignore_line"
+ ],
+ "vulture.core.Vulture._define_variable": [
+  "vulture.core.Vulture._define"
+ ],
+ "vulture.core.Vulture._handle_new_format_string": [
+  "vulture.core.Vulture._handle_new_format_string.is_identifier",
+  "vulture.utils.LoggingSet.add"
+ ],
+ "vulture.core.Vulture._handle_new_format_string.is_identifier": [
+  "<builtin>.bool"
+ ],
+ "vulture.core.Vulture._is_locals_call": [
+  "<builtin>.isinstance"
+ ],
+ "vulture.core.Vulture._log": [
+  "<builtin>.map",
+  "<builtin>.print",
+  "<builtin>.str.encode",
+  "<builtin>.str.join"
+ ],
+ "vulture.core.Vulture.generic_visit": [
+  "<builtin>.isinstance",
+  "vulture.core.Vulture.visit"
+ ],
+ "vulture.core.Vulture.get_unused_code": [
+  "<builtin>.ValueError",
+  "<builtin>.sorted"
+ ],
+ "vulture.core.Vulture.report": [
+  "vulture.core.Vulture._log",
+  "vulture.core.Vulture.get_unused_code"
+ ],
+ "vulture.core.Vulture.scan": [
+  "<builtin>.str",
+  "pathlib.Path",
+  "vulture.core.Vulture._log",
+  "vulture.core.Vulture.scan.handle_syntax_error",
+  "vulture.noqa.parse_noqa",
+  "vulture.reachability.Reachability.reset",
+  "vulture.utils.format_path"
+ ],
+ "vulture.core.Vulture.scan.handle_syntax_error": [
+  "vulture.core.Vulture._log",
+  "vulture.utils.format_path"
+ ],
+ "vulture.core.Vulture.scavenge": [
+  "<builtin>.str",
+  "pathlib.Path",
+  "vulture.core.Vulture._log",
+  "vulture.core.Vulture.scan",
+  "vulture.core.Vulture.scavenge.exclude_path",
+  "vulture.core.Vulture.scavenge.prepare_pattern",
+  "vulture.utils.get_modules",
+  "vulture.utils.read_file"
+ ],
+ "vulture.core.Vulture.scavenge.exclude_path": [
+  "vulture.core._match"
+ ],
+ "vulture.core.Vulture.scavenge.prepare_pattern": [
+  "<builtin>.any"
+ ],
+ "vulture.core.Vulture.unused_attrs": [
+  "vulture.core._get_unused_items"
+ ],
+ "vulture.core.Vulture.unused_classes": [
+  "vulture.core._get_unused_items"
+ ],
+ "vulture.core.Vulture.unused_funcs": [
+  "vulture.core._get_unused_items"
+ ],
+ "vulture.core.Vulture.unused_imports": [
+  "vulture.core._get_unused_items"
+ ],
+ "vulture.core.Vulture.unused_methods": [
+  "vulture.core._get_unused_items"
+ ],
+ "vulture.core.Vulture.unused_props": [
+  "vulture.core._get_unused_items"
+ ],
+ "vulture.core.Vulture.unused_vars": [
+  "vulture.core._get_unused_items"
+ ],
+ "vulture.core.Vulture.visit": [
+  "<builtin>.getattr",
+  "<builtin>.isinstance",
+  "vulture.core.Vulture._log",
+  "vulture.core.Vulture.generic_visit",
+  "vulture.core.Vulture.visit",
+  "vulture.reachability.Reachability.visit"
+ ],
+ "vulture.core.Vulture.visit_Assign": [
+  "<builtin>.isinstance",
+  "vulture.core._assigns_special_variable__all__",
+  "vulture.utils.LoggingSet.add",
+  "vulture.utils.is_ast_string"
+ ],
+ "vulture.core.Vulture.visit_AsyncFunctionDef": [
+  "vulture.core.Vulture.visit_FunctionDef"
+ ],
+ "vulture.core.Vulture.visit_Attribute": [
+  "<builtin>.isinstance",
+  "vulture.core.Vulture._define",
+  "vulture.utils.LoggingSet.add"
+ ],
+ "vulture.core.Vulture.visit_BinOp": [
+  "<builtin>.isinstance",
+  "<builtin>.set",
+  "vulture.core.Vulture._is_locals_call",
+  "vulture.utils.is_ast_string"
+ ],
+ "vulture.core.Vulture.visit_Call": [
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "vulture.core.Vulture._handle_new_format_string",
+  "vulture.core.Vulture._is_locals_call",
+  "vulture.utils.LoggingSet.add",
+  "vulture.utils.is_ast_string"
+ ],
+ "vulture.core.Vulture.visit_ClassDef": [
+  "vulture.core.Vulture._log",
+  "vulture.core._match",
+  "vulture.utils.get_decorator_name"
+ ],
+ "vulture.core.Vulture.visit_FunctionDef": [
+  "<builtin>.any",
+  "vulture.core.Vulture._define",
+  "vulture.core.Vulture._log",
+  "vulture.core._match",
+  "vulture.utils.get_decorator_name"
+ ],
+ "vulture.core.Vulture.visit_Import": [
+  "vulture.core.Vulture._add_aliases"
+ ],
+ "vulture.core.Vulture.visit_ImportFrom": [
+  "vulture.core.Vulture._add_aliases"
+ ],
+ "vulture.core.Vulture.visit_MatchClass": [
+  "vulture.utils.LoggingSet.add"
+ ],
+ "vulture.core.Vulture.visit_Name": [
+  "<builtin>.isinstance",
+  "vulture.core.Vulture._define_variable",
+  "vulture.utils.LoggingSet.add"
+ ],
+ "vulture.core.Vulture.visit_arg": [
+  "vulture.core.Vulture._define_variable"
+ ],
+ "vulture.core._assigns_special_variable__all__": [
+  "<builtin>.any",
+  "<builtin>.isinstance"
+ ],
+ "vulture.core._get_unused_items": [
+  "<builtin>.set"
+ ],
+ "vulture.core._ignore_class": [
+  "vulture.core._is_test_file"
+ ],
+ "vulture.core._ignore_function": [
+  "vulture.core._is_test_file"
+ ],
+ "vulture.core._ignore_import": [],
+ "vulture.core._ignore_method": [
+  "vulture.core._is_special_name",
+  "vulture.core._is_test_file"
+ ],
+ "vulture.core._ignore_variable": [
+  "vulture.core._is_special_name"
+ ],
+ "vulture.core._is_special_name": [],
+ "vulture.core._is_test_file": [
+  "vulture.core._match"
+ ],
+ "vulture.core._match": [
+  "<builtin>.any"
+ ],
+ "vulture.core.main": [
+  "<builtin>.print",
+  "vulture.config.make_config",
+  "vulture.core.Vulture.__init__",
+  "vulture.core.Vulture.report",
+  "vulture.core.Vulture.scavenge"
+ ],
+ "vulture.lines": [],
+ "vulture.lines.get_first_line_number": [
+  "<builtin>.getattr"
+ ],
+ "vulture.lines.get_last_line_number": [],
+ "vulture.noqa": [],
+ "vulture.noqa._parse_error_codes": [],
+ "vulture.noqa.ignore_line": [],
+ "vulture.noqa.parse_noqa": [
+  "<builtin>.dict.get",
+  "<builtin>.enumerate",
+  "collections.defaultdict",
+  "vulture.noqa._parse_error_codes"
+ ],
+ "vulture.reachability": [
+  "vulture.utils"
+ ],
+ "vulture.reachability.Reachability": [
+  "<builtin>.staticmethod"
+ ],
+ "vulture.reachability.Reachability.__init__": [
+  "<builtin>.set"
+ ],
+ "vulture.reachability.Reachability._body_has_break": [
+  "<builtin>.isinstance",
+  "vulture.reachability.Reachability._body_has_break"
+ ],
+ "vulture.reachability.Reachability._can_else_fall_through": [
+  "vulture.reachability.Reachability._can_fall_through_statements_analysis"
+ ],
+ "vulture.reachability.Reachability._can_fall_through": [],
+ "vulture.reachability.Reachability._can_fall_through_statements_analysis": [
+  "<builtin>.enumerate",
+  "vulture.reachability.Reachability._can_fall_through"
+ ],
+ "vulture.reachability.Reachability._handle_reachability_if": [
+  "<builtin>.bool",
+  "<builtin>.isinstance",
+  "vulture.reachability.Reachability._can_else_fall_through",
+  "vulture.reachability.Reachability._can_fall_through_statements_analysis",
+  "vulture.reachability.Reachability._mark_as_no_fall_through",
+  "vulture.utils.condition_is_always_false",
+  "vulture.utils.condition_is_always_true"
+ ],
+ "vulture.reachability.Reachability._handle_reachability_if_expr": [
+  "<builtin>.isinstance",
+  "vulture.utils.condition_is_always_false",
+  "vulture.utils.condition_is_always_true"
+ ],
+ "vulture.reachability.Reachability._handle_reachability_try": [
+  "<builtin>.any",
+  "<builtin>.bool",
+  "vulture.reachability.Reachability._can_fall_through_statements_analysis",
+  "vulture.reachability.Reachability._mark_as_no_fall_through"
+ ],
+ "vulture.reachability.Reachability._handle_reachability_while": [
+  "<builtin>.isinstance",
+  "vulture.reachability.Reachability._body_has_break",
+  "vulture.reachability.Reachability._can_fall_through_statements_analysis",
+  "vulture.reachability.Reachability._mark_as_no_fall_through",
+  "vulture.utils.condition_is_always_false",
+  "vulture.utils.condition_is_always_true"
+ ],
+ "vulture.reachability.Reachability._mark_as_no_fall_through": [],
+ "vulture.reachability.Reachability.reset": [
+  "<builtin>.set"
+ ],
+ "vulture.reachability.Reachability.visit": [
+  "<builtin>.isinstance",
+  "vulture.reachability.Reachability._can_fall_through_statements_analysis",
+  "vulture.reachability.Reachability._handle_reachability_if",
+  "vulture.reachability.Reachability._handle_reachability_if_expr",
+  "vulture.reachability.Reachability._handle_reachability_try",
+  "vulture.reachability.Reachability._handle_reachability_while",
+  "vulture.reachability.Reachability._mark_as_no_fall_through"
+ ],
+ "vulture.utils": [],
+ "vulture.utils.ExitCode": [],
+ "vulture.utils.LoggingList": [],
+ "vulture.utils.LoggingList.__init__": [
+  "<builtin>.super"
+ ],
+ "vulture.utils.LoggingList.append": [
+  "<builtin>.print",
+  "<builtin>.super"
+ ],
+ "vulture.utils.LoggingSet": [],
+ "vulture.utils.LoggingSet.__init__": [
+  "<builtin>.super"
+ ],
+ "vulture.utils.LoggingSet.add": [
+  "<builtin>.print",
+  "<builtin>.super"
+ ],
+ "vulture.utils.VultureInputException": [],
+ "vulture.utils._safe_eval": [
+  "<builtin>.all",
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "vulture.utils._safe_eval"
+ ],
+ "vulture.utils.condition_is_always_false": [
+  "vulture.utils._safe_eval"
+ ],
+ "vulture.utils.condition_is_always_true": [
+  "vulture.utils._safe_eval"
+ ],
+ "vulture.utils.format_path": [],
+ "vulture.utils.get_decorator_name": [
+  "<builtin>.isinstance",
+  "<builtin>.reversed",
+  "append"
+ ],
+ "vulture.utils.get_modules": [
+  "append",
+  "extend"
+ ],
+ "vulture.utils.is_ast_string": [
+  "<builtin>.isinstance"
+ ],
+ "vulture.utils.read_file": [],
+ "vulture.version": [],
+ "vulture.whitelists.argparse_whitelist": [],
+ "vulture.whitelists.ast_whitelist": [
+  "whitelist_utils.Whitelist"
+ ],
+ "vulture.whitelists.collections_whitelist": [],
+ "vulture.whitelists.ctypes_whitelist": [],
+ "vulture.whitelists.enum_whitelist": [],
+ "vulture.whitelists.enum_whitelist.EnumWhitelist": [],
+ "vulture.whitelists.logging_whitelist": [],
+ "vulture.whitelists.pint_whitelist": [],
+ "vulture.whitelists.socketserver_whitelist": [],
+ "vulture.whitelists.ssl_whitelist": [],
+ "vulture.whitelists.string_whitelist": [],
+ "vulture.whitelists.sys_whitelist": [],
+ "vulture.whitelists.threading_whitelist": [],
+ "vulture.whitelists.unittest_whitelist": [],
+ "vulture.whitelists.whitelist_utils": [],
+ "vulture.whitelists.whitelist_utils.Whitelist": [],
+ "whitelist_utils.Whitelist": []
+}

@@ -1,0 +1,466 @@
+{
+ "pymysql": [
+  "pymysql.times.DateFromTicks",
+  "pymysql.times.TimeFromTicks",
+  "pymysql.times.TimestampFromTicks"
+ ],
+ "pymysql._auth.caching_sha2_password_auth": [
+  "pymysql._auth._roundtrip",
+  "pymysql._auth.scramble_caching_sha2",
+  "pymysql._auth.sha2_rsa_encrypt"
+ ],
+ "pymysql._auth.ed25519_password": [
+  "pymysql._auth._init_nacl",
+  "pymysql._auth._scalar_clamp"
+ ],
+ "pymysql._auth.scramble_native_password": [
+  "pymysql._auth._my_crypt"
+ ],
+ "pymysql._auth.sha256_password_auth": [
+  "pymysql._auth._roundtrip",
+  "pymysql._auth.sha2_rsa_encrypt"
+ ],
+ "pymysql._auth.sha2_rsa_encrypt": [
+  "pymysql._auth._xor_password"
+ ],
+ "pymysql.charset": [
+  "pymysql.charset.Charset.__init__",
+  "pymysql.charset.Charsets.add",
+  "pymysql.charset.Charsets.by_id",
+  "pymysql.charset.Charsets.by_name"
+ ],
+ "pymysql.charset.Charsets.by_name": [
+  "pymysql.charset.Charsets.__init__"
+ ],
+ "pymysql.connections.Connection": [
+  "pymysql.connections.Connection._force_close"
+ ],
+ "pymysql.connections.Connection.__exit__": [
+  "pymysql.connections.Connection.close"
+ ],
+ "pymysql.connections.Connection.__init__": [
+  "pymysql.connections.Connection.__init__._config",
+  "pymysql.connections.Connection._create_ssl_ctx",
+  "pymysql.connections.Connection.connect",
+  "pymysql.optionfile.Parser.__init__"
+ ],
+ "pymysql.connections.Connection.__init__._config": [
+  "pymysql.optionfile.Parser.get"
+ ],
+ "pymysql.connections.Connection._escape_string": [
+  "pymysql.converters.escape_string"
+ ],
+ "pymysql.connections.Connection._execute_command": [
+  "pymysql.connections.Connection._write_bytes",
+  "pymysql.connections.Connection.next_result",
+  "pymysql.connections.Connection.write_packet",
+  "pymysql.connections.MySQLResult._finish_unbuffered_query",
+  "pymysql.protocol.dump_packet"
+ ],
+ "pymysql.connections.Connection._force_close": [
+  "pymysql.connections.Connection._create_ssl_ctx"
+ ],
+ "pymysql.connections.Connection._get_auth_plugin_handler": [
+  "pymysql.connections.Connection.__init__"
+ ],
+ "pymysql.connections.Connection._get_server_information": [
+  "pymysql.connections.Connection._read_packet"
+ ],
+ "pymysql.connections.Connection._process_auth": [
+  "pymysql._auth.caching_sha2_password_auth",
+  "pymysql._auth.ed25519_password",
+  "pymysql._auth.scramble_native_password",
+  "pymysql._auth.sha256_password_auth",
+  "pymysql.connections.Connection._read_packet",
+  "pymysql.connections.Connection.write_packet"
+ ],
+ "pymysql.connections.Connection._read_bytes": [
+  "pymysql.connections.Connection._force_close"
+ ],
+ "pymysql.connections.Connection._read_ok_packet": [
+  "pymysql.connections.Connection._read_packet",
+  "pymysql.protocol.OKPacketWrapper.__init__"
+ ],
+ "pymysql.connections.Connection._read_packet": [
+  "pymysql.connections.Connection._force_close",
+  "pymysql.connections.Connection._read_bytes",
+  "pymysql.protocol.MysqlPacket.__init__",
+  "pymysql.protocol.MysqlPacket.is_error_packet",
+  "pymysql.protocol.MysqlPacket.raise_for_error",
+  "pymysql.protocol.dump_packet"
+ ],
+ "pymysql.connections.Connection._read_query_result": [
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult.init_unbuffered_query",
+  "pymysql.connections.MySQLResult.read"
+ ],
+ "pymysql.connections.Connection._request_authentication": [
+  "pymysql._auth.caching_sha2_password_auth",
+  "pymysql._auth.scramble_caching_sha2",
+  "pymysql._auth.scramble_native_password",
+  "pymysql._auth.sha256_password_auth",
+  "pymysql.connections.Connection.__init__",
+  "pymysql.connections.Connection.__init__._config",
+  "pymysql.connections.Connection._create_ssl_ctx",
+  "pymysql.connections.Connection._get_auth_plugin_handler",
+  "pymysql.connections.Connection._process_auth",
+  "pymysql.connections.Connection._read_packet",
+  "pymysql.connections.Connection.write_packet",
+  "pymysql.connections._lenenc_int"
+ ],
+ "pymysql.connections.Connection._send_autocommit_mode": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_ok_packet",
+  "pymysql.connections.Connection.escape"
+ ],
+ "pymysql.connections.Connection._write_bytes": [
+  "pymysql.connections.Connection._force_close"
+ ],
+ "pymysql.connections.Connection.affected_rows": [
+  "pymysql.connections.Connection._read_query_result"
+ ],
+ "pymysql.connections.Connection.autocommit": [
+  "pymysql.connections.Connection._send_autocommit_mode",
+  "pymysql.connections.Connection.get_autocommit"
+ ],
+ "pymysql.connections.Connection.begin": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_ok_packet"
+ ],
+ "pymysql.connections.Connection.close": [
+  "pymysql.connections.Connection._force_close",
+  "pymysql.connections.Connection._write_bytes",
+  "pymysql.err.Error.__init__"
+ ],
+ "pymysql.connections.Connection.commit": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_ok_packet"
+ ],
+ "pymysql.connections.Connection.connect": [
+  "pymysql.connections.Connection.__init__._config",
+  "pymysql.connections.Connection._force_close",
+  "pymysql.connections.Connection._get_server_information",
+  "pymysql.connections.Connection._request_authentication",
+  "pymysql.connections.Connection.autocommit",
+  "pymysql.connections.Connection.cursor",
+  "pymysql.connections.Connection.set_character_set"
+ ],
+ "pymysql.connections.Connection.cursor": [
+  "pymysql.cursors.Cursor.__init__"
+ ],
+ "pymysql.connections.Connection.escape": [
+  "pymysql.connections.Connection._escape_string",
+  "pymysql.converters.escape_item"
+ ],
+ "pymysql.connections.Connection.kill": [
+  "pymysql.connections.Connection.query"
+ ],
+ "pymysql.connections.Connection.literal": [
+  "pymysql.connections.Connection.escape"
+ ],
+ "pymysql.connections.Connection.next_result": [
+  "pymysql.connections.Connection._read_query_result"
+ ],
+ "pymysql.connections.Connection.ping": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_ok_packet",
+  "pymysql.connections.Connection.connect",
+  "pymysql.connections.Connection.ping",
+  "pymysql.err.Error.__init__"
+ ],
+ "pymysql.connections.Connection.query": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_query_result"
+ ],
+ "pymysql.connections.Connection.rollback": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_ok_packet"
+ ],
+ "pymysql.connections.Connection.select_db": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_ok_packet"
+ ],
+ "pymysql.connections.Connection.set_character_set": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.Connection._read_packet",
+  "pymysql.connections.Connection.query"
+ ],
+ "pymysql.connections.Connection.set_charset": [
+  "pymysql.connections.Connection.set_character_set"
+ ],
+ "pymysql.connections.Connection.show_warnings": [
+  "pymysql.connections.Connection._execute_command",
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult.read"
+ ],
+ "pymysql.connections.Connection.write_packet": [
+  "pymysql.connections.Connection._write_bytes",
+  "pymysql.connections._pack_int24",
+  "pymysql.protocol.dump_packet"
+ ],
+ "pymysql.connections.MySQLResult.__del__": [
+  "pymysql.connections.MySQLResult._finish_unbuffered_query"
+ ],
+ "pymysql.connections.MySQLResult._check_packet_is_eof": [
+  "pymysql.protocol.EOFPacketWrapper.__init__"
+ ],
+ "pymysql.connections.MySQLResult._finish_unbuffered_query": [
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult._check_packet_is_eof"
+ ],
+ "pymysql.connections.MySQLResult._get_descriptions": [
+  "pymysql.charset.Charset.encoding",
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.converters.through",
+  "pymysql.protocol.FieldDescriptorPacket.description"
+ ],
+ "pymysql.connections.MySQLResult._read_load_local_packet": [
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult._read_ok_packet",
+  "pymysql.connections._send_local_file",
+  "pymysql.protocol.LoadLocalPacketWrapper.__init__"
+ ],
+ "pymysql.connections.MySQLResult._read_ok_packet": [
+  "pymysql.protocol.OKPacketWrapper.__init__"
+ ],
+ "pymysql.connections.MySQLResult._read_result_packet": [
+  "pymysql.connections.MySQLResult._get_descriptions",
+  "pymysql.connections.MySQLResult._read_rowdata_packet"
+ ],
+ "pymysql.connections.MySQLResult._read_row_from_packet": [
+  "pymysql.connections.MySQLResult.__init__"
+ ],
+ "pymysql.connections.MySQLResult._read_rowdata_packet": [
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult._check_packet_is_eof",
+  "pymysql.connections.MySQLResult._read_row_from_packet"
+ ],
+ "pymysql.connections.MySQLResult._read_rowdata_packet_unbuffered": [
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult._check_packet_is_eof",
+  "pymysql.connections.MySQLResult._read_row_from_packet"
+ ],
+ "pymysql.connections.MySQLResult.init_unbuffered_query": [
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult._get_descriptions",
+  "pymysql.connections.MySQLResult._read_load_local_packet",
+  "pymysql.connections.MySQLResult._read_ok_packet"
+ ],
+ "pymysql.connections.MySQLResult.read": [
+  "pymysql.connections.MySQLResult.__init__",
+  "pymysql.connections.MySQLResult._read_load_local_packet",
+  "pymysql.connections.MySQLResult._read_ok_packet",
+  "pymysql.connections.MySQLResult._read_result_packet"
+ ],
+ "pymysql.connections._send_local_file": [
+  "pymysql.connections.Connection.open",
+  "pymysql.connections.Connection.write_packet"
+ ],
+ "pymysql.converters": [
+  "pymysql.converters.Decimal2Literal",
+  "pymysql.converters.convert_datetime",
+  "pymysql.converters.convert_timedelta",
+  "pymysql.converters.escape_None",
+  "pymysql.converters.escape_bool",
+  "pymysql.converters.escape_bytes",
+  "pymysql.converters.escape_date",
+  "pymysql.converters.escape_float",
+  "pymysql.converters.escape_int",
+  "pymysql.converters.escape_not_supported",
+  "pymysql.converters.escape_str",
+  "pymysql.converters.escape_struct_time",
+  "pymysql.converters.escape_time",
+  "pymysql.converters.escape_timedelta",
+  "pymysql.converters.through"
+ ],
+ "pymysql.converters.convert_datetime": [
+  "pymysql.converters._convert_second_fraction",
+  "pymysql.converters.convert_date"
+ ],
+ "pymysql.converters.convert_time": [
+  "pymysql.converters._convert_second_fraction"
+ ],
+ "pymysql.converters.convert_timedelta": [
+  "pymysql.converters._convert_second_fraction"
+ ],
+ "pymysql.converters.escape_item": [
+  "pymysql.converters.escape_sequence"
+ ],
+ "pymysql.converters.escape_sequence": [
+  "pymysql.converters.escape_item"
+ ],
+ "pymysql.converters.escape_set": [
+  "pymysql.converters.escape_item"
+ ],
+ "pymysql.converters.escape_str": [
+  "pymysql.converters.escape_string"
+ ],
+ "pymysql.converters.escape_struct_time": [
+  "pymysql.converters.escape_datetime"
+ ],
+ "pymysql.cursors.Cursor.__exit__": [
+  "pymysql.cursors.Cursor.close"
+ ],
+ "pymysql.cursors.Cursor.__next__": [
+  "pymysql.cursors.Cursor.fetchone"
+ ],
+ "pymysql.cursors.Cursor._do_execute_many": [
+  "pymysql.cursors.Cursor._get_db",
+  "pymysql.cursors.Cursor._mogrify",
+  "pymysql.cursors.Cursor.execute"
+ ],
+ "pymysql.cursors.Cursor._do_get_result": [
+  "pymysql.cursors.Cursor._get_db"
+ ],
+ "pymysql.cursors.Cursor._mogrify": [
+  "pymysql.cursors.Cursor._get_db"
+ ],
+ "pymysql.cursors.Cursor._nextset": [
+  "pymysql.cursors.Cursor._clear_result",
+  "pymysql.cursors.Cursor._do_get_result",
+  "pymysql.cursors.Cursor._get_db"
+ ],
+ "pymysql.cursors.Cursor._query": [
+  "pymysql.cursors.Cursor._clear_result",
+  "pymysql.cursors.Cursor._do_get_result",
+  "pymysql.cursors.Cursor._get_db",
+  "pymysql.cursors.Cursor.execute"
+ ],
+ "pymysql.cursors.Cursor.callproc": [
+  "pymysql.cursors.Cursor._get_db",
+  "pymysql.cursors.Cursor._query",
+  "pymysql.cursors.Cursor.nextset",
+  "pymysql.cursors._backquote_escape"
+ ],
+ "pymysql.cursors.Cursor.close": [
+  "pymysql.cursors.Cursor.nextset"
+ ],
+ "pymysql.cursors.Cursor.execute": [
+  "pymysql.cursors.Cursor._mogrify",
+  "pymysql.cursors.Cursor._query",
+  "pymysql.cursors.Cursor.nextset"
+ ],
+ "pymysql.cursors.Cursor.executemany": [
+  "pymysql.cursors.Cursor._do_execute_many",
+  "pymysql.cursors.Cursor._get_db",
+  "pymysql.cursors.Cursor.execute"
+ ],
+ "pymysql.cursors.Cursor.fetchall": [
+  "pymysql.cursors.Cursor._check_executed"
+ ],
+ "pymysql.cursors.Cursor.fetchmany": [
+  "pymysql.cursors.Cursor._check_executed"
+ ],
+ "pymysql.cursors.Cursor.fetchone": [
+  "pymysql.cursors.Cursor._check_executed"
+ ],
+ "pymysql.cursors.Cursor.mogrify": [
+  "pymysql.cursors.Cursor._mogrify"
+ ],
+ "pymysql.cursors.Cursor.nextset": [
+  "pymysql.cursors.Cursor._nextset"
+ ],
+ "pymysql.cursors.Cursor.scroll": [
+  "pymysql.cursors.Cursor._check_executed"
+ ],
+ "pymysql.cursors.DictCursorMixin._do_get_result": [
+  "pymysql.cursors.DictCursorMixin._conv_row"
+ ],
+ "pymysql.cursors.SSCursor": [
+  "pymysql.cursors.SSCursor.close"
+ ],
+ "pymysql.cursors.SSCursor._query": [
+  "pymysql.cursors.Cursor._clear_result",
+  "pymysql.cursors.Cursor._do_get_result",
+  "pymysql.cursors.Cursor._get_db"
+ ],
+ "pymysql.cursors.SSCursor.close": [
+  "pymysql.cursors.Cursor.__init__",
+  "pymysql.cursors.SSCursor.nextset"
+ ],
+ "pymysql.cursors.SSCursor.fetchall": [
+  "pymysql.cursors.SSCursor.fetchall_unbuffered"
+ ],
+ "pymysql.cursors.SSCursor.fetchall_unbuffered": [
+  "pymysql.cursors.SSCursor.fetchone"
+ ],
+ "pymysql.cursors.SSCursor.fetchmany": [
+  "pymysql.cursors.Cursor._check_executed",
+  "pymysql.cursors.SSCursor.read_next"
+ ],
+ "pymysql.cursors.SSCursor.fetchone": [
+  "pymysql.cursors.Cursor._check_executed",
+  "pymysql.cursors.SSCursor.read_next"
+ ],
+ "pymysql.cursors.SSCursor.nextset": [
+  "pymysql.cursors.Cursor._nextset"
+ ],
+ "pymysql.cursors.SSCursor.read_next": [
+  "pymysql.cursors.SSCursor._conv_row"
+ ],
+ "pymysql.cursors.SSCursor.scroll": [
+  "pymysql.cursors.Cursor._check_executed",
+  "pymysql.cursors.SSCursor.read_next"
+ ],
+ "pymysql.err": [
+  "pymysql.err._map_error"
+ ],
+ "pymysql.optionfile.Parser.get": [
+  "pymysql.optionfile.Parser.__init__",
+  "pymysql.optionfile.Parser.__remove_quotes"
+ ],
+ "pymysql.protocol.FieldDescriptorPacket.__init__": [
+  "pymysql.protocol.FieldDescriptorPacket._parse_field_descriptor",
+  "pymysql.protocol.MysqlPacket.__init__"
+ ],
+ "pymysql.protocol.FieldDescriptorPacket.__str__": [
+  "pymysql.protocol.MysqlPacket.read_length_coded_string",
+  "pymysql.protocol.MysqlPacket.read_struct"
+ ],
+ "pymysql.protocol.FieldDescriptorPacket._parse_field_descriptor": [
+  "pymysql.protocol.MysqlPacket.read_length_coded_string",
+  "pymysql.protocol.MysqlPacket.read_struct"
+ ],
+ "pymysql.protocol.FieldDescriptorPacket.description": [
+  "pymysql.protocol.FieldDescriptorPacket.get_column_length",
+  "pymysql.protocol.MysqlPacket.read_length_coded_string",
+  "pymysql.protocol.MysqlPacket.read_struct"
+ ],
+ "pymysql.protocol.FieldDescriptorPacket.get_column_length": [
+  "pymysql.protocol.MysqlPacket.read_struct"
+ ],
+ "pymysql.protocol.MysqlPacket.check_error": [
+  "pymysql.protocol.MysqlPacket.is_error_packet",
+  "pymysql.protocol.MysqlPacket.raise_for_error"
+ ],
+ "pymysql.protocol.MysqlPacket.dump": [
+  "pymysql.protocol.dump_packet"
+ ],
+ "pymysql.protocol.MysqlPacket.raise_for_error": [
+  "pymysql.err.raise_mysql_exception",
+  "pymysql.protocol.MysqlPacket.advance",
+  "pymysql.protocol.MysqlPacket.read_uint16",
+  "pymysql.protocol.MysqlPacket.rewind"
+ ],
+ "pymysql.protocol.MysqlPacket.read": [
+  "pymysql.protocol.MysqlPacket.dump"
+ ],
+ "pymysql.protocol.MysqlPacket.read_length_coded_string": [
+  "pymysql.protocol.MysqlPacket.read",
+  "pymysql.protocol.MysqlPacket.read_length_encoded_integer"
+ ],
+ "pymysql.protocol.MysqlPacket.read_length_encoded_integer": [
+  "pymysql.protocol.MysqlPacket.read_uint16",
+  "pymysql.protocol.MysqlPacket.read_uint24",
+  "pymysql.protocol.MysqlPacket.read_uint64"
+ ],
+ "pymysql.protocol.MysqlPacket.read_string": [
+  "pymysql.protocol.MysqlPacket.__init__"
+ ],
+ "pymysql.protocol.OKPacketWrapper.__init__": [
+  "pymysql.protocol.OKPacketWrapper.__init__"
+ ],
+ "pymysql.protocol.dump_packet": [
+  "pymysql.protocol.dump_packet.printable"
+ ]
+}

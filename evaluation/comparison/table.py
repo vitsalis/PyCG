@@ -216,8 +216,8 @@ COLUMNS = (
 def caption(results):
     limits = results.run["limits"]
     return (
-        f"Measured at commit {results.run['harness'][:10]}, one run at a time, "
-        f"each under {limits['timeout_seconds']:,.0f} s and "
+        f"Measured at commit {results.run['harness'][:10]}, each run under "
+        f"{limits['timeout_seconds']:,.0f} s and "
         f"{limits['memory_mib']:,} MiB. Finished: the cases of the "
         "micro-benchmark and the packages of the macro-benchmark that the tool "
         "finishes; its precision and recall are over those alone. Inside and "
