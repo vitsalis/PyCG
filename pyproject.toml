@@ -25,5 +25,11 @@ extend-exclude = [
     "evaluation/macro-benchmark/selection/*/audits",
 ]
 
+# The child scripts that run under the interpreter of a comparison tool
+# older than the harness's keep to the syntax that it reads.
+[tool.ruff.per-file-target-version]
+"evaluation/comparison/child.py" = "py313"
+"evaluation/comparison/jarvis.py" = "py313"
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
