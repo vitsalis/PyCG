@@ -85,6 +85,9 @@ def three_engines(tmp_path, graph_of_rust=GRAPH):
     now = tmp_path / "tools" / "pycg"
     benchmark_result(now, HEAD, "micro", quick, OTHER_GRAPH, 16384)
     scale_result(now, HEAD, FAST, OTHER_GRAPH)
+    runs_of_another_set = {"runs": {"dypybench/project": {"status": "ok"}}}
+    (now / "dypybench").mkdir()
+    (now / "dypybench" / "runs.json").write_text(json.dumps(runs_of_another_set))
     return {"python": python, "rust": rust, "now": [now]}
 
 

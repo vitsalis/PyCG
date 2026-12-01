@@ -11,7 +11,8 @@ EVALUATION = COMPARISON.parent
 ENGINE_PYTHON = "python"
 ENGINE_RUST = "rust"
 ENGINE_NOW = "now"
-SETS = ("micro", "macro", "scale")
+BENCHMARKS = ("micro", "macro")
+SETS = (*BENCHMARKS, "scale")
 STATUS_FINISHED = "ok"
 STATUS_SKIPPED = "skipped"
 MEASURES = ("outcome", "seconds", "peak_rss_mib", "graph_sha256")
@@ -23,7 +24,9 @@ engine").
         [--now DIR...] [--write engines.json]
 
 A DIR is a result of the runner: micro/runs.json and macro/runs.json with
-their call graphs, and scale/PACKAGE.record.json. --python and --rust take
+their call graphs, and scale/PACKAGE.record.json. These three sets are what
+the engines are compared on: what else a DIR holds (a tool's runs on the
+DyPyBench set) is not read. --python and --rust take
 the results of the two engines of one commit, which give byte-identical call
 graphs; --now takes the results of the engine of this checkout, whose
 graphs are not expected to be theirs. A DIR that does not exist holds no
@@ -69,13 +72,17 @@ def measures_of_run(directory, key, record):
 def results_of(directories):
     items, commits, limits = {}, set(), {}
     for directory in map(Path, directories):
-        for path in sorted(directory.glob("*/runs.json")):
+        for benchmark in BENCHMARKS:
+            path = directory / benchmark / "runs.json"
+            if not path.is_file():
+                continue
             data = json.loads(path.read_text(encoding="utf-8"))
             commits.add(data["tool"]["commit"])
-            limits.setdefault(path.parent.name, set()).add(
+            limits.setdefault(benchmark, set()).add(
                 (data["timeout"], data["memory_limit_mib"])
             )
             for key, record in data["runs"].items():
+                assert key.startswith(f"{benchmark}/"), (path, key)
                 assert key not in items, (directory, key)
                 if record["status"] != STATUS_SKIPPED:
                     items[key] = measures_of_run(directory, key, record)
