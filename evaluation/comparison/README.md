@@ -41,8 +41,8 @@ watcher.
 
 | Choice | What every tool gets |
 |---|---|
-| Sets | The micro-benchmark and the macro-benchmark of the evaluation, with their ground truths, and the [DyPyBench set](../dypybench/README.md), with its traces |
-| Entry points | Micro-benchmark: the case's `main.py`. Macro-benchmark and DyPyBench set: every `.py` file of the analysed packages. The root is the directory that PyCG gets |
+| Sets | The micro-benchmark and the macro-benchmark of the evaluation, with their ground truths, the [DyPyBench set](../dypybench/README.md), with its traces, and the [scale set](../scale/README.md): 20 large packages without a ground truth, on which only finishing, time and memory are measured |
+| Entry points | Micro-benchmark: the case's `main.py`. Macro-benchmark, DyPyBench set and scale set: every `.py` file of the analysed packages. The root is the directory that PyCG gets |
 | Runner | One watcher starts every tool, without network, measures its time and peak memory and enforces the limits |
 | Time limit | 1,800 s for one run, the time limit of the evaluation's runs |
 | Memory cap | 16,384 MiB for one run: the resident memory of the tool's processes, sampled by the watcher. The container has 512 MiB more, which the harness needs to outlive a tool that the cap kills |
@@ -56,9 +56,10 @@ tools measured under different limits are never recorded together.
 ## Runs that do not finish
 
 A tool does not finish an item (a case of the micro-benchmark, a package
-of the macro-benchmark) when its run crashes, passes the time limit or
-passes the memory cap, or when the item's syntax is newer than the tool's
-Python reads. Each tool runs on the newest Python it supports.
+of the macro-benchmark or of the scale set) when its run crashes, passes
+the time limit or passes the memory cap, or when the item's syntax is
+newer than the tool's Python reads. Each tool runs on the newest Python it
+supports.
 
 An item that a tool does not finish is left out of that tool's precision
 and recall: none of the item's ground-truth edges counts as missed, and
@@ -79,6 +80,7 @@ be computed from them without a run.
 | Precision and recall | Over the items that the tool finishes (above) |
 | Names | Edges are compared in normalised names: the 2021 names of the builtin types, the class-body callers and the generator type are renamed to the benchmark's. The gate compares raw names, so PyCG's values here can differ from the evaluation's |
 | Time and memory | The mean over the macro-benchmark packages that every tool of the table finishes, so that every tool is timed on the same packages |
+| Large packages | The packages of the scale set that the tool finishes, of the 20, then the mean time and peak memory over the packages that every tool of the table finishes. A tool is recorded only when it was measured on all 20, at the commit, in the image and under the limits of its benchmark runs |
 | DyPyBench | Recall only, as a trace cannot show precision: the share of the mapped traced edges that the tool's graph has, on the edges whose callee is inside the project and on all of them, over the projects that the tool finishes, out of 47 |
 
 ## How each tool is invoked
@@ -95,8 +97,11 @@ do better on a set.
 
 The child script of pyan3 and of JARVIS counts the edges it drops, by
 class, in the `dropped` of the run's record in `runs.json`; after the
-table, `table.py` prints their sums per tool and benchmark. The seconds of
-a run are the tool's own: converting its output is not timed.
+table, `table.py` prints their sums per tool and benchmark. The sums are
+of the micro- and the macro-benchmark only: the counts of the DyPyBench
+set stay in its `runs.json` and those of the scale set in `scale.json`,
+per run. The seconds of a run are the tool's own: converting its output is
+not timed.
 
 Both tools give edges to classes, and no ground truth has a class of the
 analysed files as a callee: for a call of a class it names the `__init__`
@@ -165,3 +170,34 @@ first, one that gives modules empty sources, and then calls
 `importlib.metadata`, through the hook, and fails. The child script imports
 `importlib.metadata` before it starts JARVIS, so that the module is already
 loaded, as it is on the Python 3.8 of JARVIS's own instructions.
+
+## The Rust engine against the Python engine
+
+PyCG's engine was written in Python until the tag `python-engine-final`,
+the last commit that holds it. That commit also holds the Rust engine as a
+port of the same analysis, with the same cap of 5,000 objects per node, so
+the two give byte-identical call graphs there and differ only in time and
+memory. The engine of today has a cap of 1,000 and later changes of the
+analysis: its call graphs are not expected to be theirs, and its time and
+memory are those of another analysis.
+
+| Engine | What runs | Measured by |
+|---|---|---|
+| `python` | The Python engine at `python-engine-final`, on CPython 3.14 of the harness's image | The harness of the tag, in a worktree of it |
+| `rust` | The Rust engine at `python-engine-final` | The harness of the tag, in a worktree of it |
+| `now` | The engine of the commit that is measured | The comparison: its results of `pycg`, above |
+
+| Choice | Value |
+|---|---|
+| Sets | The micro-benchmark, the macro-benchmark and the scale set. The cases, packages and pins of the tag are those of today: the benchmarks' programs and the scale set did not change since |
+| Concurrency | One run at a time |
+| Time limit | 1,800 s for one run: the tag's runner has the time limit of today's |
+| Memory cap, scale set | The cap of the comparison, 16,384 MiB, for the three engines |
+| Memory cap, benchmarks | None at the tag, whose runs share a container of 6 GiB; the cap of the comparison for `now` |
+
+A measurement of the two engines of the tag fails unless their call graphs
+are byte-identical on every item that both finish, and the three engines
+are recorded only when they are measured on the same items. The recorded
+results hold, for each engine, its commit and the limits of each set, and
+for each item and engine the outcome, the time, the peak memory and the
+SHA-256 of the call graph.

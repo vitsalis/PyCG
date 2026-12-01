@@ -129,43 +129,50 @@ def check_headroom(memory_mib, cgroup_memory_max):
         )
 
 
-def measure(
-    checkout,
-    name,
-    project,
-    out,
-    memory_mib,
-    timeout_seconds,
-    python,
-    cgroup_memory_max=CGROUP_MEMORY_MAX,
-    cgroup_memory_events=CGROUP_MEMORY_EVENTS,
-    meminfo=PROC_MEMINFO,
-):
-    check_headroom(memory_mib, cgroup_memory_max)
+def checkout_tool(checkout, name, python):
     version = run.git_version(checkout)
     if version["commit"] is None:
         raise MeasureError(f"{checkout} is not a git checkout")
     if version["dirty"]:
         raise MeasureError(f"{checkout} has changes; commit them")
+    return run.Tool(name, Path(checkout).resolve(), python, run.ANALYSE), version
+
+
+def edge_count(graph):
+    assert all(isinstance(callees, list) for callees in graph.values())
+    return sum(len(callees) for callees in graph.values())
+
+
+def measure(
+    tool,
+    version,
+    project,
+    out,
+    memory_mib,
+    timeout_seconds,
+    cgroup_memory_max=CGROUP_MEMORY_MAX,
+    cgroup_memory_events=CGROUP_MEMORY_EVENTS,
+    meminfo=PROC_MEMINFO,
+):
+    check_headroom(memory_mib, cgroup_memory_max)
     files = tuple(project.source_files())
     if not files:
         raise MeasureError(
             f"{project.directory} has no Python source: run make eval-inputs"
         )
-    tool = run.Tool(name, Path(checkout).resolve(), python, run.ANALYSE)
     job = run.Job(f"scale/{project.name}", files, project.root, files)
-    graph = run.graph_file(Path(out) / name, job.key)
+    graph = run.graph_file(Path(out) / tool.name, job.key)
     available = memory_available_mib(meminfo)
     events_before = memory_events(cgroup_memory_events)
     record = run.run_job(tool, job, graph, timeout_seconds, memory_mib)
     events_after = memory_events(cgroup_memory_events)
-    finished = record["status"] == "ok"
+    written = graph.read_bytes() if record["status"] == "ok" else None
     result = {
         "package": project.name,
         "version": project.version,
         "archive_sha256": project.sha256,
         "tool": version,
-        "python": ".".join(map(str, run.python_version(python))),
+        "python": ".".join(map(str, run.python_version(tool.python))),
         "memory_cap_mib": memory_mib,
         "memory_available_mib": available,
         "timeout": timeout_seconds,
@@ -174,12 +181,13 @@ def measure(
         "seconds": record.get("seconds"),
         "wall_seconds": record.get("wall_seconds"),
         "peak_rss_mib": record.get("peak_rss_mib"),
-        "graph_sha256": hashlib.sha256(graph.read_bytes()).hexdigest()
-        if finished
-        else None,
+        "graph_sha256": None
+        if written is None
+        else hashlib.sha256(written).hexdigest(),
+        "edges": None if written is None else edge_count(json.loads(written)),
         "run": record,
     }
-    path = record_path(out, name, project.name)
+    path = record_path(out, tool.name, project.name)
     path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     return result
 
@@ -194,12 +202,18 @@ def change(before, now):
     return f"{(now - before) / before:+.1%}"
 
 
+def commit_shortened(result):
+    commit = result["tool"]["commit"]
+    return None if commit is None else commit[:10]
+
+
 ROWS = (
-    ("commit", lambda r: r["tool"]["commit"][:10]),
+    ("commit", commit_shortened),
     ("outcome", lambda r: r["outcome"]),
     ("seconds", lambda r: r["seconds"]),
     ("wall seconds", lambda r: r["wall_seconds"]),
     ("peak MiB", lambda r: r["peak_rss_mib"]),
+    ("edges", lambda r: r.get("edges")),
     ("MiB available at the start", lambda r: r.get("memory_available_mib")),
     ("graph SHA-256", lambda r: r["graph_sha256"]),
 )
@@ -355,13 +369,11 @@ def main(argv=None):
                 f"{args.package} is not in the scale set: {', '.join(sorted(found))}"
             )
         result = measure(
-            args.checkout,
-            args.name,
+            *checkout_tool(args.checkout, args.name, args.python),
             found[args.package],
             args.out,
             args.memory_mib,
             args.timeout,
-            args.python,
         )
     except (MeasureError, ValueError, OSError) as error:
         print(f"measure.py: {error}", file=sys.stderr)

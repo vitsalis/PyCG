@@ -79,3 +79,15 @@ unpacked.
 | elasticsearch-dsl-py | finished | 0.3 | 61 |
 
 All 20 packages finish, each in under 2 minutes and 6 GiB.
+
+## Other tools and engines
+
+The comparison ([../comparison/README.md](../comparison/README.md)) runs
+each of its tools on the set, under its watcher, its time limit and its
+memory cap, and the Rust engine against the last Python engine.
+
+For each package it records whether the tool finished, its time and peak
+memory, and the SHA-256 and the number of edges of the call graph that the
+tool wrote. The set has no ground truth, so a tool's edges are counted,
+not scored: a tool that models less writes fewer edges and finishes
+sooner.

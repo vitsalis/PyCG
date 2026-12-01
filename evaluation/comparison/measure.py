@@ -29,6 +29,8 @@ HEXADECIMAL = frozenset("0123456789abcdef")
 RUNS_AT_A_TIME = 1
 STAMP = "tool.json"
 RECORD = "run.json"
+SCALE_RECORD = "scale.json"
+ENGINES_RECORD = "engines.json"
 RECORDED_PATTERNS = (
     "result.json",
     "micro/runs.json",
@@ -47,6 +49,8 @@ gathers the measured tools into the files that are committed.
     python3 -I evaluation/comparison/measure.py field TOOL image
     python3 -I evaluation/comparison/measure.py run TOOL --checkout PATH \\
         --out OUT --memory-mib 16384 --image-id ID
+    python3 -I evaluation/comparison/measure.py scale TOOL --checkout PATH \\
+        --package rich --out OUT --memory-mib 16384 --image-id ID
     python3 -I evaluation/comparison/measure.py record OUT RECORD
 
 TOOL is a table of tools.toml. `field` prints one of its values, or an empty
@@ -54,9 +58,14 @@ line where its source has none. `run` writes OUT/TOOL/: the call graphs and
 runs.json of both benchmarks, result.json and tool.json (the tool's pin and
 image, the machine, the date, the limits, the digest of the benchmark and
 how many items of each benchmark the tool finished).
+`scale` measures the tool on one package of the scale set
+(evaluation/scale/README.md) and writes OUT/TOOL/scale/: the call graph and
+PACKAGE.record.json.
 `record` writes the directory RECORD, in place of an earlier record there,
 from the tools measured in OUT: of each its result.json, the runs.json of
-both benchmarks and its macro-benchmark graphs, and one run.json for all."""
+both benchmarks, its macro-benchmark graphs and scale.json (its records of
+the scale set, by package), then one run.json for all and engines.json
+(evaluation/comparison/engines.py)."""
 
 
 def load(name, path):
@@ -234,7 +243,80 @@ def measure(
     return scores
 
 
-def record(out, destination, tools):
+def measure_scale(
+    tool,
+    checkout,
+    project,
+    out,
+    memory_mib,
+    timeout_seconds,
+    image_id,
+    cgroup_memory_max=scale.CGROUP_MEMORY_MAX,
+):
+    harness = run.git_version(run.REPOSITORY)
+    if harness["commit"] is None:
+        raise MeasureError(f"{run.REPOSITORY} is not a git checkout")
+    if harness["dirty"]:
+        raise MeasureError(f"{run.REPOSITORY} has changes; commit them")
+    runner_tool, pin = runner_tool_and_pin(tool, checkout)
+    version = run.git_version(runner_tool.checkout)
+    if tool.source != SOURCE_IMAGE and version["dirty"]:
+        raise MeasureError(f"{runner_tool.checkout} has changes; commit them")
+    measured_as = {
+        "name": tool.name,
+        "pin": pin,
+        "image_id": image_id,
+        "harness": harness["commit"],
+        **version,
+    }
+    try:
+        return scale.measure(
+            runner_tool,
+            measured_as,
+            project,
+            out,
+            memory_mib,
+            timeout_seconds,
+            cgroup_memory_max,
+        )
+    except scale.MeasureError as error:
+        raise MeasureError(str(error)) from error
+
+
+def scale_records(out, stamp, packages):
+    name, records = stamp["name"], {}
+    stamped = (
+        stamp["harness"],
+        stamp["image_id"],
+        stamp["limits"]["timeout_seconds"],
+        stamp["limits"]["memory_mib"],
+    )
+    for package in packages:
+        path = scale.record_path(out, name, package)
+        if not path.is_file():
+            raise MeasureError(
+                f"{name} is not measured on {package} of the scale set: run "
+                f"make eval-tools-scale TOOL={name} NAME={package}"
+            )
+        record = scale.read_record(path)
+        assert record["package"] == package, path
+        measured_as = (
+            record["tool"]["harness"],
+            record["tool"]["image_id"],
+            record["timeout"],
+            record["memory_cap_mib"],
+        )
+        if measured_as != stamped:
+            raise MeasureError(
+                f"{name}: {package} of the scale set and the benchmarks were "
+                "measured at different commits, images or limits; measure "
+                "them again"
+            )
+        records[package] = record
+    return records
+
+
+def record(out, destination, tools, scale_packages):
     out, destination = Path(out), Path(destination)
     stamps = {}
     for name in tools:
@@ -252,6 +334,15 @@ def record(out, destination, tools):
                 f"{', '.join(differing)}: measured with another {key} than "
                 f"{first['name']}; measure them again"
             )
+    scale_by_tool = {
+        name: scale_records(out, stamp, scale_packages)
+        for name, stamp in stamps.items()
+    }
+    engines = out / ENGINES_RECORD
+    if not engines.is_file():
+        raise MeasureError(
+            f"{out} has no {ENGINES_RECORD}: run make eval-engines-record"
+        )
     if destination.exists():
         if not (destination / RECORD).is_file():
             raise MeasureError(f"{destination} exists and is not an earlier record")
@@ -265,6 +356,9 @@ def record(out, destination, tools):
                 copy = destination / path.relative_to(out)
                 copy.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, copy)
+        text = json.dumps(scale_by_tool[name], indent=1) + "\n"
+        (destination / name / SCALE_RECORD).write_text(text, encoding="utf-8")
+    shutil.copyfile(engines, destination / ENGINES_RECORD)
     data = {key: first[key] for key in SAME_FOR_EVERY_TOOL}
     data["tools"] = {
         name: {key: stamp[key] for key in OF_EACH_TOOL}
@@ -291,6 +385,14 @@ def main(argv=None):
     measuring.add_argument("--memory-mib", type=int, required=True)
     measuring.add_argument("--image-id", required=True)
     measuring.add_argument("--timeout", type=float, default=run.TIMEOUT_SECONDS_DEFAULT)
+    scaling = commands.add_parser("scale", help="measure one tool on a large package")
+    scaling.add_argument("tool", choices=tools)
+    scaling.add_argument("--checkout", type=Path, required=True)
+    scaling.add_argument("--package", required=True)
+    scaling.add_argument("--out", type=Path, required=True)
+    scaling.add_argument("--memory-mib", type=int, required=True)
+    scaling.add_argument("--image-id", required=True)
+    scaling.add_argument("--timeout", type=float, default=run.TIMEOUT_SECONDS_DEFAULT)
     recording = commands.add_parser("record", help="gather the measured tools")
     recording.add_argument("out", type=Path)
     recording.add_argument("record", type=Path)
@@ -301,8 +403,28 @@ def main(argv=None):
         return 0
     try:
         if args.command == "record":
-            data = record(args.out, args.record, tools)
+            packages = scale.projects.load_projects()
+            data = record(args.out, args.record, tools, packages)
             print(f"recorded {', '.join(data['tools'])}: {args.record}")
+            return 0
+        if args.command == "scale":
+            packages = scale.projects.load_projects()
+            if args.package not in packages:
+                raise MeasureError(
+                    f"{args.package} is not in the scale set: "
+                    f"{', '.join(sorted(packages))}"
+                )
+            result = measure_scale(
+                tools[args.tool],
+                args.checkout,
+                packages[args.package],
+                args.out,
+                args.memory_mib,
+                args.timeout,
+                args.image_id,
+            )
+            print(scale.report(result))
+            print(f"record: {scale.record_path(args.out, args.tool, args.package)}")
             return 0
         scores = measure(
             tools[args.tool],

@@ -10,6 +10,7 @@ COMPARISON = Path(__file__).resolve().parent
 RESULTS = COMPARISON / "results"
 MODE = "normalised"
 LINE_WIDTH = 80
+SCALE_OUTCOME_FINISHED = "finished"
 USAGE = """usage: python3 -I evaluation/comparison/table.py [RESULTS]
 
 Prints the table of the comparison, a row per tool, from the files that
@@ -141,6 +142,56 @@ def dypybench_recall(edge_set):
     return cell
 
 
+def scale_records(results, tool):
+    path = results.directory / tool / "scale.json"
+    records = json.loads(path.read_text(encoding="utf-8"))
+    limits = results.run["limits"]
+    for package, record in records.items():
+        measured_under = (record["timeout"], record["memory_cap_mib"])
+        assert measured_under == (limits["timeout_seconds"], limits["memory_mib"]), (
+            tool,
+            package,
+        )
+        assert record["tool"]["image_id"] == results.run["tools"][tool]["image_id"], (
+            tool,
+            package,
+        )
+    return records
+
+
+def scale_finished(record):
+    return record["outcome"] == SCALE_OUTCOME_FINISHED
+
+
+def scale_packages_finished_by_every_tool(results):
+    by_tool = {tool: scale_records(results, tool) for tool in results.run["tools"]}
+    first = next(iter(by_tool.values()))
+    for tool, records in by_tool.items():
+        assert records.keys() == first.keys(), tool
+    return [
+        package
+        for package in first
+        if all(scale_finished(records[package]) for records in by_tool.values())
+    ]
+
+
+def scale_finished_of(results, tool):
+    records = scale_records(results, tool).values()
+    return f"{sum(map(scale_finished, records))} of {len(records)}"
+
+
+def scale_mean(field, precision):
+    def cell(results, tool):
+        records = scale_records(results, tool)
+        values = [
+            records[package][field]
+            for package in scale_packages_finished_by_every_tool(results)
+        ]
+        return f"{statistics.mean(values):,.{precision}f}" if values else "-"
+
+    return cell
+
+
 COLUMNS = (
     ("Tool", lambda results, tool: f"`{tool}`"),
     ("Micro finished", finished_of("micro")),
@@ -153,6 +204,9 @@ COLUMNS = (
     ("Outside R", macro_recall("outside")),
     ("Seconds", macro_mean("seconds", 2)),
     ("Peak MiB", macro_mean("peak_rss_mib", 0)),
+    ("Large finished", scale_finished_of),
+    ("Large seconds", scale_mean("seconds", 2)),
+    ("Large peak MiB", scale_mean("peak_rss_mib", 0)),
     ("DyPyBench finished", dypybench_finished),
     ("DyPyBench inside R", dypybench_recall("inside")),
     ("DyPyBench all R", dypybench_recall("all")),
@@ -170,7 +224,11 @@ def caption(results):
         "outside: the edges of the macro-benchmark, by where the callee is. "
         "Seconds and peak MiB: the mean over the "
         f"{len(results.macro_packages_finished_by_every_tool)} packages of the "
-        "macro-benchmark that every tool of the table finishes. DyPyBench: "
+        "macro-benchmark that every tool of the table finishes. Large: the "
+        "packages of the scale set, which has no ground truth; its seconds and "
+        "peak MiB are the mean over the "
+        f"{len(scale_packages_finished_by_every_tool(results))} packages that "
+        "every tool of the table finishes. DyPyBench: "
         "the projects of the DyPyBench set that the tool finishes, and its "
         "recall against their traces, on the edges whose callee is inside the "
         "project and on all mapped edges."

@@ -29,6 +29,10 @@ fetch = load("evaluation_fetch", EVALUATION / "container" / "fetch.py")
 inputs_key = load("tools_inputs_key", ROOT / "tools" / "inputs_key.py")
 measure = load("scale_measure", SCALE / "measure.py")
 fakes = load("evaluation_fakes", EVALUATION / "tests" / "evaluation_fakes.py")
+comparison = load("comparison_measure", EVALUATION / "comparison" / "measure.py")
+comparison_tests = load(
+    "evaluation_test_comparison", EVALUATION / "tests" / "test_comparison.py"
+)
 PINS = "evaluation/scale/projects.toml"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SCALE_SET_SIZE = 20
@@ -320,6 +324,10 @@ def committed_checkout(tmp_path):
     return checkout
 
 
+def this_tool(checkout):
+    return measure.checkout_tool(checkout, "this", sys.executable)
+
+
 def demo_project(tmp_path):
     config = write_pins(tmp_path / "scale", {})
     package = tmp_path / "scale" / "projects" / "demo" / "demo"
@@ -333,10 +341,12 @@ def test_a_measurement_records_the_outcome_and_the_sha256_of_the_graph(tmp_path)
     checkout = committed_checkout(tmp_path)
     project = demo_project(tmp_path)
     out = tmp_path / "out"
-    result = measure.measure(checkout, "this", project, out, 1024, 60, sys.executable)
+    result = measure.measure(*this_tool(checkout), project, out, 1024, 60)
     graph = out / "this" / "scale" / "demo.json"
     assert result["outcome"] == "finished"
     assert result["graph_sha256"] == hashlib.sha256(graph.read_bytes()).hexdigest()
+    assert result["edges"] == 3
+    assert result["tool"] == measure.run.git_version(checkout)
     assert result["files"] == 1
     seen = json.loads((project.directory / "seen.json").read_text())
     assert seen["arguments"][:2] == ["--package", str(project.root)]
@@ -351,12 +361,95 @@ def test_a_part_that_is_not_ported_keeps_its_error_line_in_the_record(tmp_path):
     checkout = committed_checkout(tmp_path)
     project = demo_project(tmp_path)
     (project.directory / "BEHAVIOUR").write_text("not ported")
-    result = measure.measure(
-        checkout, "this", project, tmp_path / "out", 1024, 60, sys.executable
-    )
+    result = measure.measure(*this_tool(checkout), project, tmp_path / "out", 1024, 60)
     assert result["outcome"] == "not ported"
     assert result["graph_sha256"] is None
+    assert result["edges"] is None
     assert result["run"]["error"] == "pycg: not ported: outside attributes"
+
+
+CLEAN = {"commit": comparison_tests.COMMIT_2021, "describe": "tag", "dirty": False}
+
+
+def tool_2021():
+    return comparison.Compared(
+        "pycg-2021",
+        "image",
+        sys.executable,
+        EVALUATION / "comparison" / "original.py",
+        comparison.SOURCE_COMMIT,
+        comparison_tests.COMMIT_2021,
+        None,
+        None,
+    )
+
+
+def test_a_tool_of_the_comparison_is_measured_by_its_child_script(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(comparison.run, "git_version", lambda path: CLEAN)
+    checkout = comparison_tests.checkout_2021(tmp_path)
+    project = demo_project(tmp_path)
+    out = tmp_path / "out"
+
+    result = comparison.measure_scale(
+        tool_2021(), checkout, project, out, 1024, 60, "sha256:1", tmp_path / "none"
+    )
+
+    assert result["outcome"] == "finished"
+    assert result["edges"] == 2
+    assert (result["memory_cap_mib"], result["timeout"]) == (1024, 60)
+    assert result["tool"] == CLEAN | {
+        "name": "pycg-2021",
+        "pin": comparison_tests.COMMIT_2021,
+        "image_id": "sha256:1",
+        "harness": comparison_tests.COMMIT_2021,
+    }
+    graph = out / "pycg-2021" / "scale" / "demo.json"
+    assert json.loads(graph.read_text()) == {
+        "main": ["main.a", "main.b"],
+        "main.a": [],
+        "main.b": [],
+    }
+    record = out / "pycg-2021" / "scale" / "demo.record.json"
+    assert json.loads(record.read_text()) == result
+    seen = json.loads((project.directory / "seen.json").read_text())
+    assert seen["arguments"][1:] == [str(project.root), -1, "call-graph"]
+    assert "| commit | 046479ebcb |" in measure.report(result)
+
+
+def test_a_crash_of_a_tool_of_the_comparison_is_recorded_without_a_graph(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(comparison.run, "git_version", lambda path: CLEAN)
+    checkout = comparison_tests.checkout_2021(tmp_path)
+    project = demo_project(tmp_path)
+    (project.directory / "BEHAVIOUR").write_text("crash")
+
+    result = comparison.measure_scale(
+        tool_2021(), checkout, project, tmp_path, 1024, 60, "sha256:1", tmp_path / "no"
+    )
+
+    assert result["outcome"] == "crash"
+    assert result["run"]["error"] == "KeyError: 'a name'"
+    assert (result["graph_sha256"], result["edges"]) == (None, None)
+
+
+def test_a_tool_of_the_comparison_is_not_measured_from_a_checkout_with_changes(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(
+        comparison.run, "git_version", lambda path: CLEAN | {"dirty": True}
+    )
+    with pytest.raises(comparison.MeasureError, match="has changes"):
+        comparison.measure_scale(
+            tool_2021(), tmp_path, None, tmp_path, 1024, 60, "sha256:1"
+        )
+
+
+def test_a_tool_of_an_image_has_no_commit_in_its_report():
+    result = result_of("finished", "1" * 64, 2.0) | {"tool": {"commit": None}}
+    assert "| commit | - |" in measure.report(result)
 
 
 def cgroup_limit(tmp_path, text):
@@ -372,9 +465,7 @@ def test_a_run_over_the_cap_is_recorded_as_killed_by_the_cap(tmp_path):
     container = cgroup_limit(tmp_path, str((200 + measure.RUNNER_HEADROOM_MIB) << 20))
     out = tmp_path / "out"
 
-    result = measure.measure(
-        checkout, "this", project, out, 200, 60, sys.executable, container
-    )
+    result = measure.measure(*this_tool(checkout), project, out, 200, 60, container)
 
     assert result["outcome"] == "killed by the cap"
     assert result["run"]["status"] == "memory"
@@ -394,13 +485,11 @@ def test_a_run_that_the_machine_kills_is_not_killed_by_the_cap(tmp_path):
     out = tmp_path / "out"
 
     result = measure.measure(
-        checkout,
-        "this",
+        *this_tool(checkout),
         project,
         out,
         1024,
         60,
-        sys.executable,
         tmp_path / "no-limit",
         events,
         meminfo,
@@ -452,9 +541,7 @@ def test_a_container_without_headroom_above_the_cap_is_refused(tmp_path, limit_m
     with pytest.raises(
         measure.MeasureError, match=f"needs {measure.RUNNER_HEADROOM_MIB} MiB"
     ):
-        measure.measure(
-            tmp_path, "this", None, tmp_path, 1024, 60, "python3", container
-        )
+        measure.measure(None, None, None, tmp_path, 1024, 60, container)
 
 
 @pytest.mark.parametrize("text", ["max", None])
@@ -474,15 +561,9 @@ def test_a_checkout_with_changes_is_not_measured(tmp_path):
     checkout = committed_checkout(tmp_path)
     (checkout / "new.py").write_text("")
     with pytest.raises(measure.MeasureError, match="has changes"):
-        measure.measure(
-            checkout,
-            "this",
-            demo_project(tmp_path),
-            tmp_path,
-            1024,
-            60,
-            "python3",
-        )
+        this_tool(checkout)
+    with pytest.raises(measure.MeasureError, match="is not a git checkout"):
+        this_tool(tmp_path / "absent")
 
 
 def result_of(outcome, graph_sha256, seconds):
