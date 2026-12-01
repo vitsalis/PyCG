@@ -131,7 +131,7 @@ endef
 
 .PHONY: setup test test-rust test-python lint check format eval-inputs eval-inputs-build eval \
 	eval-record eval-diff eval-measure-pr eval-measure-base eval-gate eval-report eval-compare \
-	eval-labels eval-changes eval-scale eval-tools eval-tools-scale eval-engines \
+	eval-labels changes eval-scale eval-tools eval-tools-scale eval-engines \
 	eval-engines-record eval-tools-record eval-trace \
 	eval-dypybench-inputs eval-tools-dypybench
 
@@ -300,9 +300,9 @@ eval-tools-dypybench: eval-dypybench-inputs
 		|| ($(tool_checkout_remove) && false)
 	$(tool_checkout_remove)
 
-eval-changes:
+changes:
 	$(need_base)
-	python3 -I tools/check.py --base $(BASE) --detect-eval $(OUTPUTS) >> $(SUMMARY)
+	python3 -I tools/check.py --base $(BASE) --detect $(OUTPUTS) >> $(SUMMARY)
 
 eval-trace:
 	$(if $(NAME),,$(error $@ needs NAME=<project of evaluation/macro-benchmark/projects.toml>))

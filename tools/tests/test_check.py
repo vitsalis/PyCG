@@ -122,13 +122,73 @@ def test_the_diff_has_the_changes_and_the_untracked_files(monkeypatch):
     assert check.changed_files("base") is None
 
 
-def test_detect_eval_appends_its_output(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(
+    "path",
+    [
+        "crates/analysis/src/lib.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        "clippy.toml",
+        "tests/cases/calls/a/expected.json",
+        "tests/known_failures.txt",
+        "evaluation/micro-benchmark/snippets/a/b/callgraph.json",
+        "Makefile",
+        ".github/workflows/ci.yml",
+    ],
+)
+def test_a_change_that_the_rust_job_reads_runs_it(path):
+    needed, lines = check.detect_rust(["README.md", path], "origin/main")
+    assert needed and lines[1:] == [f"- `{path}`"]
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "README.md",
+        "docs/design.md",
+        "AGENTS.md",
+        "tests/triage.py",
+        "tests/known_failures.txt.orig",
+        "Makefile.local",
+        "tools/check.py",
+        "evaluation/common/gate.py",
+        "evaluation/micro-benchmark/validate.py",
+        "evaluation/metrics.json",
+        "pyproject.toml",
+        "uv.lock",
+    ],
+)
+def test_another_change_skips_the_rust_job(path):
+    needed, lines = check.detect_rust([path], "origin/main")
+    assert not needed and lines[0].startswith("### Rust: skipped")
+
+
+def test_the_rust_job_reads_every_trigger_of_the_rust_check():
+    assert set(check.TRIGGERS["rust"]) <= set(check.RUST_PATHS)
+
+
+def test_an_unreadable_diff_runs_the_rust_job():
+    needed, lines = check.detect_rust(None, "origin/nowhere")
+    assert needed and "unreadable" in lines[0]
+
+
+def test_detect_appends_its_outputs(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(check, "changed_files", lambda base: ["docs/design.md"])
     outputs = tmp_path / "outputs"
     outputs.write_text("other=1\n")
-    assert check.main(["--base", "x", "--detect-eval", str(outputs)]) == 0
-    assert outputs.read_text() == "other=1\neval=false\n"
-    assert capsys.readouterr().out.startswith("### Evaluation: skipped")
+    assert check.main(["--base", "x", "--detect", str(outputs)]) == 0
+    assert outputs.read_text() == "other=1\neval=false\nrust=false\n"
+    out = capsys.readouterr().out.splitlines()
+    assert out[0].startswith("### Evaluation: skipped")
+    assert out[1].startswith("### Rust: skipped")
+
+
+def test_detect_decides_each_job_on_its_own_paths(tmp_path, monkeypatch):
+    monkeypatch.setattr(check, "changed_files", lambda base: ["tools/check.py"])
+    outputs = tmp_path / "outputs"
+    assert check.main(["--base", "x", "--detect", str(outputs)]) == 0
+    assert outputs.read_text() == "eval=true\nrust=false\n"
 
 
 def test_a_failed_check_prints_its_output_and_fails_the_run(monkeypatch, capsys):
