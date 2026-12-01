@@ -247,7 +247,10 @@ of development, as batches 2 to 5 did: its false positives and false
 negatives were read and labelled, and the engine was developed on it.
 Batch 7 was measured once, on 2026-11-23, by the next frozen engine
 (`2372b60`), and batch 8 once, on 2026-11-24, by the same engine, in the
-same way.
+same way. No batch followed them. From 2026-11-25 they became batches of
+development too: their false positives and false negatives were read, and
+the engine was developed on them. So all 60 projects are projects of
+development, and no project of the benchmark is held out.
 
 Batches 1 and 2 were chosen before `draw.py` existed. Batches 3, 4 and 5
 were drawn by `draw.py` in rounds 1, 2 and 3, batch 6 in rounds 4 and 5,
