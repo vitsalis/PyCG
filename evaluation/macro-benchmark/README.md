@@ -28,7 +28,7 @@ The packages came in batches.
 | ICSE 2021 | 5 | PyCG's ICSE 2021 evaluation, added between batches 3 and 4 | Development |
 | 4, 5 | 5 each | Seeded draw | Development |
 | 6 | 10 | Seeded draw | Development |
-| 7, 8 | 10 each | Seeded draw | Held out |
+| 7, 8 | 10 each | Seeded draw | Held out at their first look, development since 2026-11-25 |
 
 The seeded draw is stratified by size, from a frame of PyPI's most
 downloaded packages that passed quality filters and was then frozen.
@@ -36,25 +36,27 @@ downloaded packages that passed quality filters and was then frozen.
 ```mermaid
 flowchart LR
     batch["New batch after the first"] --> measure["Measured once by a frozen engine"]
-    measure --> dev["Development: errors read, analysis improved"]
-    measure --> held["Held out"]
+    measure --> held["Held out at its first look"]
     held --> stop{"Two held-out batches in a row within 10 points of development?"}
+    held --> dev["Then development: errors read, analysis improved"]
     stop -->|"yes"| done["Procedure stops"]
     stop -->|"no"| more["Next batch drawn"]
 ```
 
 Each batch after the first was measured once by the frozen engine before
-anyone read its false positives and false negatives. Batches 2 to 6 then
-became development batches: their errors were read and the analysis was
-improved on them.
+anyone read its false positives and false negatives: its first look, at
+which it was held out. Every batch then became a development batch: its
+errors were read and the analysis was improved on them.
 
 The procedure stopped when two held-out batches in a row came within 10
-points of precision and of recall of the development set.
+points of precision and of recall of the development set: batches 7 and 8.
+They became development batches after that, on 2026-11-25, so all 60
+packages are development packages now and none is held out.
 
 ## Held-out evidence
 
-Edges inside the package, each batch measured once by the engine at commit
-`2372b60`:
+The record of the first look at batches 7 and 8. Edges inside the package,
+each batch measured once by the engine at commit `2372b60`:
 
 | Set | Projects | Precision | Recall | TP / FP / FN | Against development |
 |---|---|---|---|---|---|
@@ -62,11 +64,16 @@ Edges inside the package, each batch measured once by the engine at commit
 | Batch 7, measured 2026-11-23 | 10 | 0.9268 | 0.8301 | 1950 / 154 / 399 | -0.3 / -4.8 points |
 | Batch 8, measured 2026-11-24 | 10 | 0.8590 | 0.8463 | 3101 / 509 / 563 | -7.1 / -3.2 points |
 
-Both held-out batches are within 10 points of development, so the stop
-rule is met.
+Both batches, held out at this first look, are within 10 points of
+development, so the stop rule was met.
 
 The 10-point threshold was set after these measurements; batches 3 and 4
 would also have passed under it.
+
+These numbers are of the first look only. Since 2026-11-25 the engine has
+been developed on batches 7 and 8 as well, so every result of PyCG on the
+60 packages elsewhere in the repository is of an engine developed on all
+60 packages, and is not a held-out result.
 
 ## How a ground truth is checked
 
