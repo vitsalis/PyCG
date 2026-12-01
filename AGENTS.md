@@ -255,7 +255,11 @@ from the results of `pycg` in the comparison (`make eval-tools TOOL=pycg`,
 when the three are measured on the same items. `make eval-tools-record`
 records a tool only when it is measured on both benchmarks, on the
 DyPyBench set and on every package of the scale set, and only with
-`engines.json`.
+`engines.json`. Both record targets read `$EVAL_OUT/tools-<commit>` of
+the commit that is checked out; to record what an earlier commit measured,
+give both `TOOLS_RESULT=$EVAL_OUT/tools-<that commit>`. `run.json` names
+the commit that measured (`harness`) and the commit that recorded
+(`recorder`).
 
 - **Third-party code is fetched and run only inside Docker.** The sources
   of the benchmarks come from the build of the inputs image

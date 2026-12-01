@@ -458,6 +458,8 @@ def test_the_record_holds_the_scores_the_macro_graphs_and_one_run_file(tmp_path)
     assert data == json.loads((destination / measure.RECORD).read_text())
     assert data["harness"] == "c" * 40 and data["benchmark_sha256"] == "d" * 64
     assert data["limits"] == LIMITS
+    here = run.git_version(run.REPOSITORY)
+    assert data["recorder"] == {"commit": here["commit"], "dirty": here["dirty"]}
     assert list(data["tools"]) == ["pycg", "pycg-2021"]
     assert data["tools"]["pycg-2021"] == {
         "pin": "pin of pycg-2021",
@@ -531,6 +533,21 @@ def test_the_tools_are_not_recorded_without_the_engines(tmp_path):
     tools = two_tools(out)
     (out / measure.ENGINES_RECORD).unlink()
     with pytest.raises(measure.MeasureError, match="run make eval-engines-record"):
+        measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+
+
+def test_a_record_names_the_commit_that_measured_and_the_one_that_records(
+    tmp_path, monkeypatch
+):
+    out = tmp_path / "out"
+    tools = two_tools(out)
+    later = {"commit": "f" * 40, "describe": "later", "dirty": False}
+    monkeypatch.setattr(run, "git_version", lambda path: later)
+    data = measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
+    assert data["harness"] == "c" * 40
+    assert data["recorder"] == {"commit": "f" * 40, "dirty": False}
+    monkeypatch.setattr(run, "git_version", lambda path: later | {"commit": None})
+    with pytest.raises(measure.MeasureError, match="is not a git checkout"):
         measure.record(out, tmp_path / "record", tools, SCALE_PACKAGES)
 
 

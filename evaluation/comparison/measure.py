@@ -65,7 +65,9 @@ PACKAGE.record.json.
 from the tools measured in OUT: of each its result.json, the runs.json of
 both benchmarks, its macro-benchmark graphs and scale.json (its records of
 the scale set, by package), then one run.json for all and engines.json
-(evaluation/comparison/engines.py)."""
+(evaluation/comparison/engines.py). run.json names the commit whose harness
+measured the tools, `harness`, and the commit of the checkout that writes
+the record, `recorder`: OUT may hold what an earlier commit measured."""
 
 
 def load(name, path):
@@ -334,6 +336,9 @@ def record(out, destination, tools, scale_packages):
                 f"{', '.join(differing)}: measured with another {key} than "
                 f"{first['name']}; measure them again"
             )
+    recorder = run.git_version(run.REPOSITORY)
+    if recorder["commit"] is None:
+        raise MeasureError(f"{run.REPOSITORY} is not a git checkout")
     scale_by_tool = {
         name: scale_records(out, stamp, scale_packages)
         for name, stamp in stamps.items()
@@ -360,6 +365,7 @@ def record(out, destination, tools, scale_packages):
         (destination / name / SCALE_RECORD).write_text(text, encoding="utf-8")
     shutil.copyfile(engines, destination / ENGINES_RECORD)
     data = {key: first[key] for key in SAME_FOR_EVERY_TOOL}
+    data["recorder"] = {key: recorder[key] for key in ("commit", "dirty")}
     data["tools"] = {
         name: {key: stamp[key] for key in OF_EACH_TOOL}
         for name, stamp in stamps.items()

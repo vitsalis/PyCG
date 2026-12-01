@@ -53,6 +53,11 @@ The time limit and the memory cap are choices of the comparison, not
 measurements. Each result records the limits it was measured under, and
 tools measured under different limits are never recorded together.
 
+The recorded results name two commits: the one whose harness measured,
+the same for every tool, and the one that gathered the measurements into
+the record. They differ when a later commit records what an earlier one
+measured.
+
 ## Runs that do not finish
 
 A tool does not finish an item (a case of the micro-benchmark, a package
@@ -189,7 +194,7 @@ memory are those of another analysis.
 
 | Choice | Value |
 |---|---|
-| Sets | The micro-benchmark, the macro-benchmark and the scale set. The cases, packages and pins of the tag are those of today: the benchmarks' programs and the scale set did not change since |
+| Sets | The micro-benchmark, the macro-benchmark and the scale set, and not the DyPyBench set, on which the engines of the tag are not measured. The cases, packages and pins of the tag are those of today: the benchmarks' programs and the scale set did not change since |
 | Concurrency | One run at a time |
 | Time limit | 1,800 s for one run: the tag's runner has the time limit of today's |
 | Memory cap, scale set | The cap of the comparison, 16,384 MiB, for the three engines |
