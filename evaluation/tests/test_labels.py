@@ -39,6 +39,8 @@ def result(micro=(10, 1, 2), inside=(20, 3, 4), outside=(30, 5, 6)):
         "evaluation/micro-benchmark/snippets/callgraph.json",
         "tests/known_failures.txt",
         "evaluation/metrics.json",
+        "evaluation/comparison/tools.toml",
+        "evaluation/comparison/results/pycg/result.json",
         ".github/workflows/ci.yml",
     ],
 )
@@ -57,6 +59,7 @@ def test_a_protected_path_is_protected(path):
         "evaluation/macro-benchmark/dynamic-notes.md",
         "evaluation/common/same_function.py",
         "evaluation/metrics.json.new",
+        "evaluation/comparison/measure.py",
         "tests/known_failures.txt.orig",
         "tests/triage.py",
         "docs/.github/x",

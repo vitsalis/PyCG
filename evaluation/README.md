@@ -68,3 +68,9 @@ Measured by CI on main at commit f30b608a:
 
 On the scale set, PyCG finishes all 20 packages, each in under 2 minutes
 and 6 GiB ([scale/README.md](scale/README.md)).
+
+## Comparison with other tools
+
+[comparison/README.md](comparison/README.md) puts other call graph
+generators through the same sets, runner, scorer and limits. No gate reads
+it.

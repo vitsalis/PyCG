@@ -81,6 +81,8 @@ def test_a_change_that_can_move_the_metrics_runs_the_evaluation(path):
         "Makefile.local",
         "tools/tests/test_check.py",
         "tools/data/unicode.py",
+        "evaluation/comparison/measure.py",
+        "evaluation/comparison/results/run.json",
         "clippy.toml",
         "pyproject.toml",
         "uv.lock",

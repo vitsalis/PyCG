@@ -152,8 +152,8 @@ def measure(
         raise MeasureError(
             f"{project.directory} has no Python source: run make eval-inputs"
         )
-    tool = run.Tool(name, Path(checkout).resolve(), python)
-    job = run.Job(f"scale/{project.name}", files, project.root)
+    tool = run.Tool(name, Path(checkout).resolve(), python, run.ANALYSE)
+    job = run.Job(f"scale/{project.name}", files, project.root, files)
     graph = run.graph_file(Path(out) / name, job.key)
     available = memory_available_mib(meminfo)
     events_before = memory_events(cgroup_memory_events)

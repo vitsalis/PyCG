@@ -58,6 +58,56 @@ def test_the_program_of_the_checkout_runs_isolated_and_its_document_is_read(tmp_
     assert not (job.package / "main.py.ran").exists()
 
 
+CHILD_THAT_REPORTS_ITS_REQUEST = """
+import json
+import sys
+
+request = json.loads(open(sys.argv[1]).read())
+with open(request["graph"], "w") as file:
+    json.dump({"main": []}, file)
+result = {
+    "status": "ok",
+    "seconds": 0.0,
+    "peak_rss_mib": 1.0,
+    "dropped": {"callee is a class": 2},
+    "request": request,
+}
+with open(request["result"], "w") as file:
+    json.dump(result, file)
+"""
+
+
+def test_a_child_gets_every_file_of_its_item_and_its_dropped_counts_are_recorded(
+    tmp_path,
+):
+    child = tmp_path / "child.py"
+    child.write_text(CHILD_THAT_REPORTS_ITS_REQUEST)
+    (tmp_path / "case").mkdir()
+    main, part = tmp_path / "case" / "main.py", tmp_path / "case" / "part.py"
+    job = run.Job("micro/demo/case", (main,), tmp_path / "case", (main, part))
+    other = run.Tool("other", tmp_path, sys.executable, child)
+    graph_path = tmp_path / "out" / "graph.json"
+
+    record = run.run_job(other, job, graph_path, timeout_seconds=60)
+
+    assert record["status"] == "ok"
+    assert record["dropped"] == {"callee is a class": 2}
+    request = record["request"]
+    assert request["entry_points"] == [str(main.resolve())]
+    assert request["files"] == [str(main.resolve()), str(part.resolve())]
+    assert request["checkout"] == str(tmp_path.resolve())
+    assert request["package"] == str((tmp_path / "case").resolve())
+    assert request["graph"] == str(graph_path.resolve())
+    assert sorted(request) == [
+        "checkout",
+        "entry_points",
+        "files",
+        "graph",
+        "package",
+        "result",
+    ]
+
+
 def test_a_part_that_is_not_ported_is_recorded_as_a_crash(tmp_path):
     job, fake = project(tmp_path, "not ported"), tool(tmp_path)
     graph_path = tmp_path / "graph.json"
@@ -166,6 +216,8 @@ def test_micro_cases_that_need_a_newer_python_are_skipped(tmp_path):
         directory = tmp_path / case
         directory.mkdir(parents=True)
         (directory / "main.py").write_text("")
+        (directory / "helper").mkdir()
+        (directory / "helper" / "part.py").write_text("")
         if version:
             (directory / "requires-python").write_text(version + "\n")
     jobs, skipped = run.micro_jobs(tmp_path, version=(3, 12, 0))
@@ -173,6 +225,10 @@ def test_micro_cases_that_need_a_newer_python_are_skipped(tmp_path):
     assert skipped == ["micro/a/new", "micro/b/later"]
     assert jobs[0].entry_points == (tmp_path / "a" / "old" / "main.py",)
     assert jobs[0].package == tmp_path / "a" / "old"
+    assert jobs[0].files == (
+        tmp_path / "a" / "old" / "helper" / "part.py",
+        tmp_path / "a" / "old" / "main.py",
+    )
 
 
 def test_the_runner_runs_the_projects_of_the_macro_benchmark(tmp_path, monkeypatch):
