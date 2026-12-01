@@ -16,12 +16,14 @@ follows. The exit status is 1 if a check failed. --full runs `make lint`
 and `make test` whatever the change. A diff that cannot be read runs every
 scoped check.
 
---detect-eval decides whether CI measures a pull request: it appends
-`eval=true` or `eval=false` to OUTPUTS (the format of $GITHUB_OUTPUT) and
-prints the reason as Markdown. It is true when the change touches
-EVAL_PATHS outside EVAL_EXCLUDED, and when the diff cannot be read: the
-evaluation builds the program from the crates and runs it with the harness
-of evaluation/ and the Makefile.
+--detect decides which jobs of CI a pull request runs: it appends `eval`
+and `rust`, each `true` or `false`, to OUTPUTS (the format of
+$GITHUB_OUTPUT) and prints the reasons as Markdown. `eval` is true when the
+change touches EVAL_PATHS outside EVAL_EXCLUDED: the evaluation builds the
+program from the crates and runs it with the harness of evaluation/ and the
+Makefile. `rust` is true when the change touches RUST_PATHS: what the build,
+the tests and clippy of the crates read, and the Makefile and the workflows
+that run them. Both are true when the diff cannot be read.
 """
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +88,7 @@ EVAL_EXCLUDED = (
     "evaluation/comparison/",
     "evaluation/dypybench/",
 )
+RUST_PATHS = (*TRIGGERS["rust"], "Makefile", ".github/")
 
 
 def under(path, patterns):
@@ -148,19 +151,36 @@ def detect_eval(changed, base):
     ]
 
 
+def detect_rust(changed, base):
+    if changed is None:
+        return True, [f"### Rust: runs (the diff against {base} is unreadable)"]
+    touched = [p for p in changed if under(p, RUST_PATHS)]
+    if touched:
+        lines = [f"### Rust: runs ({len(touched)} changed paths reach it)"]
+        return True, lines + [f"- `{path}`" for path in touched]
+    paths = ", ".join(f"`{p}`" for p in RUST_PATHS)
+    return False, [f"### Rust: skipped (the diff touches none of {paths})"]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description=DESCRIPTION, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--base", default="origin/main", metavar="REF")
     parser.add_argument("--full", action="store_true")
-    parser.add_argument("--detect-eval", type=Path, metavar="OUTPUTS")
+    parser.add_argument("--detect", type=Path, metavar="OUTPUTS")
     args = parser.parse_args(argv)
-    if args.detect_eval:
-        needed, lines = detect_eval(changed_files(args.base), args.base)
-        with args.detect_eval.open("a", encoding="utf-8") as outputs:
-            outputs.write(f"eval={str(needed).lower()}\n")
-        print("\n".join(lines))
+    if args.detect:
+        changed = changed_files(args.base)
+        jobs = {
+            "eval": detect_eval(changed, args.base),
+            "rust": detect_rust(changed, args.base),
+        }
+        with args.detect.open("a", encoding="utf-8") as outputs:
+            for name, (needed, _) in jobs.items():
+                outputs.write(f"{name}={str(needed).lower()}\n")
+        for _, lines in jobs.values():
+            print("\n".join(lines))
         return 0
     if args.full:
         checks = FULL
