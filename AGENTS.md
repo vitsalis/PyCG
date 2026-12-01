@@ -196,10 +196,11 @@ make eval-tools-dypybench TOOL=<tool> [NAME="<project> ..."] [TOOL_MEMORY_MIB=<M
 python -I evaluation/dypybench/recall.py map   # the traced, mapped and set-apart edges; no tool runs
 ```
 
-CI runs the pieces of these targets in separate jobs: `eval-measure-pr`
-and `eval-measure-base` measure, then `eval-gate`, `eval-compare` and
-`eval-labels` check, and `eval-report` reports a push to main against the
-bests. `make eval` refuses a checkout with uncommitted changes.
+CI runs the pieces of these targets as the steps of one job, `gate`:
+`eval-measure-pr` and `eval-measure-base` measure, then `eval-compare`,
+`eval-labels` and `eval-gate` check, and `eval-report` reports a push to
+main against the bests. `make eval` refuses a checkout with uncommitted
+changes.
 
 The gate compares a pull request with its base, each measured on its own
 benchmark: the projects and pins, ground truths, traces,
@@ -359,11 +360,13 @@ a commit, a pull request, an issue or a comment.
 While developing, run the narrowest tests that cover the change (`cargo
 test -p <crate> <name>`, or `cargo test -p pycg --test cases -- <filter>`
 for cases). Before pushing, run `make check` and nothing more. Then push
-the branch and open a draft pull request at once. CI runs the full tests
-and, when the diff touches a path that can move the metrics (`EVAL_PATHS`
-of `tools/check.py`), the gate (the pull request against its base); do
-not run them locally as well. Run `make eval` or `make eval-diff` locally
-only to investigate a metrics change.
+the branch and open a draft pull request at once. CI runs the tests of
+the harness and the tools, the Rust tests when the diff touches a path
+that they read (`RUST_PATHS` of `tools/check.py`) and, when the diff
+touches a path that can move the metrics (`EVAL_PATHS`), the gate (the
+pull request against its base); do not run them locally as well. A push
+to main runs them all. Run `make eval` or `make eval-diff` locally only to
+investigate a metrics change.
 
 Mark a pull request ready only when CI is green for its exact current
 commit: lint, tests and the gate (no value below its floor, no failed
