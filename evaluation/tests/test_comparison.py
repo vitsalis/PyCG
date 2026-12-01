@@ -349,6 +349,21 @@ def measured(out, name, micro, macro, limits=LIMITS):
         "finished": measure.finished(result),
     }
     (tool_dir / measure.STAMP).write_text(json.dumps(stamp))
+    recall = {
+        "tool": {"image_id": "sha256:1"},
+        "harness": "c" * 40,
+        "limits": limits,
+        "set": 2,
+        "projects": {"one": {}, "two": {}},
+        "finished": {
+            "projects": 1,
+            "mapped": {"inside": 4, "all": 10},
+            "found": {"inside": 1, "all": 5},
+        },
+    }
+    (tool_dir / "dypybench").mkdir()
+    (tool_dir / "dypybench" / "runs.json").write_text('{"runs": {}}')
+    (tool_dir / "dypybench" / "recall.json").write_text(json.dumps(recall))
 
 
 def two_tools(out):
@@ -387,10 +402,14 @@ def test_the_record_holds_the_scores_the_macro_graphs_and_one_run_file(tmp_path)
         path.relative_to(destination).as_posix() for path in destination.rglob("*.json")
     )
     assert recorded == [
+        "pycg-2021/dypybench/recall.json",
+        "pycg-2021/dypybench/runs.json",
         "pycg-2021/macro/runs.json",
         "pycg-2021/macro/small.json",
         "pycg-2021/micro/runs.json",
         "pycg-2021/result.json",
+        "pycg/dypybench/recall.json",
+        "pycg/dypybench/runs.json",
         "pycg/macro/large.json",
         "pycg/macro/runs.json",
         "pycg/macro/small.json",
@@ -454,14 +473,16 @@ def test_the_table_scores_each_tool_over_the_items_it_finished(tmp_path):
     assert "each under 1,800 s and 16,384 MiB" in caption
     assert "its precision and recall are over those alone" in caption
     assert "the mean over the 1 packages of the macro-benchmark that every" in caption
+    assert "DyPyBench: the projects of the DyPyBench set that the tool" in caption
     assert text.split("\n\n")[1].splitlines() == [
         "| Tool | Micro finished | Micro P | Micro R | Macro finished | Inside P "
-        "| Inside R | Outside P | Outside R | Seconds | Peak MiB |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Inside R | Outside P | Outside R | Seconds | Peak MiB "
+        "| DyPyBench finished | DyPyBench inside R | DyPyBench all R |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         "| `pycg` | 2 of 3 | 0.889 | 1.000 | 2 of 2 | 0.818 | 0.750 | 0.800 | 0.571 "
-        "| 1.25 | 100 |",
+        "| 1.25 | 100 | 1 of 2 | 0.250 | 0.500 |",
         "| `pycg-2021` | 2 of 3 | 0.500 | 0.476 | 1 of 2 | 0.500 | 0.500 | 0.250 "
-        "| 0.333 | 10.50 | 300 |",
+        "| 0.333 | 10.50 | 300 | 1 of 2 | 0.250 | 0.500 |",
     ]
 
 
@@ -470,7 +491,10 @@ def test_a_tool_that_finishes_nothing_has_no_precision_and_no_recall(tmp_path):
     measured(out, "pycg", {"kind/a": ("crash", 0, 0, 4)}, {})
     measure.record(out, destination, measure.load_tools())
     rows = table.text(table.load(destination)).splitlines()
-    assert rows[-1] == "| `pycg` | 0 of 1 | - | - | 0 of 0 | - | - | - | - | - | - |"
+    assert rows[-1] == (
+        "| `pycg` | 0 of 1 | - | - | 0 of 0 | - | - | - | - | - | - "
+        "| 1 of 2 | 0.250 | 0.500 |"
+    )
 
 
 def test_a_record_whose_finished_counts_are_not_those_of_its_scores_is_invalid(

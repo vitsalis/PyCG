@@ -117,6 +117,30 @@ def macro_mean(field, precision):
     return cell
 
 
+def dypybench(results, tool):
+    path = results.directory / tool / "dypybench" / "recall.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    recorded = results.run["tools"][tool]
+    assert data["limits"] == results.run["limits"], tool
+    assert data["harness"] == results.run["harness"], tool
+    assert data["tool"]["image_id"] == recorded["image_id"], tool
+    assert len(data["projects"]) == data["set"], tool
+    return data
+
+
+def dypybench_finished(results, tool):
+    data = dypybench(results, tool)
+    return f"{data['finished']['projects']} of {data['set']}"
+
+
+def dypybench_recall(edge_set):
+    def cell(results, tool):
+        summed = dypybench(results, tool)["finished"]
+        return ratio(summed["found"][edge_set], summed["mapped"][edge_set])
+
+    return cell
+
+
 COLUMNS = (
     ("Tool", lambda results, tool: f"`{tool}`"),
     ("Micro finished", finished_of("micro")),
@@ -129,6 +153,9 @@ COLUMNS = (
     ("Outside R", macro_recall("outside")),
     ("Seconds", macro_mean("seconds", 2)),
     ("Peak MiB", macro_mean("peak_rss_mib", 0)),
+    ("DyPyBench finished", dypybench_finished),
+    ("DyPyBench inside R", dypybench_recall("inside")),
+    ("DyPyBench all R", dypybench_recall("all")),
 )
 
 
@@ -143,7 +170,10 @@ def caption(results):
         "outside: the edges of the macro-benchmark, by where the callee is. "
         "Seconds and peak MiB: the mean over the "
         f"{len(results.macro_packages_finished_by_every_tool)} packages of the "
-        "macro-benchmark that every tool of the table finishes."
+        "macro-benchmark that every tool of the table finishes. DyPyBench: "
+        "the projects of the DyPyBench set that the tool finishes, and its "
+        "recall against their traces, on the edges whose callee is inside the "
+        "project and on all mapped edges."
     )
 
 

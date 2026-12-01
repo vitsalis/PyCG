@@ -1,0 +1,30 @@
+# The image pycg-eval-dypybench: the inputs of the DyPyBench set
+# (evaluation/dypybench/README.md), fetched by their pins when the image is
+# built; nothing is fetched when a tool runs.
+#
+#   /inputs/dypybench/projects/<name>   each project of dypybench/projects.toml
+#   /inputs/dypybench/traces            the zip of the traces and the licence
+#                                       file of dypybench/traces.toml
+#
+# The build fails if an archive, the zip or the licence file is not its pin
+# (inputs.py checks the SHA-256 of each), or if a project has no licence
+# file. Of a project only the Python sources and the licence and notice
+# files are kept. The downloads run only here, as a user without rights;
+# nothing fetched is installed, imported or run.
+#
+# The base is the runner image of Dockerfile.inputs (`make eval-inputs`
+# pulls or builds it): Python, the CA certificates and the user of the
+# fetch. The context is the repository; Dockerfile.dypybench.dockerignore
+# lets in only the files that the step reads.
+ARG RUNNER_IMAGE=pycg-eval-runner
+
+FROM ${RUNNER_IMAGE} AS fetch
+USER 10001:10001
+COPY evaluation/container/fetch.py evaluation/container/
+COPY evaluation/scale/projects.py evaluation/scale/
+COPY evaluation/dypybench/inputs.py evaluation/dypybench/projects.toml \
+    evaluation/dypybench/traces.toml evaluation/dypybench/
+RUN python3 -I -B evaluation/dypybench/inputs.py fetch /inputs/dypybench
+
+FROM ${RUNNER_IMAGE}
+COPY --from=fetch /inputs/dypybench /inputs/dypybench

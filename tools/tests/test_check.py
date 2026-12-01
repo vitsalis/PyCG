@@ -83,6 +83,8 @@ def test_a_change_that_can_move_the_metrics_runs_the_evaluation(path):
         "tools/data/unicode.py",
         "evaluation/comparison/measure.py",
         "evaluation/comparison/results/run.json",
+        "evaluation/dypybench/recall.py",
+        "evaluation/dypybench/projects.toml",
         "clippy.toml",
         "pyproject.toml",
         "uv.lock",

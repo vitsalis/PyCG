@@ -1,0 +1,492 @@
+# The DyPyBench set: the projects of DyPyBench that have a source tree, a
+# licence file and a trace (evaluation/dypybench/README.md). A tool's
+# recall is measured on them against DyPyBench's traces (traces.toml);
+# nothing is developed on them. Each is pinned at the SHA-256 of one
+# archive: the only lock. The build of the image pycg-eval-dypybench
+# (evaluation/container/Dockerfile.dypybench, inputs.py fetch) downloads it,
+# checks the SHA-256, and writes its Python sources and its licence and
+# notice files into /inputs/dypybench/projects/<name>;
+# `make eval-dypybench-inputs` copies them to inputs/projects/<name> here.
+# The format is that of evaluation/scale/projects.toml:
+#
+#   version   the commit of the archive
+#   kind      "git archive" (the archive of a commit that GitHub serves,
+#             unpacked without its top directory)
+#   file      the archive's file name
+#   url       where the build downloads it (https)
+#   sha256    the SHA-256 of the archive; the build fails on another
+#   licence   the licence of the project, read from its own files
+#   root      directory that is put on sys.path; module names are relative
+#             to it (relative to inputs/projects/<name>)
+#   packages  package directories and module files, the analysed source
+#             (relative to root)
+
+[grab]
+version = "2d170c31a3335c2e29578b42a5d62ef3efc5d7ee"
+kind = "git archive"
+file = "grab-2d170c31a3335c2e29578b42a5d62ef3efc5d7ee.tar.gz"
+url = "https://codeload.github.com/lorien/grab/tar.gz/2d170c31a3335c2e29578b42a5d62ef3efc5d7ee"
+sha256 = "0807fba37539f3f7de290c239b15ed37b18f853899ed210ae30edcd62e2b5fa2"
+licence = "MIT"
+root = "."
+packages = ["grab"]
+
+[PythonRobotics]
+version = "15ab19688b2f6c03ee91a853f1f8cc9def84d162"
+kind = "git archive"
+file = "PythonRobotics-15ab19688b2f6c03ee91a853f1f8cc9def84d162.tar.gz"
+url = "https://codeload.github.com/AtsushiSakai/PythonRobotics/tar.gz/15ab19688b2f6c03ee91a853f1f8cc9def84d162"
+sha256 = "e2a73c4f1f35a6a3f76a213dd2dc955b9517ea4a4b759cc3ce00c1dfe2e58eb5"
+licence = "MIT"
+root = "."
+packages = ["AerialNavigation", "ArmNavigation", "Bipedal", "Control", "Localization", "Mapping", "PathPlanning", "PathTracking", "SLAM", "utils"]
+
+[flask-api]
+version = "fdba680df667662e683bf69e0516e3ffef3f51bc"
+kind = "git archive"
+file = "flask-api-fdba680df667662e683bf69e0516e3ffef3f51bc.tar.gz"
+url = "https://codeload.github.com/flask-api/flask-api/tar.gz/fdba680df667662e683bf69e0516e3ffef3f51bc"
+sha256 = "6f0a628407a3414a69e277ac8fcd3a8cbb7cebdaf8600a98b631bd92404ee9fb"
+licence = "BSD-2-Clause"
+root = "."
+packages = ["flask_api"]
+
+[schedule]
+version = "3eac646a8d2658929587d7454bd2c85696df254e"
+kind = "git archive"
+file = "schedule-3eac646a8d2658929587d7454bd2c85696df254e.tar.gz"
+url = "https://codeload.github.com/dbader/schedule/tar.gz/3eac646a8d2658929587d7454bd2c85696df254e"
+sha256 = "e7e070607f942de9241ce093a1c5b4e7d049438428e09ffdb94229b03cac21f1"
+licence = "MIT"
+root = "."
+packages = ["schedule"]
+
+[Pillow]
+version = "bf0abdca27cd84dafd185bd44206c82b5c14330d"
+kind = "git archive"
+file = "Pillow-bf0abdca27cd84dafd185bd44206c82b5c14330d.tar.gz"
+url = "https://codeload.github.com/python-pillow/Pillow/tar.gz/bf0abdca27cd84dafd185bd44206c82b5c14330d"
+sha256 = "16811967e30ad4ad4b71c49f05860b6c1f7e7a3238cd83a71eea66a58f1bad9c"
+licence = "HPND"
+root = "src"
+packages = ["PIL"]
+
+[supervisor]
+version = "a7cb60d58b5eb610feb76c675208f87501d4bc4b"
+kind = "git archive"
+file = "supervisor-a7cb60d58b5eb610feb76c675208f87501d4bc4b.tar.gz"
+url = "https://codeload.github.com/Supervisor/supervisor/tar.gz/a7cb60d58b5eb610feb76c675208f87501d4bc4b"
+sha256 = "cbe4cdf2490a6b606a8185fad90fda099bbe6c9f8a716ed15cbbe7039a59f7c2"
+licence = "BSD-3-Clause-Modification"
+root = "."
+packages = ["supervisor"]
+
+[streamparse]
+version = "aabd9d057f0fbf568d29199e3d25a6d30d62f132"
+kind = "git archive"
+file = "streamparse-aabd9d057f0fbf568d29199e3d25a6d30d62f132.tar.gz"
+url = "https://codeload.github.com/Parsely/streamparse/tar.gz/aabd9d057f0fbf568d29199e3d25a6d30d62f132"
+sha256 = "12ed80c6ac24739e3f64abb82cb3def8f9ea41580b92c1372c775bf0e6ad4854"
+licence = "Apache-2.0"
+root = "."
+packages = ["streamparse"]
+
+[dh-virtualenv]
+version = "9bd6d3fac3ea9b53e12bfedeef53f0a73c57b2cd"
+kind = "git archive"
+file = "dh-virtualenv-9bd6d3fac3ea9b53e12bfedeef53f0a73c57b2cd.tar.gz"
+url = "https://codeload.github.com/spotify/dh-virtualenv/tar.gz/9bd6d3fac3ea9b53e12bfedeef53f0a73c57b2cd"
+sha256 = "e3614d9865d2758e2a4163e97d0c9303b0101b899c600f3c58ba32a194345150"
+licence = "GPL-2.0-or-later"
+root = "."
+packages = ["dh_virtualenv"]
+
+[pdoc]
+version = "0550275026e2cf998545cdf472555a85e5909466"
+kind = "git archive"
+file = "pdoc-0550275026e2cf998545cdf472555a85e5909466.tar.gz"
+url = "https://codeload.github.com/mitmproxy/pdoc/tar.gz/0550275026e2cf998545cdf472555a85e5909466"
+sha256 = "f7d696c6dbb169085f73965d1d9e8203a68528635fe0caa0e032124407587d74"
+licence = "Unlicense"
+root = "."
+packages = ["pdoc"]
+
+[click]
+version = "725e3e4a8da6f45441d48ec9f6a526583b6e162c"
+kind = "git archive"
+file = "click-725e3e4a8da6f45441d48ec9f6a526583b6e162c.tar.gz"
+url = "https://codeload.github.com/pallets/click/tar.gz/725e3e4a8da6f45441d48ec9f6a526583b6e162c"
+sha256 = "6f71b344d8a857264a2acf209a6f8d9e945be41e7030d2890fb8563217d92529"
+licence = "BSD-3-Clause"
+root = "src"
+packages = ["click"]
+
+["delegator.py"]
+version = "194aa92543fbdbfbae0bcc24ca217819a7805da2"
+kind = "git archive"
+file = "delegator.py-194aa92543fbdbfbae0bcc24ca217819a7805da2.tar.gz"
+url = "https://codeload.github.com/amitt001/delegator.py/tar.gz/194aa92543fbdbfbae0bcc24ca217819a7805da2"
+sha256 = "eddbed1458bd4183155aea6b4d735fa2fb2add33113740c6d704eb1bd4ceeaa9"
+licence = "MIT"
+root = "."
+packages = ["delegator.py"]
+
+[uvicorn]
+version = "2351d5ff2b068d7bcba6eaccde83bc90b0727c89"
+kind = "git archive"
+file = "uvicorn-2351d5ff2b068d7bcba6eaccde83bc90b0727c89.tar.gz"
+url = "https://codeload.github.com/encode/uvicorn/tar.gz/2351d5ff2b068d7bcba6eaccde83bc90b0727c89"
+sha256 = "d3d29afb2f19311cd42ea6488ab253eaaa485ee932e88453b0ba38fa403a8bda"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["uvicorn"]
+
+[pydub]
+version = "996cec42e9621701edb83354232b2c0ca0121560"
+kind = "git archive"
+file = "pydub-996cec42e9621701edb83354232b2c0ca0121560.tar.gz"
+url = "https://codeload.github.com/jiaaro/pydub/tar.gz/996cec42e9621701edb83354232b2c0ca0121560"
+sha256 = "dd7c7ef67bf1e4ee8319dffec8cbe2e1d1cfc36f3a20263d5bdf0f7e379d5222"
+licence = "MIT"
+root = "."
+packages = ["pydub"]
+
+[pyjwt]
+version = "0a99cc2427c751275ea0002acca9ba0c07c25834"
+kind = "git archive"
+file = "pyjwt-0a99cc2427c751275ea0002acca9ba0c07c25834.tar.gz"
+url = "https://codeload.github.com/jpadilla/pyjwt/tar.gz/0a99cc2427c751275ea0002acca9ba0c07c25834"
+sha256 = "6f0127e69acf14797e21117843a84d21ec9d31c65301261ded83ca035df759c3"
+licence = "MIT"
+root = "."
+packages = ["jwt"]
+
+[cerberus]
+version = "8765b317442c002a84e556bd5d9677b868e6deb2"
+kind = "git archive"
+file = "cerberus-8765b317442c002a84e556bd5d9677b868e6deb2.tar.gz"
+url = "https://codeload.github.com/pyeve/cerberus/tar.gz/8765b317442c002a84e556bd5d9677b868e6deb2"
+sha256 = "4ea5cb15747e5fbd3d78091e4fd57674c04c82f0856e8921a0f7cd238649216e"
+licence = "ISC"
+root = "."
+packages = ["cerberus"]
+
+[errbot]
+version = "1389003642e0e01990fa7d1fc3d9374fe27b7878"
+kind = "git archive"
+file = "errbot-1389003642e0e01990fa7d1fc3d9374fe27b7878.tar.gz"
+url = "https://codeload.github.com/errbotio/errbot/tar.gz/1389003642e0e01990fa7d1fc3d9374fe27b7878"
+sha256 = "efd3cc431d75ca03c051c2906451b6bd7dc4749f56850149e470fa2f00115bc7"
+licence = "GPL-3.0-or-later"
+root = "."
+packages = ["errbot", "tools"]
+
+[black]
+version = "7e6d3fac197395b0a2b380cc60811536fe23626b"
+kind = "git archive"
+file = "black-7e6d3fac197395b0a2b380cc60811536fe23626b.tar.gz"
+url = "https://codeload.github.com/psf/black/tar.gz/7e6d3fac197395b0a2b380cc60811536fe23626b"
+sha256 = "d13725022243f62834396bfe024fe07978c635e4c3a03555b67a9db09b5407f0"
+licence = "MIT"
+root = "src"
+packages = ["black", "blackd", "blib2to3"]
+
+[thefuck]
+version = "ceeaeab94b5df5a4fe9d94d61e4f6b0bbea96378"
+kind = "git archive"
+file = "thefuck-ceeaeab94b5df5a4fe9d94d61e4f6b0bbea96378.tar.gz"
+url = "https://codeload.github.com/nvbn/thefuck/tar.gz/ceeaeab94b5df5a4fe9d94d61e4f6b0bbea96378"
+sha256 = "8f39366064eb48bc17322c9dd929de0cb22d861c505313a2add414b3b2488bbc"
+licence = "MIT"
+root = "."
+packages = ["thefuck"]
+
+[python-future]
+version = "af1db970b0879b59e7aeb798c27a623144561cff"
+kind = "git archive"
+file = "python-future-af1db970b0879b59e7aeb798c27a623144561cff.tar.gz"
+url = "https://codeload.github.com/PythonCharmers/python-future/tar.gz/af1db970b0879b59e7aeb798c27a623144561cff"
+sha256 = "31f45734bf7f4caa0a6b646835bd4513fa71149f4e1a274064226853f9b17288"
+licence = "MIT"
+root = "src"
+packages = ["_dummy_thread", "_markupbase", "_thread", "builtins", "copyreg", "future", "html", "http", "libfuturize", "libpasteurize", "past", "queue", "reprlib", "socketserver", "tkinter", "winreg", "xmlrpc"]
+
+[python-decouple]
+version = "9cc2f7e3b2f82d306b981975da2925f05a816f51"
+kind = "git archive"
+file = "python-decouple-9cc2f7e3b2f82d306b981975da2925f05a816f51.tar.gz"
+url = "https://codeload.github.com/HBNetwork/python-decouple/tar.gz/9cc2f7e3b2f82d306b981975da2925f05a816f51"
+sha256 = "816497595133ff7c6faeee7a1d3662bd46300f4652f06e6356b41f85b0098e25"
+licence = "MIT"
+root = "."
+packages = ["decouple.py"]
+
+[arrow]
+version = "74a759b88447b6ecd9fd5de610f272c8fb6130a2"
+kind = "git archive"
+file = "arrow-74a759b88447b6ecd9fd5de610f272c8fb6130a2.tar.gz"
+url = "https://codeload.github.com/arrow-py/arrow/tar.gz/74a759b88447b6ecd9fd5de610f272c8fb6130a2"
+sha256 = "ef8224860ffe263a97ea3e130a87832513d58d7cb3bd03ce0181230e19668d57"
+licence = "Apache-2.0"
+root = "."
+packages = ["arrow"]
+
+[pudb]
+version = "cd27015ae203307cec09adf336cfe237d03cc076"
+kind = "git archive"
+file = "pudb-cd27015ae203307cec09adf336cfe237d03cc076.tar.gz"
+url = "https://codeload.github.com/inducer/pudb/tar.gz/cd27015ae203307cec09adf336cfe237d03cc076"
+sha256 = "9779fd60cd9544fca57308ada30f8b406ca7c96b18bd124f73d4a2ea955a10a0"
+licence = "MIT"
+root = "."
+packages = ["pudb"]
+
+[seaborn]
+version = "a47b97e4b98c809db55cbd283de21acba89fe186"
+kind = "git archive"
+file = "seaborn-a47b97e4b98c809db55cbd283de21acba89fe186.tar.gz"
+url = "https://codeload.github.com/mwaskom/seaborn/tar.gz/a47b97e4b98c809db55cbd283de21acba89fe186"
+sha256 = "936e819a0f35a606b64ebc66ba270281beecec06654c32c88b073b73865ecccd"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["seaborn"]
+
+[pyfilesystem2]
+version = "8ed9dc495d8ba2f83fbb2a1145d34d92e13644be"
+kind = "git archive"
+file = "pyfilesystem2-8ed9dc495d8ba2f83fbb2a1145d34d92e13644be.tar.gz"
+url = "https://codeload.github.com/PyFilesystem/pyfilesystem2/tar.gz/8ed9dc495d8ba2f83fbb2a1145d34d92e13644be"
+sha256 = "dea8475a0a119777e609f64b414869d838af193c1642f607dcd929eea0d1c080"
+licence = "MIT"
+root = "."
+packages = ["fs"]
+
+[wtforms]
+version = "96021e2574b82820a11a8ff6fa5367aebff88533"
+kind = "git archive"
+file = "wtforms-96021e2574b82820a11a8ff6fa5367aebff88533.tar.gz"
+url = "https://codeload.github.com/wtforms/wtforms/tar.gz/96021e2574b82820a11a8ff6fa5367aebff88533"
+sha256 = "0a43e5287ef16276822e16596c9cdc26391ba79c2c3064ef157f13bf2ef44a5d"
+licence = "BSD-3-Clause"
+root = "src"
+packages = ["wtforms"]
+
+[funcy]
+version = "5f23815f224e595b8a54822bcb330cd31a799c78"
+kind = "git archive"
+file = "funcy-5f23815f224e595b8a54822bcb330cd31a799c78.tar.gz"
+url = "https://codeload.github.com/Suor/funcy/tar.gz/5f23815f224e595b8a54822bcb330cd31a799c78"
+sha256 = "6ae0ed85c913b6bfc9e7e6cd9f7965ff708274207f961ccd6b6662db3900ef01"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["funcy"]
+
+[graphene]
+version = "52143473efad141f6700237ecce79b22e8ff4e41"
+kind = "git archive"
+file = "graphene-52143473efad141f6700237ecce79b22e8ff4e41.tar.gz"
+url = "https://codeload.github.com/graphql-python/graphene/tar.gz/52143473efad141f6700237ecce79b22e8ff4e41"
+sha256 = "4a02df2e85f52eea5b68b95bf8ba292fcc6e5f5760d33d0e1c7b797b0965ef36"
+licence = "MIT"
+root = "."
+packages = ["graphene"]
+
+[geopy]
+version = "5e6e88839f8c1841e653dd2af620b2d63c601b7f"
+kind = "git archive"
+file = "geopy-5e6e88839f8c1841e653dd2af620b2d63c601b7f.tar.gz"
+url = "https://codeload.github.com/geopy/geopy/tar.gz/5e6e88839f8c1841e653dd2af620b2d63c601b7f"
+sha256 = "663af4b921916106134b822aa3aec63a73a398d4289de1933258f373115dc17f"
+licence = "MIT"
+root = "."
+packages = ["geopy"]
+
+[pyquery]
+version = "ca860115ee15ad30367b6386ed6abc8f8801600e"
+kind = "git archive"
+file = "pyquery-ca860115ee15ad30367b6386ed6abc8f8801600e.tar.gz"
+url = "https://codeload.github.com/gawel/pyquery/tar.gz/ca860115ee15ad30367b6386ed6abc8f8801600e"
+sha256 = "acec844439efab2b1a6e73a846f3543dd1196bfa8458becf97da87d2ba0744db"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["pyquery"]
+
+[requests]
+version = "61c324da43dd8b775d3930d76265538b3ca27bc1"
+kind = "git archive"
+file = "requests-61c324da43dd8b775d3930d76265538b3ca27bc1.tar.gz"
+url = "https://codeload.github.com/psf/requests/tar.gz/61c324da43dd8b775d3930d76265538b3ca27bc1"
+sha256 = "e9cff8d02fb52d1469b6406428c4a2a7bcb95d0186547c7e4b2e24867c6157a3"
+licence = "Apache-2.0"
+root = "."
+packages = ["requests"]
+
+[blinker]
+version = "c074cdd06328b724bbe95c060373a57ff2e86b1f"
+kind = "git archive"
+file = "blinker-c074cdd06328b724bbe95c060373a57ff2e86b1f.tar.gz"
+url = "https://codeload.github.com/pallets-eco/blinker/tar.gz/c074cdd06328b724bbe95c060373a57ff2e86b1f"
+sha256 = "3a157357c4dfc0d01ce2a718efe33f12b56fab0c995955254741fbe84e04f498"
+licence = "MIT"
+root = "."
+packages = ["blinker"]
+
+[zerorpc-python]
+version = "be578354c09c43412d052c53de14745868bd0c4f"
+kind = "git archive"
+file = "zerorpc-python-be578354c09c43412d052c53de14745868bd0c4f.tar.gz"
+url = "https://codeload.github.com/0rpc/zerorpc-python/tar.gz/be578354c09c43412d052c53de14745868bd0c4f"
+sha256 = "7ab9b1d9b4861e60bc9f94347db8bc868be7501f00d9a0947798a3ba750606d1"
+licence = "MIT"
+root = "."
+packages = ["zerorpc"]
+
+[elasticsearch-dsl-py]
+version = "5874ff6bd5a7a77086539159f041eb979b5235cc"
+kind = "git archive"
+file = "elasticsearch-dsl-py-5874ff6bd5a7a77086539159f041eb979b5235cc.tar.gz"
+url = "https://codeload.github.com/elastic/elasticsearch-dsl-py/tar.gz/5874ff6bd5a7a77086539159f041eb979b5235cc"
+sha256 = "8d3ccb608d8eb69f68ea5df0351a081f7e62c87342b398c20fe0a7fd83864373"
+licence = "Apache-2.0"
+root = "."
+packages = ["elasticsearch_dsl"]
+
+[marshmallow]
+version = "b80adb0b09491324c9a5d99df63c10c2e5c767cc"
+kind = "git archive"
+file = "marshmallow-b80adb0b09491324c9a5d99df63c10c2e5c767cc.tar.gz"
+url = "https://codeload.github.com/marshmallow-code/marshmallow/tar.gz/b80adb0b09491324c9a5d99df63c10c2e5c767cc"
+sha256 = "7a1b60923558a5bc8235accc7f63626232a7fbad4cd96696b6e3cb02293d33fe"
+licence = "MIT"
+root = "src"
+packages = ["marshmallow"]
+
+[pypdf]
+version = "3560550eeef7a6e55a05c8d656d88b1dc05a1a2e"
+kind = "git archive"
+file = "pypdf-3560550eeef7a6e55a05c8d656d88b1dc05a1a2e.tar.gz"
+url = "https://codeload.github.com/py-pdf/pypdf/tar.gz/3560550eeef7a6e55a05c8d656d88b1dc05a1a2e"
+sha256 = "46b2ed2ff7ce10d00d1d35ed64fc39921435143a5ab0c94e8a355c8ed10d554d"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["pypdf"]
+
+[lektor]
+version = "74bce9096116caffe27ab69327ed4ba274e66e1e"
+kind = "git archive"
+file = "lektor-74bce9096116caffe27ab69327ed4ba274e66e1e.tar.gz"
+url = "https://codeload.github.com/lektor/lektor/tar.gz/74bce9096116caffe27ab69327ed4ba274e66e1e"
+sha256 = "77a83e6887eb20ce953151e0939e956435c9f7c398cd8327e07a258469ee0dd8"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["lektor"]
+
+[celery]
+version = "e54780f8003a16295ff91009f6eb380d8c0e1a06"
+kind = "git archive"
+file = "celery-e54780f8003a16295ff91009f6eb380d8c0e1a06.tar.gz"
+url = "https://codeload.github.com/celery/celery/tar.gz/e54780f8003a16295ff91009f6eb380d8c0e1a06"
+sha256 = "da6a3ebd4fb1060e15375b43c95e7f29284ba3e0c423615e79b508c9902ae864"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["celery"]
+
+[furl]
+version = "774846234ff803606fdd289a7549f9b50b2b3677"
+kind = "git archive"
+file = "furl-774846234ff803606fdd289a7549f9b50b2b3677.tar.gz"
+url = "https://codeload.github.com/gruns/furl/tar.gz/774846234ff803606fdd289a7549f9b50b2b3677"
+sha256 = "5dde48a2e6009b1ef751ec4f7cf9e36df76a5bbb889417f25d86bef9d31ece32"
+licence = "Unlicense"
+root = "."
+packages = ["furl"]
+
+[moviepy]
+version = "6b8523079f55cd6c4acc466ac4006fcf060f8136"
+kind = "git archive"
+file = "moviepy-6b8523079f55cd6c4acc466ac4006fcf060f8136.tar.gz"
+url = "https://codeload.github.com/Zulko/moviepy/tar.gz/6b8523079f55cd6c4acc466ac4006fcf060f8136"
+sha256 = "643d14762672c456aecbcae96f723efe8117b29d043a3aa035e0e451df16ecc5"
+licence = "MIT"
+root = "."
+packages = ["moviepy"]
+
+[webassets]
+version = "6370997d54a5c7729bf6c251e21ee7fd722397e7"
+kind = "git archive"
+file = "webassets-6370997d54a5c7729bf6c251e21ee7fd722397e7.tar.gz"
+url = "https://codeload.github.com/miracle2k/webassets/tar.gz/6370997d54a5c7729bf6c251e21ee7fd722397e7"
+sha256 = "cd348c441898b00d57d21b585d042ba30e6de6640a5bc7ed3c07772324e75fa2"
+licence = "BSD-2-Clause"
+root = "src"
+packages = ["webassets"]
+
+[html2text]
+version = "d51fb1dfb66774d4db339e03c452676cd73d44da"
+kind = "git archive"
+file = "html2text-d51fb1dfb66774d4db339e03c452676cd73d44da.tar.gz"
+url = "https://codeload.github.com/Alir3z4/html2text/tar.gz/d51fb1dfb66774d4db339e03c452676cd73d44da"
+sha256 = "ef16826114f16c17826e4925fdbe20b3b120985e2fa14410b7312a6909559608"
+licence = "GPL-3.0"
+root = "."
+packages = ["html2text"]
+
+[gunicorn]
+version = "48eda22a4b3399b0a65677619b4938503cc207cb"
+kind = "git archive"
+file = "gunicorn-48eda22a4b3399b0a65677619b4938503cc207cb.tar.gz"
+url = "https://codeload.github.com/benoitc/gunicorn/tar.gz/48eda22a4b3399b0a65677619b4938503cc207cb"
+sha256 = "f3991d6fe9bc30cbfb032dc70c50ad0b9cf66dc5d8ded7c5be33fcff7d060640"
+licence = "MIT"
+root = "."
+packages = ["gunicorn"]
+
+[mezzanine]
+version = "e719286e06b5a9e376896ab7e4c27410c80c1586"
+kind = "git archive"
+file = "mezzanine-e719286e06b5a9e376896ab7e4c27410c80c1586.tar.gz"
+url = "https://codeload.github.com/stephenmcd/mezzanine/tar.gz/e719286e06b5a9e376896ab7e4c27410c80c1586"
+sha256 = "7f9cb8c73b8b27f2f5d9347920626afa7fb2f308f4f432cdf9c5ddc30dab2487"
+licence = "BSD-2-Clause"
+root = "."
+packages = ["mezzanine"]
+
+[code2flow]
+version = "c2c22afe5e12f969cc256373bf8f4eec592dc762"
+kind = "git archive"
+file = "code2flow-c2c22afe5e12f969cc256373bf8f4eec592dc762.tar.gz"
+url = "https://codeload.github.com/scottrogowski/code2flow/tar.gz/c2c22afe5e12f969cc256373bf8f4eec592dc762"
+sha256 = "294c229deab48b4bb0f7ea7b5f68a15358dcfd27ac6e4bf3e350288f9b7d8b07"
+licence = "MIT"
+root = "."
+packages = ["code2flow"]
+
+[pickledb]
+version = "fd3776366dad7d0a3fc8854920894e1b29bd3c58"
+kind = "git archive"
+file = "pickledb-fd3776366dad7d0a3fc8854920894e1b29bd3c58.tar.gz"
+url = "https://codeload.github.com/patx/pickledb/tar.gz/fd3776366dad7d0a3fc8854920894e1b29bd3c58"
+sha256 = "e14df4bb17072a66614a6b392b857ef1dff52444fb6850bb850ee199da5d544e"
+licence = "BSD-3-Clause"
+root = "."
+packages = ["pickledb.py"]
+
+[pyvips]
+version = "f45a63fbf0ae8ff75ed5d8d121d54a0f78fc7860"
+kind = "git archive"
+file = "pyvips-f45a63fbf0ae8ff75ed5d8d121d54a0f78fc7860.tar.gz"
+url = "https://codeload.github.com/libvips/pyvips/tar.gz/f45a63fbf0ae8ff75ed5d8d121d54a0f78fc7860"
+sha256 = "293cc8b4d9f7764bf4025151a10d33810b7f5075f2b8083e19bfc5b500ca6d8b"
+licence = "MIT"
+root = "."
+packages = ["pyvips"]
+
+[structlog]
+version = "bcfc7f9e60640c150bffbdaeed6328e582f93d1e"
+kind = "git archive"
+file = "structlog-bcfc7f9e60640c150bffbdaeed6328e582f93d1e.tar.gz"
+url = "https://codeload.github.com/hynek/structlog/tar.gz/bcfc7f9e60640c150bffbdaeed6328e582f93d1e"
+sha256 = "bd33af7038d038220040d5cfd589ec36541398ce3a56994d44a8b88cb537bdf7"
+licence = "MIT OR Apache-2.0"
+root = "src"
+packages = ["structlog"]

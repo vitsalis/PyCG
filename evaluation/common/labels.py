@@ -24,6 +24,8 @@ PROTECTED = (
     "evaluation/comparison/pyan-requirements.txt",
     "evaluation/comparison/jarvis-requirements.txt",
     "evaluation/container/Dockerfile.comparison",
+    "evaluation/dypybench/projects.toml",
+    "evaluation/dypybench/traces.toml",
     ".github/",
 )
 COUNTS = {

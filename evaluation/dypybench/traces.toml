@@ -1,0 +1,79 @@
+# The traces of the DyPyBench set (evaluation/dypybench/README.md): the
+# dynamic call graphs that DyPyBench recorded while the test suites of its
+# projects ran under DynaPyt, as its repository publishes them in one zip.
+# The build of the image pycg-eval-dypybench (inputs.py fetch) downloads the
+# zip and the repository's licence file as raw files of `commit`, checks
+# each against its SHA-256 and its size, and keeps them in
+# /inputs/dypybench/traces; recall.py reads the zip in memory, checked
+# again, and never unpacks it.
+#
+#   repository       DyPyBench's repository
+#   commit           the commit whose files are downloaded
+#   licence          the licence of the repository, read from licence_file
+#   archive          the zip's path in the repository
+#   sha256, size     of the zip; the build fails on another
+#   licence_file     the licence file's path in the repository
+#   licence_sha256, licence_size   of the licence file
+#   [numbers]        per project of projects.toml, DyPyBench's number N of
+#                    the project: its trace is the zip's member
+#                    DynaPyt_output/dynapyt_<N>.json, and its callers are
+#                    named .DyPyBench.temp.project<N>.<file>...
+
+repository = "https://github.com/sola-st/DyPyBench"
+commit = "bccfda78e3b7e4d8a65dfa58d1b0cd3bd35c127d"
+licence = "MIT"
+archive = "experiments/DynaPyt_callgraphs.zip"
+sha256 = "1b0c7d5551464ccd5bbd54864c7b45b89b1cd775cef374fd5330be5fa84b0c44"
+size = 91547
+licence_file = "LICENSE"
+licence_sha256 = "1e0a48b5e5ab316e054a78b8d56240f4af096920a1940cbbf66ecf1288e69f81"
+licence_size = 1064
+
+[numbers]
+grab = 1
+PythonRobotics = 2
+flask-api = 3
+schedule = 4
+Pillow = 5
+supervisor = 6
+streamparse = 7
+dh-virtualenv = 8
+pdoc = 9
+click = 10
+"delegator.py" = 11
+uvicorn = 13
+pydub = 14
+pyjwt = 15
+cerberus = 16
+errbot = 18
+black = 19
+thefuck = 20
+python-future = 21
+python-decouple = 22
+arrow = 23
+pudb = 24
+seaborn = 26
+pyfilesystem2 = 27
+wtforms = 28
+funcy = 29
+graphene = 30
+geopy = 31
+pyquery = 32
+requests = 33
+blinker = 35
+zerorpc-python = 36
+elasticsearch-dsl-py = 37
+marshmallow = 38
+pypdf = 39
+lektor = 40
+celery = 41
+furl = 45
+moviepy = 46
+webassets = 47
+html2text = 48
+gunicorn = 50
+mezzanine = 52
+code2flow = 53
+pickledb = 56
+pyvips = 57
+structlog = 58
