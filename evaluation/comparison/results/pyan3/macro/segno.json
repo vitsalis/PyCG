@@ -1,0 +1,451 @@
+{
+ "segno.QRCode.default_border_size": [
+  "segno.utils.get_default_border_size"
+ ],
+ "segno.QRCode.designator": [
+  "segno.QRCode.error",
+  "segno.QRCode.version"
+ ],
+ "segno.QRCode.error": [
+  "segno.encoder.get_error_name"
+ ],
+ "segno.QRCode.matrix_iter": [
+  "segno.utils.matrix_iter",
+  "segno.utils.matrix_iter_verbose"
+ ],
+ "segno.QRCode.mode": [
+  "segno.encoder.get_mode_name"
+ ],
+ "segno.QRCode.png_data_uri": [
+  "segno.writers.as_png_data_uri"
+ ],
+ "segno.QRCode.save": [
+  "segno.writers.save"
+ ],
+ "segno.QRCode.show": [
+  "segno.QRCode.save",
+  "segno.QRCode.show.delete_file"
+ ],
+ "segno.QRCode.svg_data_uri": [
+  "segno.writers.as_svg_data_uri"
+ ],
+ "segno.QRCode.svg_inline": [
+  "segno.QRCode.save"
+ ],
+ "segno.QRCode.symbol_size": [
+  "segno.utils.get_symbol_size"
+ ],
+ "segno.QRCode.terminal": [
+  "segno.writers.write_terminal",
+  "segno.writers.write_terminal_compact",
+  "segno.writers.write_terminal_win"
+ ],
+ "segno.QRCode.version": [
+  "segno.encoder.get_version_name"
+ ],
+ "segno.QRCodeSequence.terminal": [
+  "segno.QRCodeSequence.terminal"
+ ],
+ "segno.cli": [
+  "segno.cli._get_args",
+  "segno.cli.main"
+ ],
+ "segno.cli.main": [
+  "segno.cli.build_config",
+  "segno.cli.make_code",
+  "segno.cli.parse"
+ ],
+ "segno.cli.make_code": [
+  "segno.make",
+  "segno.make_sequence"
+ ],
+ "segno.cli.make_parser": [
+  "segno.cli.make_parser._convert_scale"
+ ],
+ "segno.cli.parse": [
+  "segno.QRCode.version",
+  "segno.cli._AttrDict.__init__",
+  "segno.cli.make_parser"
+ ],
+ "segno.encoder.Segments.add_segment": [
+  "segno.encoder.Segments.__init__"
+ ],
+ "segno.encoder.Segments.bit_length_with_overhead": [
+  "segno.encoder.Segments.__iter__",
+  "segno.encoder.version_range"
+ ],
+ "segno.encoder._encode": [
+  "segno.encoder.Buffer.__init__",
+  "segno.encoder.Buffer.append_bits",
+  "segno.encoder.add_alignment_patterns",
+  "segno.encoder.add_codewords",
+  "segno.encoder.add_finder_patterns",
+  "segno.encoder.add_format_info",
+  "segno.encoder.add_version_info",
+  "segno.encoder.boost_error_level",
+  "segno.encoder.calc_matrix_size",
+  "segno.encoder.find_and_apply_best_mask",
+  "segno.encoder.make_final_message",
+  "segno.encoder.make_matrix",
+  "segno.encoder.version_range",
+  "segno.encoder.write_pad_codewords",
+  "segno.encoder.write_padding_bits",
+  "segno.encoder.write_segment",
+  "segno.encoder.write_terminator"
+ ],
+ "segno.encoder.add_format_info": [
+  "segno.encoder.calc_format_info"
+ ],
+ "segno.encoder.encode": [
+  "segno.encoder._encode",
+  "segno.encoder.find_version",
+  "segno.encoder.get_mode_name",
+  "segno.encoder.get_version_name",
+  "segno.encoder.is_mode_supported",
+  "segno.encoder.normalize_errorlevel",
+  "segno.encoder.normalize_mask",
+  "segno.encoder.normalize_mode",
+  "segno.encoder.normalize_version",
+  "segno.encoder.prepare_data"
+ ],
+ "segno.encoder.encode_sequence": [
+  "segno.encoder._encode",
+  "segno.encoder.calc_structured_append_parity",
+  "segno.encoder.encode_sequence.divide_into_chunks",
+  "segno.encoder.encode_sequence.number_of_symbols_by_version",
+  "segno.encoder.encode_sequence.one_item_segments",
+  "segno.encoder.find_version",
+  "segno.encoder.get_version_name",
+  "segno.encoder.normalize_errorlevel",
+  "segno.encoder.normalize_mask",
+  "segno.encoder.normalize_mode",
+  "segno.encoder.normalize_version",
+  "segno.encoder.prepare_data"
+ ],
+ "segno.encoder.encode_sequence.number_of_symbols_by_version": [
+  "segno.encoder.encode_sequence.calc_qrcode_bit_length",
+  "segno.encoder.version_range"
+ ],
+ "segno.encoder.encode_sequence.one_item_segments": [
+  "segno.encoder.Segments.__init__",
+  "segno.encoder.Segments.add_segment",
+  "segno.encoder.make_segment"
+ ],
+ "segno.encoder.evaluate_mask": [
+  "segno.encoder.mask_scores"
+ ],
+ "segno.encoder.find_and_apply_best_mask": [
+  "segno.encoder.add_alignment_patterns",
+  "segno.encoder.add_finder_patterns",
+  "segno.encoder.apply_mask",
+  "segno.encoder.evaluate_mask",
+  "segno.encoder.evaluate_micro_mask",
+  "segno.encoder.find_and_apply_best_mask.is_encoding_region",
+  "segno.encoder.get_data_mask_functions",
+  "segno.encoder.make_matrix"
+ ],
+ "segno.encoder.find_and_apply_best_mask.is_encoding_region": [
+  "segno.encoder.make_matrix"
+ ],
+ "segno.encoder.find_minimum_version_for_mode": [
+  "segno.encoder.is_mode_supported"
+ ],
+ "segno.encoder.find_mode": [
+  "segno.encoder.is_alphanumeric",
+  "segno.encoder.is_kanji"
+ ],
+ "segno.encoder.find_version": [
+  "segno.encoder.find_minimum_version_for_mode"
+ ],
+ "segno.encoder.get_data_mask_functions": [
+  "segno.encoder.get_data_mask_functions.fn0",
+  "segno.encoder.get_data_mask_functions.fn1",
+  "segno.encoder.get_data_mask_functions.fn2",
+  "segno.encoder.get_data_mask_functions.fn3",
+  "segno.encoder.get_data_mask_functions.fn4",
+  "segno.encoder.get_data_mask_functions.fn5",
+  "segno.encoder.get_data_mask_functions.fn6",
+  "segno.encoder.get_data_mask_functions.fn7"
+ ],
+ "segno.encoder.make_final_message": [
+  "segno.encoder.Buffer.__init__",
+  "segno.encoder.Buffer.extend",
+  "segno.encoder.make_blocks",
+  "segno.encoder.make_final_message.to_binary"
+ ],
+ "segno.encoder.make_matrix": [
+  "segno.encoder.add_timing_pattern"
+ ],
+ "segno.encoder.make_segment": [
+  "segno.encoder.Buffer.__init__",
+  "segno.encoder.Buffer.append_bits",
+  "segno.encoder.Buffer.getbits",
+  "segno.encoder.data_to_bytes",
+  "segno.encoder.find_mode",
+  "segno.encoder.get_mode_name"
+ ],
+ "segno.encoder.mask_scores": [
+  "segno.encoder.mask_scores.n3_pattern_occurrences"
+ ],
+ "segno.encoder.prepare_data": [
+  "segno.encoder.Segments.__init__",
+  "segno.encoder.Segments.add_segment",
+  "segno.encoder.make_segment"
+ ],
+ "segno.encoder.write_segment": [
+  "segno.QRCode.mode",
+  "segno.encoder.Buffer.append_bits",
+  "segno.encoder.get_eci_assignment_number"
+ ],
+ "segno.helpers.make_email": [
+  "segno.helpers.make_make_email_data",
+  "segno.make_qr"
+ ],
+ "segno.helpers.make_epc_qr": [
+  "segno.helpers._make_epc_qr_data",
+  "segno.make_qr"
+ ],
+ "segno.helpers.make_geo": [
+  "segno.helpers.make_geo_data",
+  "segno.make_qr"
+ ],
+ "segno.helpers.make_geo_data": [
+  "segno.helpers.make_geo_data.float_to_str"
+ ],
+ "segno.helpers.make_make_email_data": [
+  "segno.helpers.make_make_email_data.multi"
+ ],
+ "segno.helpers.make_mecard": [
+  "segno.helpers.make_mecard_data",
+  "segno.make_qr"
+ ],
+ "segno.helpers.make_mecard_data": [
+  "segno.helpers._escape_mecard",
+  "segno.helpers.make_mecard_data.make_multifield"
+ ],
+ "segno.helpers.make_mecard_data.make_multifield": [
+  "segno.helpers._escape_mecard"
+ ],
+ "segno.helpers.make_vcard": [
+  "segno.helpers.make_vcard_data",
+  "segno.make_qr"
+ ],
+ "segno.helpers.make_vcard_data": [
+  "segno.helpers._escape_vcard",
+  "segno.helpers.make_vcard_data.make_multifield"
+ ],
+ "segno.helpers.make_vcard_data.make_multifield": [
+  "segno.helpers._escape_vcard"
+ ],
+ "segno.helpers.make_wifi": [
+  "segno.helpers.make_wifi_data",
+  "segno.make_qr"
+ ],
+ "segno.helpers.make_wifi_data": [
+  "segno.helpers._escape_mecard"
+ ],
+ "segno.make": [
+  "segno.QRCode.__init__",
+  "segno.encoder.encode"
+ ],
+ "segno.make_micro": [
+  "segno.make"
+ ],
+ "segno.make_qr": [
+  "segno.make"
+ ],
+ "segno.make_sequence": [
+  "segno.encoder.encode_sequence"
+ ],
+ "segno.utils.get_border": [
+  "segno.utils.get_default_border_size"
+ ],
+ "segno.utils.get_symbol_size": [
+  "segno.utils.get_default_border_size"
+ ],
+ "segno.utils.matrix_iter": [
+  "segno.utils.check_valid_border",
+  "segno.utils.check_valid_scale",
+  "segno.utils.get_border"
+ ],
+ "segno.utils.matrix_iter_verbose": [
+  "segno.encoder.add_alignment_patterns",
+  "segno.encoder.make_matrix",
+  "segno.utils.check_valid_border",
+  "segno.utils.check_valid_scale",
+  "segno.utils.get_border",
+  "segno.utils.matrix_iter_verbose.get_bit"
+ ],
+ "segno.utils.matrix_iter_verbose.get_bit": [
+  "segno.QRCode.is_micro",
+  "segno.encoder.make_matrix"
+ ],
+ "segno.writers": [
+  "segno.writers.write_eps",
+  "segno.writers.write_pam",
+  "segno.writers.write_pbm",
+  "segno.writers.write_pdf",
+  "segno.writers.write_ppm",
+  "segno.writers.write_terminal",
+  "segno.writers.write_tex",
+  "segno.writers.write_txt",
+  "segno.writers.write_xbm",
+  "segno.writers.write_xpm"
+ ],
+ "segno.writers._color_to_rgb": [
+  "segno.writers._color_to_rgb_or_rgba"
+ ],
+ "segno.writers._color_to_rgb_or_rgba": [
+  "segno.writers._color_to_rgba"
+ ],
+ "segno.writers._color_to_rgba": [
+  "segno.writers._alpha_value",
+  "segno.writers._hex_to_rgb_or_rgba"
+ ],
+ "segno.writers._color_to_webcolor": [
+  "segno.writers._color_is_black",
+  "segno.writers._color_is_white",
+  "segno.writers._color_to_rgb_or_rgba"
+ ],
+ "segno.writers._hex_to_rgb_or_rgba": [
+  "segno.writers._alpha_value"
+ ],
+ "segno.writers._valid_width_height_and_border": [
+  "segno.utils.check_valid_border",
+  "segno.utils.check_valid_scale",
+  "segno.utils.get_border",
+  "segno.utils.get_symbol_size"
+ ],
+ "segno.writers.as_png_data_uri": [
+  "segno.writers.write_png"
+ ],
+ "segno.writers.as_svg_data_uri": [
+  "segno.writers.write_svg"
+ ],
+ "segno.writers.color_to_rgb_hex": [
+  "segno.writers._color_to_rgb"
+ ],
+ "segno.writers.colorful": [
+  "segno.writers.colorful.decorate"
+ ],
+ "segno.writers.colorful.decorate": [
+  "segno.writers.colorful.decorate.wrapper"
+ ],
+ "segno.writers.colorful.decorate.wrapper": [
+  "segno.writers._make_colormap"
+ ],
+ "segno.writers.write_eps": [
+  "segno.utils.get_symbol_size",
+  "segno.utils.matrix_to_lines",
+  "segno.writers._color_is_black",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.writable",
+  "segno.writers.write_eps.rgb_to_floats",
+  "segno.writers.write_eps.write_line"
+ ],
+ "segno.writers.write_eps.rgb_to_floats": [
+  "segno.writers._color_to_rgb",
+  "segno.writers.write_eps.rgb_to_floats.to_float"
+ ],
+ "segno.writers.write_pam": [
+  "segno.utils.matrix_iter",
+  "segno.writers._color_is_black",
+  "segno.writers._color_is_white",
+  "segno.writers._color_to_rgb_or_rgba",
+  "segno.writers._invert_color",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.writable",
+  "segno.writers.write_pam.invert_row_bits",
+  "segno.writers.write_pam.row_to_color_values"
+ ],
+ "segno.writers.write_pbm": [
+  "segno.utils.matrix_iter",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.writable",
+  "segno.writers.write_pbm.pack_row"
+ ],
+ "segno.writers.write_pdf": [
+  "segno.utils.get_symbol_size",
+  "segno.utils.matrix_to_lines",
+  "segno.writers._color_is_black",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.writable",
+  "segno.writers.write_pdf.to_pdf_color",
+  "segno.writers.write_pdf.write_string"
+ ],
+ "segno.writers.write_pdf.to_pdf_color": [
+  "segno.writers._color_to_rgb",
+  "segno.writers.write_pdf.to_pdf_color.to_float"
+ ],
+ "segno.writers.write_png": [
+  "segno.utils.matrix_iter_verbose",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.colorful",
+  "segno.writers.writable",
+  "segno.writers.write_png.chunk",
+  "segno.writers.write_png.png_color",
+  "segno.writers.write_png.scanline"
+ ],
+ "segno.writers.write_png.png_color": [
+  "segno.writers._color_to_rgb_or_rgba"
+ ],
+ "segno.writers.write_ppm": [
+  "segno.utils.matrix_iter_verbose",
+  "segno.writers._color_to_rgb",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.colorful",
+  "segno.writers.writable"
+ ],
+ "segno.writers.write_svg": [
+  "segno.utils.matrix_to_lines",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.colorful",
+  "segno.writers.writable",
+  "segno.writers.write_svg.matrix_to_lines_verbose",
+  "segno.writers.write_svg.svg_color"
+ ],
+ "segno.writers.write_svg.matrix_to_lines_verbose": [
+  "segno.utils.matrix_iter_verbose"
+ ],
+ "segno.writers.write_svg.svg_color": [
+  "segno.writers._color_to_webcolor"
+ ],
+ "segno.writers.write_svg_debug": [
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.writable"
+ ],
+ "segno.writers.write_terminal": [
+  "segno.utils.matrix_iter",
+  "segno.writers.writable"
+ ],
+ "segno.writers.write_terminal_compact": [
+  "segno.utils.matrix_iter",
+  "segno.writers.writable"
+ ],
+ "segno.writers.write_terminal_win": [
+  "segno.utils.matrix_iter"
+ ],
+ "segno.writers.write_tex": [
+  "segno.utils.check_valid_border",
+  "segno.utils.check_valid_scale",
+  "segno.utils.get_border",
+  "segno.utils.matrix_to_lines",
+  "segno.writers.writable",
+  "segno.writers.write_tex.point"
+ ],
+ "segno.writers.write_txt": [
+  "segno.utils.matrix_iter",
+  "segno.writers.writable"
+ ],
+ "segno.writers.write_xbm": [
+  "segno.utils.matrix_iter",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.writable"
+ ],
+ "segno.writers.write_xpm": [
+  "segno.utils.matrix_iter",
+  "segno.writers._valid_width_height_and_border",
+  "segno.writers.color_to_rgb_hex",
+  "segno.writers.writable"
+ ]
+}

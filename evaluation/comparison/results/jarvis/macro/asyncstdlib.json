@@ -1,0 +1,596 @@
+{
+ "<builtin>.RuntimeError": [],
+ "<builtin>.TypeError": [],
+ "<builtin>.ValueError": [],
+ "<builtin>.aiter": [],
+ "<builtin>.anext": [],
+ "<builtin>.bool": [],
+ "<builtin>.callable": [],
+ "<builtin>.classmethod": [],
+ "<builtin>.enumerate": [],
+ "<builtin>.getattr": [],
+ "<builtin>.hasattr": [],
+ "<builtin>.hash": [],
+ "<builtin>.id": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.issubclass": [],
+ "<builtin>.len": [],
+ "<builtin>.map": [],
+ "<builtin>.object": [],
+ "<builtin>.property": [],
+ "<builtin>.range": [],
+ "<builtin>.reversed": [],
+ "<builtin>.set": [],
+ "<builtin>.slice": [],
+ "<builtin>.staticmethod": [],
+ "<builtin>.tuple": [],
+ "<builtin>.type": [],
+ "<builtin>.zip": [],
+ "asyncstdlib": [
+  "asyncstdlib.asynctools",
+  "asyncstdlib.contextlib",
+  "asyncstdlib.functools",
+  "asyncstdlib.heapq"
+ ],
+ "asyncstdlib._core": [],
+ "asyncstdlib._core.Awaitify": [],
+ "asyncstdlib._core.Awaitify.__call__": [
+  "<builtin>.isinstance",
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.await_value",
+  "asyncstdlib._core.force_async"
+ ],
+ "asyncstdlib._core.Awaitify.__init__": [],
+ "asyncstdlib._core.ScopedIter": [],
+ "asyncstdlib._core.ScopedIter.__init__": [
+  "<builtin>.aiter"
+ ],
+ "asyncstdlib._core.Sentinel": [],
+ "asyncstdlib._core.Sentinel.__init__": [],
+ "asyncstdlib._core._aiter_sync": [],
+ "asyncstdlib._core.aiter": [
+  "<builtin>.isinstance",
+  "asyncstdlib._core._aiter_sync"
+ ],
+ "asyncstdlib._core.await_value": [],
+ "asyncstdlib._core.awaitify": [
+  "asyncstdlib._core.Awaitify.__init__",
+  "inspect.iscoroutinefunction"
+ ],
+ "asyncstdlib._core.borrow": [],
+ "asyncstdlib._core.force_async": [],
+ "asyncstdlib._lrucache": [
+  "asyncstdlib._utility",
+  "asyncstdlib._utility.public_module",
+  "asyncstdlib._utility.public_module.decorator",
+  "typing.TypeVar",
+  "typing.overload"
+ ],
+ "asyncstdlib._lrucache.CacheInfo": [],
+ "asyncstdlib._lrucache.CacheParameters": [],
+ "asyncstdlib._lrucache.CachedLRUAsyncCallable": [],
+ "asyncstdlib._lrucache.CachedLRUAsyncCallable.__call__": [
+  "<builtin>.len",
+  "asyncstdlib._lrucache.CallKey.from_call"
+ ],
+ "asyncstdlib._lrucache.CachedLRUAsyncCallable.__init__": [
+  "collections.OrderedDict"
+ ],
+ "asyncstdlib._lrucache.CachedLRUAsyncCallable.cache_discard": [
+  "asyncstdlib._lrucache.CallKey.from_call"
+ ],
+ "asyncstdlib._lrucache.CachedLRUAsyncCallable.cache_info": [
+  "<builtin>.len"
+ ],
+ "asyncstdlib._lrucache.CallKey": [
+  "<builtin>.classmethod",
+  "<builtin>.object"
+ ],
+ "asyncstdlib._lrucache.CallKey.__eq__": [
+  "<builtin>.type"
+ ],
+ "asyncstdlib._lrucache.CallKey.__init__": [
+  "<builtin>.hash"
+ ],
+ "asyncstdlib._lrucache.CallKey.from_call": [
+  "<builtin>.len",
+  "<builtin>.map",
+  "<builtin>.tuple",
+  "<builtin>.type",
+  "asyncstdlib._lrucache.CallKey.__init__"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable": [
+  "<builtin>.property"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.__get__": [
+  "asyncstdlib._lrucache.LRUAsyncBoundCallable.__init__"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.__getattr__": [
+  "<builtin>.getattr"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.__init__": [],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.__repr__": [
+  "<builtin>.getattr"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.cache_clear": [
+  "asyncstdlib._lrucache.LRUAsyncCallable.cache_clear"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.cache_discard": [
+  "asyncstdlib._lrucache.LRUAsyncCallable.cache_discard"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.cache_info": [
+  "asyncstdlib._lrucache.LRUAsyncCallable.cache_info"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncBoundCallable.cache_parameters": [
+  "asyncstdlib._lrucache.LRUAsyncCallable.cache_parameters"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncCallable": [
+  "<builtin>.property"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncCallable.__get__": [
+  "asyncstdlib._lrucache.LRUAsyncBoundCallable.__init__"
+ ],
+ "asyncstdlib._lrucache.LRUAsyncCallable.cache_clear": [],
+ "asyncstdlib._lrucache.LRUAsyncCallable.cache_discard": [],
+ "asyncstdlib._lrucache.LRUAsyncCallable.cache_info": [],
+ "asyncstdlib._lrucache.LRUAsyncCallable.cache_parameters": [],
+ "asyncstdlib._lrucache.MemoizedLRUAsyncCallable": [],
+ "asyncstdlib._lrucache.MemoizedLRUAsyncCallable.__call__": [
+  "asyncstdlib._lrucache.CallKey.from_call"
+ ],
+ "asyncstdlib._lrucache.MemoizedLRUAsyncCallable.cache_discard": [
+  "asyncstdlib._lrucache.CallKey.from_call"
+ ],
+ "asyncstdlib._lrucache.MemoizedLRUAsyncCallable.cache_info": [
+  "<builtin>.len"
+ ],
+ "asyncstdlib._lrucache.UncachedLRUAsyncCallable": [],
+ "asyncstdlib._lrucache.lru_cache": [],
+ "asyncstdlib._typing": [
+  "typing.TypeVar"
+ ],
+ "asyncstdlib._typing.ACloseable": [],
+ "asyncstdlib._typing.SupportsAdd": [],
+ "asyncstdlib._typing.SupportsBool": [],
+ "asyncstdlib._typing.SupportsLT": [],
+ "asyncstdlib._utility": [
+  "typing.TypeVar"
+ ],
+ "asyncstdlib._utility.Definition": [],
+ "asyncstdlib._utility.public_module": [],
+ "asyncstdlib._utility.public_module.decorator": [],
+ "asyncstdlib.asynctools": [
+  "asyncstdlib._core",
+  "asyncstdlib.contextlib",
+  "typing.TypeVar",
+  "typing.overload"
+ ],
+ "asyncstdlib.asynctools._BorrowedAsyncIterator": [],
+ "asyncstdlib.asynctools._BorrowedAsyncIterator.__init__": [
+  "<builtin>.hasattr"
+ ],
+ "asyncstdlib.asynctools._BorrowedAsyncIterator.__repr__": [
+  "<builtin>.id"
+ ],
+ "asyncstdlib.asynctools._BorrowedAsyncIterator._aclose_wrapper": [
+  "<builtin>.hasattr"
+ ],
+ "asyncstdlib.asynctools._BorrowedAsyncIterator.aclose": [
+  "asyncstdlib.asynctools._BorrowedAsyncIterator._aclose_wrapper"
+ ],
+ "asyncstdlib.asynctools._ScopedAsyncIterator": [],
+ "asyncstdlib.asynctools._ScopedAsyncIterator.__repr__": [
+  "<builtin>.id"
+ ],
+ "asyncstdlib.asynctools._ScopedAsyncIteratorContext": [],
+ "asyncstdlib.asynctools._ScopedAsyncIteratorContext.__aenter__": [
+  "<builtin>.RuntimeError"
+ ],
+ "asyncstdlib.asynctools._ScopedAsyncIteratorContext.__aexit__": [
+  "asyncstdlib.asynctools._BorrowedAsyncIterator._aclose_wrapper"
+ ],
+ "asyncstdlib.asynctools._ScopedAsyncIteratorContext.__init__": [],
+ "asyncstdlib.asynctools._ScopedAsyncIteratorContext.__repr__": [
+  "<builtin>.id"
+ ],
+ "asyncstdlib.asynctools.any_iter": [
+  "<builtin>.isinstance"
+ ],
+ "asyncstdlib.asynctools.scoped_iter": [
+  "<builtin>.aiter",
+  "<builtin>.hasattr",
+  "asyncstdlib.asynctools._ScopedAsyncIteratorContext.__init__",
+  "asyncstdlib.contextlib.NullContext.__init__"
+ ],
+ "asyncstdlib.builtins": [
+  "asyncstdlib._core",
+  "asyncstdlib._core.Sentinel.__init__"
+ ],
+ "asyncstdlib.builtins._min_max": [
+  "<builtin>.ValueError",
+  "<builtin>.anext",
+  "<builtin>.bool",
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify"
+ ],
+ "asyncstdlib.builtins._zip_inner": [
+  "<builtin>.anext"
+ ],
+ "asyncstdlib.builtins._zip_inner_strict": [
+  "<builtin>.ValueError",
+  "<builtin>.anext",
+  "<builtin>.object"
+ ],
+ "asyncstdlib.builtins.acallable_iterator": [
+  "asyncstdlib._core.Awaitify.__init__"
+ ],
+ "asyncstdlib.builtins.all": [
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.builtins.any": [
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.builtins.dict": [
+  "<builtin>.aiter"
+ ],
+ "asyncstdlib.builtins.enumerate": [
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.builtins.filter": [
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify"
+ ],
+ "asyncstdlib.builtins.iter": [
+  "<builtin>.TypeError",
+  "<builtin>.aiter",
+  "<builtin>.callable",
+  "<builtin>.isinstance",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.builtins.acallable_iterator"
+ ],
+ "asyncstdlib.builtins.list": [
+  "<builtin>.aiter"
+ ],
+ "asyncstdlib.builtins.map": [
+  "<builtin>.zip",
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify"
+ ],
+ "asyncstdlib.builtins.max": [
+  "asyncstdlib.builtins._min_max"
+ ],
+ "asyncstdlib.builtins.min": [
+  "asyncstdlib.builtins._min_max"
+ ],
+ "asyncstdlib.builtins.set": [
+  "<builtin>.aiter"
+ ],
+ "asyncstdlib.builtins.sorted": [
+  "<builtin>.aiter",
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.awaitify"
+ ],
+ "asyncstdlib.builtins.sum": [
+  "<builtin>.aiter"
+ ],
+ "asyncstdlib.builtins.tuple": [
+  "<builtin>.aiter"
+ ],
+ "asyncstdlib.builtins.zip": [
+  "<builtin>.aiter",
+  "asyncstdlib.builtins._zip_inner",
+  "asyncstdlib.builtins._zip_inner_strict"
+ ],
+ "asyncstdlib.contextlib": [
+  "asyncstdlib._core",
+  "asyncstdlib._utility",
+  "typing.TypeVar"
+ ],
+ "asyncstdlib.contextlib.Closing": [],
+ "asyncstdlib.contextlib.ContextDecorator": [],
+ "asyncstdlib.contextlib.ContextDecorator.__call__": [
+  "functools.wraps"
+ ],
+ "asyncstdlib.contextlib.ExitStack": [
+  "<builtin>.staticmethod"
+ ],
+ "asyncstdlib.contextlib.ExitStack.__aexit__": [
+  "<builtin>.reversed",
+  "<builtin>.type",
+  "asyncstdlib.contextlib.ExitStack._stitch_context"
+ ],
+ "asyncstdlib.contextlib.ExitStack.__init__": [
+  "collections.deque"
+ ],
+ "asyncstdlib.contextlib.ExitStack._stitch_context": [],
+ "asyncstdlib.contextlib.ExitStack.aclose": [
+  "asyncstdlib.contextlib.ExitStack.__aexit__"
+ ],
+ "asyncstdlib.contextlib.ExitStack.callback": [
+  "asyncstdlib._core.awaitify",
+  "functools.partial"
+ ],
+ "asyncstdlib.contextlib.ExitStack.enter_context": [
+  "asyncstdlib._core.awaitify"
+ ],
+ "asyncstdlib.contextlib.ExitStack.pop_all": [
+  "<builtin>.type",
+  "collections.deque"
+ ],
+ "asyncstdlib.contextlib.ExitStack.push": [
+  "<builtin>.TypeError",
+  "<builtin>.callable",
+  "<builtin>.hasattr",
+  "asyncstdlib._core.awaitify"
+ ],
+ "asyncstdlib.contextlib.NullContext": [],
+ "asyncstdlib.contextlib.NullContext.__init__": [],
+ "asyncstdlib.contextlib._AsyncGeneratorContextManager": [],
+ "asyncstdlib.contextlib._AsyncGeneratorContextManager.__aenter__": [
+  "<builtin>.RuntimeError"
+ ],
+ "asyncstdlib.contextlib._AsyncGeneratorContextManager.__aexit__": [
+  "<builtin>.isinstance"
+ ],
+ "asyncstdlib.contextlib._AsyncGeneratorContextManager.__init__": [
+  "<builtin>.getattr",
+  "<builtin>.type"
+ ],
+ "asyncstdlib.contextlib._AsyncGeneratorContextManager._recreate_cm": [
+  "<builtin>.type"
+ ],
+ "asyncstdlib.contextlib.contextmanager": [
+  "functools.wraps"
+ ],
+ "asyncstdlib.functools": [
+  "asyncstdlib._core",
+  "asyncstdlib._core.Sentinel.__init__",
+  "asyncstdlib._lrucache",
+  "asyncstdlib.contextlib"
+ ],
+ "asyncstdlib.functools.AwaitableValue": [],
+ "asyncstdlib.functools.AwaitableValue.__init__": [],
+ "asyncstdlib.functools.CachedProperty": [],
+ "asyncstdlib.functools.CachedProperty.__get__": [
+  "<builtin>.TypeError",
+  "<builtin>.type",
+  "asyncstdlib.contextlib.NullContext.__init__",
+  "asyncstdlib.functools._FutureCachedPropertyValue.__init__"
+ ],
+ "asyncstdlib.functools.CachedProperty.__init__": [],
+ "asyncstdlib.functools.CachedProperty.__set_name__": [
+  "<builtin>.TypeError"
+ ],
+ "asyncstdlib.functools._FutureCachedPropertyValue": [
+  "<builtin>.property"
+ ],
+ "asyncstdlib.functools._FutureCachedPropertyValue.__await__": [
+  "asyncstdlib.functools._FutureCachedPropertyValue._await_impl"
+ ],
+ "asyncstdlib.functools._FutureCachedPropertyValue.__init__": [],
+ "asyncstdlib.functools._FutureCachedPropertyValue.__repr__": [
+  "<builtin>.id",
+  "<builtin>.type"
+ ],
+ "asyncstdlib.functools._FutureCachedPropertyValue._await_impl": [
+  "asyncstdlib.functools._FutureCachedPropertyValue._get_attribute"
+ ],
+ "asyncstdlib.functools._FutureCachedPropertyValue._get_attribute": [
+  "asyncstdlib.functools.AwaitableValue.__init__"
+ ],
+ "asyncstdlib.functools._FutureCachedPropertyValue._instance_value": [
+  "<builtin>.getattr"
+ ],
+ "asyncstdlib.functools.cache": [
+  "asyncstdlib._lrucache.lru_cache"
+ ],
+ "asyncstdlib.functools.cached_property": [
+  "<builtin>.ValueError",
+  "<builtin>.isinstance",
+  "<builtin>.issubclass",
+  "asyncstdlib.functools.CachedProperty.__init__",
+  "inspect.iscoroutinefunction"
+ ],
+ "asyncstdlib.functools.reduce": [
+  "<builtin>.TypeError",
+  "<builtin>.anext",
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify"
+ ],
+ "asyncstdlib.heapq": [
+  "asyncstdlib._core"
+ ],
+ "asyncstdlib.heapq.ReverseLT": [],
+ "asyncstdlib.heapq.ReverseLT.__lt__": [
+  "<builtin>.bool"
+ ],
+ "asyncstdlib.heapq._KeyIter": [
+  "<builtin>.classmethod",
+  "typing.overload"
+ ],
+ "asyncstdlib.heapq._KeyIter.__lt__": [
+  "<builtin>.bool"
+ ],
+ "asyncstdlib.heapq._KeyIter.from_iters": [],
+ "asyncstdlib.heapq._largest": [
+  "<builtin>.range",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.borrow",
+  "builtins.zip"
+ ],
+ "asyncstdlib.heapq.merge": [
+  "<builtin>.len",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.heapq._KeyIter.from_iters",
+  "builtins.enumerate"
+ ],
+ "asyncstdlib.heapq.nlargest": [
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.heapq._largest"
+ ],
+ "asyncstdlib.heapq.nsmallest": [
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.heapq._largest"
+ ],
+ "asyncstdlib.itertools": [
+  "asyncstdlib._core",
+  "asyncstdlib._utility",
+  "itertools.count",
+  "typing.TypeVar"
+ ],
+ "asyncstdlib.itertools.GroupBy": [],
+ "asyncstdlib.itertools.GroupBy.__anext__": [
+  "asyncstdlib.itertools._GroupByState.maybe_step",
+  "asyncstdlib.itertools._Grouper.__init__"
+ ],
+ "asyncstdlib.itertools.GroupBy.__init__": [
+  "<builtin>.aiter",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.itertools._GroupByState.__init__",
+  "typing.cast"
+ ],
+ "asyncstdlib.itertools.GroupBy.aclose": [
+  "asyncstdlib.itertools._GroupByState.aclose"
+ ],
+ "asyncstdlib.itertools.NoLock": [],
+ "asyncstdlib.itertools.Tee": [
+  "typing.overload"
+ ],
+ "asyncstdlib.itertools.Tee.__aexit__": [
+  "asyncstdlib.itertools.Tee.aclose"
+ ],
+ "asyncstdlib.itertools.Tee.__init__": [
+  "<builtin>.aiter",
+  "<builtin>.isinstance",
+  "<builtin>.range",
+  "<builtin>.set",
+  "<builtin>.tuple",
+  "asyncstdlib.itertools.TeePeer.__init__"
+ ],
+ "asyncstdlib.itertools.Tee.__len__": [
+  "<builtin>.len"
+ ],
+ "asyncstdlib.itertools.Tee.aclose": [],
+ "asyncstdlib.itertools.TeePeer": [],
+ "asyncstdlib.itertools.TeePeer.__anext__": [
+  "asyncstdlib.itertools.TeePeer._extend_buffer"
+ ],
+ "asyncstdlib.itertools.TeePeer.__init__": [],
+ "asyncstdlib.itertools.TeePeer._extend_buffer": [],
+ "asyncstdlib.itertools.TeePeer.aclose": [
+  "<builtin>.isinstance"
+ ],
+ "asyncstdlib.itertools._GroupByState": [
+  "<builtin>.object",
+  "typing.cast"
+ ],
+ "asyncstdlib.itertools._GroupByState.__init__": [],
+ "asyncstdlib.itertools._GroupByState.aclose": [
+  "<builtin>.isinstance"
+ ],
+ "asyncstdlib.itertools._GroupByState.maybe_step": [
+  "asyncstdlib.itertools._GroupByState.step"
+ ],
+ "asyncstdlib.itertools._GroupByState.step": [
+  "<builtin>.anext"
+ ],
+ "asyncstdlib.itertools._Grouper": [],
+ "asyncstdlib.itertools._Grouper.__init__": [],
+ "asyncstdlib.itertools._repeat": [],
+ "asyncstdlib.itertools.accumulate": [
+  "<builtin>.TypeError",
+  "<builtin>.anext",
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.itertools.add"
+ ],
+ "asyncstdlib.itertools.add": [],
+ "asyncstdlib.itertools.batched": [
+  "<builtin>.ValueError",
+  "<builtin>.anext",
+  "<builtin>.len",
+  "<builtin>.range",
+  "<builtin>.tuple",
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.itertools.chain": [
+  "<builtin>.classmethod",
+  "<builtin>.staticmethod"
+ ],
+ "asyncstdlib.itertools.chain.__init__": [
+  "<builtin>.isinstance",
+  "<builtin>.tuple",
+  "asyncstdlib.itertools.chain._chain_iterator"
+ ],
+ "asyncstdlib.itertools.chain._chain_iterator": [
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.itertools.chain.from_iterable": [
+  "asyncstdlib.itertools.chain.__init__"
+ ],
+ "asyncstdlib.itertools.compress": [
+  "<builtin>.zip",
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.itertools.cycle": [
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.itertools.dropwhile": [
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.itertools.add"
+ ],
+ "asyncstdlib.itertools.filterfalse": [
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.itertools.add"
+ ],
+ "asyncstdlib.itertools.islice": [
+  "<builtin>.slice",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.borrow",
+  "builtins.enumerate"
+ ],
+ "asyncstdlib.itertools.pairwise": [
+  "<builtin>.anext",
+  "asyncstdlib._core.ScopedIter.__init__"
+ ],
+ "asyncstdlib.itertools.starmap": [
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.itertools.add"
+ ],
+ "asyncstdlib.itertools.takewhile": [
+  "asyncstdlib._core.Awaitify.__init__",
+  "asyncstdlib._core.ScopedIter.__init__",
+  "asyncstdlib._core.awaitify",
+  "asyncstdlib.itertools.add"
+ ],
+ "asyncstdlib.itertools.zip_longest": [
+  "<builtin>.aiter",
+  "<builtin>.anext",
+  "<builtin>.enumerate",
+  "<builtin>.len",
+  "<builtin>.tuple",
+  "asyncstdlib.itertools._repeat"
+ ],
+ "builtins.enumerate": [],
+ "builtins.zip": [],
+ "collections.OrderedDict": [],
+ "collections.deque": [],
+ "functools.partial": [],
+ "functools.wraps": [],
+ "inspect.iscoroutinefunction": [],
+ "itertools.count": [],
+ "typing.TypeVar": [],
+ "typing.cast": [],
+ "typing.overload": []
+}

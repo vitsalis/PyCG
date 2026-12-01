@@ -1,0 +1,365 @@
+{
+ "flit_core.buildapi": [
+  "flit_core.buildapi.get_requires_for_build_wheel",
+  "flit_core.buildapi.prepare_metadata_for_build_wheel"
+ ],
+ "flit_core.buildapi.build_editable": [
+  "flit_core.wheel.make_wheel_in"
+ ],
+ "flit_core.buildapi.build_sdist": [
+  "flit_core.sdist.SdistBuilder.from_ini_path"
+ ],
+ "flit_core.buildapi.build_wheel": [
+  "flit_core.wheel.make_wheel_in"
+ ],
+ "flit_core.buildapi.get_requires_for_build_wheel": [
+  "flit_core.common.Module.__init__",
+  "flit_core.common.get_docstring_and_version_via_ast",
+  "flit_core.config.read_flit_config"
+ ],
+ "flit_core.buildapi.prepare_metadata_for_build_wheel": [
+  "flit_core.common.Module.__init__",
+  "flit_core.common.dist_info_name",
+  "flit_core.common.make_metadata",
+  "flit_core.common.write_entry_points",
+  "flit_core.config.read_flit_config",
+  "flit_core.wheel._write_wheel_file"
+ ],
+ "flit_core.common.Metadata._normalise_requires_dist": [
+  "flit_core.common.normalise_core_metadata_name"
+ ],
+ "flit_core.common.Metadata.write_metadata_file": [
+  "flit_core.common.Metadata._normalise_field_name",
+  "flit_core.common.Metadata._normalise_requires_dist",
+  "flit_core.common.normalise_core_metadata_name"
+ ],
+ "flit_core.common.Module.__init__": [
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.common.Module.iter_files": [
+  "flit_core.common.Module.iter_files._include"
+ ],
+ "flit_core.common.check_version": [
+  "flit_core.versionno.normalise_version"
+ ],
+ "flit_core.common.dist_info_name": [
+  "flit_core.common.normalize_dist_name"
+ ],
+ "flit_core.common.get_docstring_and_version_via_ast": [
+  "flit_core.common.is_version_str_assignment"
+ ],
+ "flit_core.common.get_docstring_and_version_via_import": [
+  "flit_core.common._module_load_ctx"
+ ],
+ "flit_core.common.get_info_from_module": [
+  "flit_core.common.check_version",
+  "flit_core.common.get_docstring_and_version_via_ast",
+  "flit_core.common.get_docstring_and_version_via_import"
+ ],
+ "flit_core.common.make_metadata": [
+  "flit_core.common.Metadata.__init__",
+  "flit_core.common.get_info_from_module"
+ ],
+ "flit_core.common.normalize_dist_name": [
+  "flit_core.common.check_version"
+ ],
+ "flit_core.config._check_glob_patterns": [
+  "flit_core.config.isabs_ish"
+ ],
+ "flit_core.config._license_files_from_globs": [
+  "flit_core.common.path_is_within_directory",
+  "flit_core.config.isabs_ish",
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.config.description_from_file": [
+  "flit_core.common.path_is_within_directory",
+  "flit_core.config.isabs_ish"
+ ],
+ "flit_core.config.normalise_compound_license_expr": [
+  "flit_core.config.normalise_license_exception",
+  "flit_core.config.normalise_simple_license_expr"
+ ],
+ "flit_core.config.pep621_people": [
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.config.prep_toml_config": [
+  "flit_core.config._check_glob_patterns",
+  "flit_core.config.isabs_ish",
+  "flit_core.config.read_pep621_metadata",
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.config.read_flit_config": [
+  "flit_core.config.prep_toml_config"
+ ],
+ "flit_core.config.read_pep621_metadata": [
+  "flit_core.common.normalise_core_metadata_name",
+  "flit_core.common.path_is_within_directory",
+  "flit_core.config.LoadedConfig.__init__",
+  "flit_core.config._check_list_of_str",
+  "flit_core.config._check_type",
+  "flit_core.config._check_types",
+  "flit_core.config._expand_requires_extra",
+  "flit_core.config._license_files_from_globs",
+  "flit_core.config.description_from_file",
+  "flit_core.config.isabs_ish",
+  "flit_core.config.name_is_valid",
+  "flit_core.config.normalise_compound_license_expr",
+  "flit_core.config.normalize_import_name",
+  "flit_core.config.normalize_pkg_name",
+  "flit_core.config.pep621_people",
+  "flit_core.vendor.tomli._parser.Flags.set",
+  "flit_core.versionno.normalise_version"
+ ],
+ "flit_core.sdist.FilePatterns.__init__": [
+  "flit_core.sdist._normalize_for_match",
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.sdist.FilePatterns.match_dir": [
+  "flit_core.sdist._normalize_for_match"
+ ],
+ "flit_core.sdist.FilePatterns.match_file": [
+  "flit_core.sdist._normalize_for_match"
+ ],
+ "flit_core.sdist.SdistBuilder.__init__": [
+  "flit_core.sdist.FilePatterns.__init__"
+ ],
+ "flit_core.sdist.SdistBuilder.apply_includes_excludes": [
+  "flit_core.common.Module.file",
+  "flit_core.sdist.FilePatterns.match_dir",
+  "flit_core.sdist.FilePatterns.match_file",
+  "flit_core.sdist.SdistBuilder.__init__",
+  "flit_core.sdist._normalize_for_match",
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.sdist.SdistBuilder.build": [
+  "flit_core.sdist.SdistBuilder.__init__",
+  "flit_core.sdist.SdistBuilder.apply_includes_excludes",
+  "flit_core.sdist.SdistBuilder.dir_name",
+  "flit_core.sdist.SdistBuilder.select_files",
+  "flit_core.sdist._symlink_target_escapes",
+  "flit_core.sdist.clean_tarinfo"
+ ],
+ "flit_core.sdist.SdistBuilder.dir_name": [
+  "flit_core.common.normalize_dist_name",
+  "flit_core.sdist.SdistBuilder.__init__"
+ ],
+ "flit_core.sdist.SdistBuilder.from_ini_path": [
+  "flit_core.common.Module.__init__",
+  "flit_core.common.make_metadata",
+  "flit_core.config.read_flit_config",
+  "flit_core.sdist.SdistBuilder.__init__"
+ ],
+ "flit_core.sdist.SdistBuilder.prep_entry_points": [
+  "flit_core.sdist.SdistBuilder.__init__"
+ ],
+ "flit_core.sdist.SdistBuilder.select_files": [
+  "flit_core.common.walk_data_dir",
+  "flit_core.sdist.SdistBuilder.__init__"
+ ],
+ "flit_core.sdist._symlink_target_escapes": [
+  "flit_core.config.isabs_ish"
+ ],
+ "flit_core.sdist.clean_tarinfo": [
+  "flit_core.common.normalize_file_permissions"
+ ],
+ "flit_core.vendor.tomli": [
+  "flit_core.vendor.tomli._parser.load",
+  "flit_core.vendor.tomli._parser.loads"
+ ],
+ "flit_core.vendor.tomli._parser.Flags.set": [
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.vendor.tomli._parser.Flags.set_for_relative_key": [
+  "flit_core.vendor.tomli._parser.Flags.set"
+ ],
+ "flit_core.vendor.tomli._parser.Flags.unset_all": [
+  "flit_core.vendor.tomli._parser.Flags.__init__"
+ ],
+ "flit_core.vendor.tomli._parser.NestedDict.append_nest_to_list": [
+  "flit_core.vendor.tomli._parser.NestedDict.get_or_create_nest"
+ ],
+ "flit_core.vendor.tomli._parser.create_dict_rule": [
+  "flit_core.vendor.tomli._parser.parse_key",
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.create_list_rule": [
+  "flit_core.vendor.tomli._parser.parse_key",
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.key_value_rule": [
+  "flit_core.vendor.tomli._parser.parse_key_value_pair",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.load": [
+  "flit_core.vendor.tomli._parser.loads"
+ ],
+ "flit_core.vendor.tomli._parser.loads": [
+  "flit_core.vendor.tomli._parser.Flags.__init__",
+  "flit_core.vendor.tomli._parser.NestedDict.__init__",
+  "flit_core.vendor.tomli._parser.create_dict_rule",
+  "flit_core.vendor.tomli._parser.create_list_rule",
+  "flit_core.vendor.tomli._parser.key_value_rule",
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.skip_comment",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_array": [
+  "flit_core.vendor.tomli._parser.parse_value",
+  "flit_core.vendor.tomli._parser.skip_comments_and_array_ws",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_basic_str": [
+  "flit_core.vendor.tomli._parser.parse_basic_str_escape",
+  "flit_core.vendor.tomli._parser.parse_basic_str_escape_multiline",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_basic_str_escape": [
+  "flit_core.vendor.tomli._parser.parse_hex_char",
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_basic_str_escape_multiline": [
+  "flit_core.vendor.tomli._parser.parse_basic_str_escape"
+ ],
+ "flit_core.vendor.tomli._parser.parse_hex_char": [
+  "flit_core.vendor.tomli._parser.is_unicode_scalar_value",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_inline_table": [
+  "flit_core.vendor.tomli._parser.Flags.__init__",
+  "flit_core.vendor.tomli._parser.Flags.is_",
+  "flit_core.vendor.tomli._parser.Flags.set",
+  "flit_core.vendor.tomli._parser.NestedDict.__init__",
+  "flit_core.vendor.tomli._parser.NestedDict.get_or_create_nest",
+  "flit_core.vendor.tomli._parser.parse_key_value_pair",
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_key": [
+  "flit_core.vendor.tomli._parser.parse_key_part",
+  "flit_core.vendor.tomli._parser.skip_chars"
+ ],
+ "flit_core.vendor.tomli._parser.parse_key_part": [
+  "flit_core.vendor.tomli._parser.parse_literal_str",
+  "flit_core.vendor.tomli._parser.parse_one_line_basic_str",
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_key_value_pair": [
+  "flit_core.vendor.tomli._parser.parse_key",
+  "flit_core.vendor.tomli._parser.parse_value",
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.parse_literal_str": [
+  "flit_core.vendor.tomli._parser.skip_until"
+ ],
+ "flit_core.vendor.tomli._parser.parse_multiline_str": [
+  "flit_core.vendor.tomli._parser.parse_basic_str",
+  "flit_core.vendor.tomli._parser.skip_until"
+ ],
+ "flit_core.vendor.tomli._parser.parse_one_line_basic_str": [
+  "flit_core.vendor.tomli._parser.parse_basic_str"
+ ],
+ "flit_core.vendor.tomli._parser.parse_value": [
+  "flit_core.vendor.tomli._parser.parse_array",
+  "flit_core.vendor.tomli._parser.parse_inline_table",
+  "flit_core.vendor.tomli._parser.parse_literal_str",
+  "flit_core.vendor.tomli._parser.parse_multiline_str",
+  "flit_core.vendor.tomli._parser.parse_one_line_basic_str",
+  "flit_core.vendor.tomli._parser.suffixed_err",
+  "flit_core.vendor.tomli._re.match_to_datetime",
+  "flit_core.vendor.tomli._re.match_to_localtime",
+  "flit_core.vendor.tomli._re.match_to_number"
+ ],
+ "flit_core.vendor.tomli._parser.skip_comment": [
+  "flit_core.vendor.tomli._parser.skip_until"
+ ],
+ "flit_core.vendor.tomli._parser.skip_comments_and_array_ws": [
+  "flit_core.vendor.tomli._parser.skip_chars",
+  "flit_core.vendor.tomli._parser.skip_comment"
+ ],
+ "flit_core.vendor.tomli._parser.skip_until": [
+  "flit_core.vendor.tomli._parser.suffixed_err"
+ ],
+ "flit_core.vendor.tomli._parser.suffixed_err": [
+  "flit_core.vendor.tomli._parser.suffixed_err.coord_repr"
+ ],
+ "flit_core.vendor.tomli._re.match_to_datetime": [
+  "flit_core.vendor.tomli._re.cached_tz"
+ ],
+ "flit_core.wheel": [
+  "flit_core.wheel.main"
+ ],
+ "flit_core.wheel.WheelBuilder.__init__": [
+  "flit_core.wheel.zip_timestamp_from_env"
+ ],
+ "flit_core.wheel.WheelBuilder._add_file": [
+  "flit_core.common.normalize_file_permissions",
+  "flit_core.common.path_is_within_directory",
+  "flit_core.wheel.WheelBuilder.__init__",
+  "flit_core.wheel._set_zinfo_mode",
+  "flit_core.wheel.zip_timestamp_from_env"
+ ],
+ "flit_core.wheel.WheelBuilder._write_to_zip": [
+  "flit_core.wheel.WheelBuilder.__init__",
+  "flit_core.wheel._set_zinfo_mode",
+  "flit_core.wheel.zip_timestamp_from_env"
+ ],
+ "flit_core.wheel.WheelBuilder.add_data_directory": [
+  "flit_core.common.normalize_dist_name",
+  "flit_core.common.walk_data_dir",
+  "flit_core.wheel.WheelBuilder.__init__",
+  "flit_core.wheel.WheelBuilder._add_file"
+ ],
+ "flit_core.wheel.WheelBuilder.add_pth": [
+  "flit_core.wheel.WheelBuilder.__init__",
+  "flit_core.wheel.WheelBuilder._write_to_zip"
+ ],
+ "flit_core.wheel.WheelBuilder.build": [
+  "flit_core.wheel.WheelBuilder.add_data_directory",
+  "flit_core.wheel.WheelBuilder.add_pth",
+  "flit_core.wheel.WheelBuilder.copy_module",
+  "flit_core.wheel.WheelBuilder.write_metadata",
+  "flit_core.wheel.WheelBuilder.write_record"
+ ],
+ "flit_core.wheel.WheelBuilder.copy_module": [
+  "flit_core.wheel.WheelBuilder.__init__",
+  "flit_core.wheel.WheelBuilder._add_file"
+ ],
+ "flit_core.wheel.WheelBuilder.dist_info": [
+  "flit_core.common.dist_info_name",
+  "flit_core.wheel.WheelBuilder.__init__"
+ ],
+ "flit_core.wheel.WheelBuilder.from_ini_path": [
+  "flit_core.common.Module.__init__",
+  "flit_core.common.make_metadata",
+  "flit_core.config.read_flit_config",
+  "flit_core.wheel.WheelBuilder.__init__"
+ ],
+ "flit_core.wheel.WheelBuilder.wheel_filename": [
+  "flit_core.common.normalize_dist_name",
+  "flit_core.wheel.WheelBuilder.__init__"
+ ],
+ "flit_core.wheel.WheelBuilder.write_metadata": [
+  "flit_core.common.write_entry_points",
+  "flit_core.wheel.WheelBuilder.__init__",
+  "flit_core.wheel.WheelBuilder._add_file",
+  "flit_core.wheel.WheelBuilder._write_to_zip",
+  "flit_core.wheel.WheelBuilder.dist_info",
+  "flit_core.wheel._write_wheel_file"
+ ],
+ "flit_core.wheel.WheelBuilder.write_record": [
+  "flit_core.wheel.WheelBuilder._write_to_zip",
+  "flit_core.wheel.WheelBuilder.dist_info"
+ ],
+ "flit_core.wheel.main": [
+  "flit_core.wheel.make_wheel_in"
+ ],
+ "flit_core.wheel.make_wheel_in": [
+  "flit_core.common.normalize_file_permissions",
+  "flit_core.wheel.WheelBuilder.from_ini_path"
+ ]
+}

@@ -1,0 +1,642 @@
+{
+ "jsonpickle": [
+  "jsonpickle.backend.JSONBackend.enable_fallthrough",
+  "jsonpickle.backend.JSONBackend.load_backend",
+  "jsonpickle.backend.JSONBackend.remove_backend",
+  "jsonpickle.backend.JSONBackend.set_decoder_options",
+  "jsonpickle.backend.JSONBackend.set_encoder_options",
+  "jsonpickle.backend.JSONBackend.set_preferred_backend",
+  "jsonpickle.pickler.encode",
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.backend.JSONBackend": [
+  "jsonpickle.backend.JSONBackend.decode",
+  "jsonpickle.backend.JSONBackend.encode"
+ ],
+ "jsonpickle.backend.JSONBackend.__init__": [
+  "jsonpickle.backend.JSONBackend.load_backend"
+ ],
+ "jsonpickle.backend.JSONBackend._store": [
+  "jsonpickle.backend.JSONBackend.remove_backend"
+ ],
+ "jsonpickle.backend.JSONBackend._warn_if_default_yaml": [
+  "jsonpickle.backend.JSONBackend.load_backend"
+ ],
+ "jsonpickle.backend.JSONBackend.backend_decode": [
+  "jsonpickle.backend.JSONBackend.__init__",
+  "jsonpickle.backend.JSONBackend._warn_if_default_yaml"
+ ],
+ "jsonpickle.backend.JSONBackend.backend_encode": [
+  "jsonpickle.backend.JSONBackend.__init__",
+  "jsonpickle.backend.JSONBackend._warn_if_default_yaml"
+ ],
+ "jsonpickle.backend.JSONBackend.decode": [
+  "jsonpickle.backend.JSONBackend._verify",
+  "jsonpickle.backend.JSONBackend.backend_decode"
+ ],
+ "jsonpickle.backend.JSONBackend.encode": [
+  "jsonpickle.backend.JSONBackend._verify",
+  "jsonpickle.backend.JSONBackend.backend_encode"
+ ],
+ "jsonpickle.backend.JSONBackend.load_backend": [
+  "jsonpickle.backend.JSONBackend.__init__",
+  "jsonpickle.backend.JSONBackend._store"
+ ],
+ "jsonpickle.backend.JSONBackend.remove_backend": [
+  "jsonpickle.backend.JSONBackend.__init__"
+ ],
+ "jsonpickle.backend.JSONBackend.set_preferred_backend": [
+  "jsonpickle.backend.JSONBackend.__init__"
+ ],
+ "jsonpickle.ext.numpy.NumpyDTypeHandler.flatten": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.flatten_dtype"
+ ],
+ "jsonpickle.ext.numpy.NumpyDTypeHandler.restore": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.restore_dtype"
+ ],
+ "jsonpickle.ext.numpy.NumpyDatetimeHandler.restore": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.restore_dtype"
+ ],
+ "jsonpickle.ext.numpy.NumpyGenericHandler.flatten": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.flatten_dtype"
+ ],
+ "jsonpickle.ext.numpy.NumpyGenericHandler.restore": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.restore_dtype"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandler.flatten": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.flatten_dtype",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.flatten_flags"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandler.restore": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.restore_dtype",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.restore_flags"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.flatten": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.flatten_dtype",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.flatten",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.flatten_flags",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.flatten_byteorder",
+  "jsonpickle.util.b64encode"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.flatten_byteorder": [
+  "jsonpickle.ext.numpy.get_byteorder"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.restore": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.restore_dtype",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.restore",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.restore_flags",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.restore_byteorder",
+  "jsonpickle.util.b64decode"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandlerView.__init__": [
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.__init__"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandlerView.flatten": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.flatten_dtype",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.flatten_flags",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.flatten",
+  "jsonpickle.ext.numpy.get_byteorder"
+ ],
+ "jsonpickle.ext.numpy.NumpyNDArrayHandlerView.restore": [
+  "jsonpickle.ext.numpy.NumpyBaseHandler.restore_dtype",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.restore_flags",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.restore"
+ ],
+ "jsonpickle.ext.numpy.UnpickleableNumpyGenericHandler.flatten": [
+  "jsonpickle.ext.numpy.NumpyGenericHandler.flatten"
+ ],
+ "jsonpickle.ext.numpy.register_handlers": [
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerView.__init__"
+ ],
+ "jsonpickle.ext.pandas.PandasDfHandler": [
+  "jsonpickle.ext.pandas.PandasProcessor.__init__"
+ ],
+ "jsonpickle.ext.pandas.PandasDfHandler.flatten": [
+  "jsonpickle.ext.pandas.PandasProcessor.__init__",
+  "jsonpickle.ext.pandas.PandasProcessor.flatten_pandas",
+  "jsonpickle.ext.pandas.rle_encode",
+  "jsonpickle.pickler.encode"
+ ],
+ "jsonpickle.ext.pandas.PandasDfHandler.restore": [
+  "jsonpickle.ext.pandas.PandasDfHandler.restore_v3_3",
+  "jsonpickle.ext.pandas.PandasProcessor.restore_pandas",
+  "jsonpickle.ext.pandas.rle_decode",
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.ext.pandas.PandasDfHandler.restore_v3_3": [
+  "jsonpickle.ext.pandas.PandasProcessor.restore_pandas",
+  "jsonpickle.ext.pandas.make_read_csv_params",
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.ext.pandas.PandasIndexHandler": [
+  "jsonpickle.ext.pandas.PandasProcessor.__init__"
+ ],
+ "jsonpickle.ext.pandas.PandasIndexHandler.flatten": [
+  "jsonpickle.ext.pandas.PandasIndexHandler.name_bundler",
+  "jsonpickle.ext.pandas.PandasProcessor.flatten_pandas",
+  "jsonpickle.pickler.encode"
+ ],
+ "jsonpickle.ext.pandas.PandasIndexHandler.restore": [
+  "jsonpickle.ext.pandas.PandasProcessor.restore_pandas",
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.ext.pandas.PandasIntervalHandler": [
+  "jsonpickle.ext.pandas.PandasProcessor.__init__"
+ ],
+ "jsonpickle.ext.pandas.PandasIntervalHandler.flatten": [
+  "jsonpickle.ext.pandas.PandasProcessor.flatten_pandas",
+  "jsonpickle.pickler.encode"
+ ],
+ "jsonpickle.ext.pandas.PandasIntervalHandler.restore": [
+  "jsonpickle.ext.pandas.PandasProcessor.restore_pandas",
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.ext.pandas.PandasPeriodHandler": [
+  "jsonpickle.ext.pandas.PandasProcessor.__init__"
+ ],
+ "jsonpickle.ext.pandas.PandasPeriodHandler.flatten": [
+  "jsonpickle.ext.pandas.PandasProcessor.flatten_pandas",
+  "jsonpickle.pickler.encode"
+ ],
+ "jsonpickle.ext.pandas.PandasPeriodHandler.restore": [
+  "jsonpickle.ext.pandas.PandasProcessor.restore_pandas",
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.ext.pandas.PandasProcessor.flatten_pandas": [
+  "jsonpickle.util.b64encode"
+ ],
+ "jsonpickle.ext.pandas.PandasProcessor.restore_pandas": [
+  "jsonpickle.util.b64decode"
+ ],
+ "jsonpickle.ext.pandas.PandasSeriesHandler": [
+  "jsonpickle.ext.pandas.PandasProcessor.__init__"
+ ],
+ "jsonpickle.ext.pandas.PandasTimestampHandler": [
+  "jsonpickle.ext.pandas.PandasProcessor.__init__"
+ ],
+ "jsonpickle.ext.pandas.PandasTimestampHandler.flatten": [
+  "jsonpickle.ext.pandas.PandasProcessor.flatten_pandas"
+ ],
+ "jsonpickle.ext.pandas.PandasTimestampHandler.restore": [
+  "jsonpickle.ext.pandas.PandasProcessor.restore_pandas"
+ ],
+ "jsonpickle.ext.pandas.pd_decode": [
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.ext.pandas.pd_encode": [
+  "jsonpickle.pickler.encode"
+ ],
+ "jsonpickle.ext.pandas.register_handlers": [
+  "jsonpickle.ext.numpy.register_handlers"
+ ],
+ "jsonpickle.ext.pandas.unregister_handlers": [
+  "jsonpickle.ext.numpy.unregister_handlers"
+ ],
+ "jsonpickle.handlers": [
+  "jsonpickle.handlers.BaseHandler.handles",
+  "jsonpickle.handlers.Registry.get",
+  "jsonpickle.handlers.Registry.unregister"
+ ],
+ "jsonpickle.handlers.BaseHandler.handles": [
+  "jsonpickle.handlers.Registry.register"
+ ],
+ "jsonpickle.handlers.DatetimeHandler.flatten": [
+  "jsonpickle.ext.gmpy.GmpyMPZHandler.flatten",
+  "jsonpickle.ext.numpy.NumpyDTypeHandler.flatten",
+  "jsonpickle.ext.numpy.NumpyGenericHandler.flatten",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.flatten",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.flatten",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerView.flatten",
+  "jsonpickle.ext.numpy.UnpickleableNumpyGenericHandler.flatten",
+  "jsonpickle.ext.pandas.PandasDfHandler.flatten",
+  "jsonpickle.ext.pandas.PandasIndexHandler.flatten",
+  "jsonpickle.ext.pandas.PandasIntervalHandler.flatten",
+  "jsonpickle.ext.pandas.PandasPeriodHandler.flatten",
+  "jsonpickle.ext.pandas.PandasSeriesHandler.flatten",
+  "jsonpickle.ext.pandas.PandasTimestampHandler.flatten",
+  "jsonpickle.handlers.ArrayHandler.flatten",
+  "jsonpickle.handlers.BaseHandler.__call__",
+  "jsonpickle.handlers.BaseHandler.flatten",
+  "jsonpickle.handlers.DatetimeHandler.flatten",
+  "jsonpickle.handlers.LockHandler.flatten",
+  "jsonpickle.handlers.QueueHandler.flatten",
+  "jsonpickle.handlers.RegexHandler.flatten",
+  "jsonpickle.handlers.TextIOHandler.flatten",
+  "jsonpickle.handlers.UUIDHandler.flatten",
+  "jsonpickle.pickler.Pickler.flatten",
+  "jsonpickle.util.b64encode"
+ ],
+ "jsonpickle.handlers.DatetimeHandler.restore": [
+  "jsonpickle.ext.gmpy.GmpyMPZHandler.restore",
+  "jsonpickle.ext.numpy.NumpyDTypeHandler.restore",
+  "jsonpickle.ext.numpy.NumpyDatetimeHandler.restore",
+  "jsonpickle.ext.numpy.NumpyGenericHandler.restore",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandler.restore",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerBinary.restore",
+  "jsonpickle.ext.numpy.NumpyNDArrayHandlerView.restore",
+  "jsonpickle.ext.numpy.UnpickleableNumpyGenericHandler.restore",
+  "jsonpickle.ext.pandas.PandasDfHandler.restore",
+  "jsonpickle.ext.pandas.PandasIndexHandler.restore",
+  "jsonpickle.ext.pandas.PandasIntervalHandler.restore",
+  "jsonpickle.ext.pandas.PandasPeriodHandler.restore",
+  "jsonpickle.ext.pandas.PandasSeriesHandler.restore",
+  "jsonpickle.ext.pandas.PandasTimestampHandler.restore",
+  "jsonpickle.handlers.ArrayHandler.restore",
+  "jsonpickle.handlers.BaseHandler.__call__",
+  "jsonpickle.handlers.BaseHandler.restore",
+  "jsonpickle.handlers.DatetimeHandler.restore",
+  "jsonpickle.handlers.LockHandler.restore",
+  "jsonpickle.handlers.QueueHandler.restore",
+  "jsonpickle.handlers.RegexHandler.restore",
+  "jsonpickle.handlers.TextIOHandler.restore",
+  "jsonpickle.handlers.UUIDHandler.restore",
+  "jsonpickle.unpickler.Unpickler.restore",
+  "jsonpickle.util.b64decode"
+ ],
+ "jsonpickle.handlers.Registry.get": [
+  "jsonpickle.handlers.Registry.__init__",
+  "jsonpickle.util.is_type"
+ ],
+ "jsonpickle.handlers.Registry.register": [
+  "jsonpickle.handlers.Registry.register._register",
+  "jsonpickle.util.importable_name",
+  "jsonpickle.util.is_type"
+ ],
+ "jsonpickle.handlers.Registry.register._register": [
+  "jsonpickle.handlers.Registry.register"
+ ],
+ "jsonpickle.handlers.Registry.unregister": [
+  "jsonpickle.handlers.Registry.__init__",
+  "jsonpickle.util.importable_name"
+ ],
+ "jsonpickle.pickler.Pickler.__init__": [
+  "jsonpickle.util.b64encode",
+  "jsonpickle.util.b85encode"
+ ],
+ "jsonpickle.pickler.Pickler._escape_key": [
+  "jsonpickle.pickler.encode"
+ ],
+ "jsonpickle.pickler.Pickler._flatten": [
+  "jsonpickle.pickler.Pickler._flatten_impl"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_bytestring": [
+  "jsonpickle.util.b64encode"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_dict_obj": [
+  "jsonpickle.handlers.CloneFactory.__init__",
+  "jsonpickle.pickler.Pickler._flatten_dict_obj",
+  "jsonpickle.pickler.Pickler._flatten_key_value_pair",
+  "jsonpickle.pickler.Pickler._flatten_non_string_key_value_pair",
+  "jsonpickle.pickler.Pickler._flatten_obj_instance",
+  "jsonpickle.pickler.Pickler._flatten_string_key_value_pair",
+  "jsonpickle.pickler.Pickler._getref",
+  "jsonpickle.pickler.Pickler._mkref",
+  "jsonpickle.pickler._mktyperef",
+  "jsonpickle.util.is_type",
+  "jsonpickle.util.items"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_function": [
+  "jsonpickle.util.importable_name"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_impl": [
+  "jsonpickle.pickler.Pickler._flatten_bytestring",
+  "jsonpickle.pickler.Pickler._flatten_obj",
+  "jsonpickle.pickler.Pickler._pop",
+  "jsonpickle.pickler.Pickler._push"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_key_value_pair": [
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.util.is_picklable",
+  "jsonpickle.util.is_readonly"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_newstyle_with_slots": [
+  "jsonpickle.pickler.Pickler._flatten_obj_attrs",
+  "jsonpickle.pickler.Pickler._flatten_properties",
+  "jsonpickle.pickler._wrap_string_slot"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_non_string_key_value_pair": [
+  "jsonpickle.pickler.Pickler._escape_key",
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.util.is_picklable"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_obj": [
+  "jsonpickle.pickler.Pickler.__init__",
+  "jsonpickle.pickler.Pickler._get_flattener",
+  "jsonpickle.pickler.Pickler._max_reached",
+  "jsonpickle.pickler.Pickler._pickle_warning",
+  "jsonpickle.pickler._in_cycle"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_obj_attrs": [
+  "jsonpickle.pickler.Pickler._flatten_key_value_pair"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_obj_instance": [
+  "jsonpickle.handlers.Registry.get",
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.pickler.Pickler._flatten_dict_obj",
+  "jsonpickle.pickler.Pickler._flatten_newstyle_with_slots",
+  "jsonpickle.pickler.Pickler._flatten_properties",
+  "jsonpickle.pickler.Pickler._flatten_sequence_obj",
+  "jsonpickle.pickler.Pickler._getstate",
+  "jsonpickle.pickler.Pickler._pickle_warning",
+  "jsonpickle.util.has_method",
+  "jsonpickle.util.has_reduce",
+  "jsonpickle.util.importable_name",
+  "jsonpickle.util.is_dictionary_subclass",
+  "jsonpickle.util.is_iterator",
+  "jsonpickle.util.is_sequence_subclass"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_properties": [
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.pickler.Pickler._flatten_properties.valid_property",
+  "jsonpickle.util.is_not_class"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_sequence_obj": [
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.pickler.Pickler._flatten_dict_obj"
+ ],
+ "jsonpickle.pickler.Pickler._flatten_string_key_value_pair": [
+  "jsonpickle.pickler.Pickler._escape_key",
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.util.is_picklable"
+ ],
+ "jsonpickle.pickler.Pickler._get_flattener": [
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.pickler.Pickler._flatten_dict_obj",
+  "jsonpickle.pickler.Pickler._flatten_function",
+  "jsonpickle.pickler.Pickler._getref",
+  "jsonpickle.pickler.Pickler._list_recurse",
+  "jsonpickle.pickler.Pickler._mkref",
+  "jsonpickle.pickler.Pickler._pickle_warning",
+  "jsonpickle.pickler.Pickler._ref_obj_instance",
+  "jsonpickle.pickler._mktyperef",
+  "jsonpickle.util.is_module_function",
+  "jsonpickle.util.is_object",
+  "jsonpickle.util.is_type"
+ ],
+ "jsonpickle.pickler.Pickler._getref": [
+  "jsonpickle.pickler.Pickler.__init__"
+ ],
+ "jsonpickle.pickler.Pickler._getstate": [
+  "jsonpickle.pickler.Pickler._flatten"
+ ],
+ "jsonpickle.pickler.Pickler._list_recurse": [
+  "jsonpickle.pickler.Pickler._flatten"
+ ],
+ "jsonpickle.pickler.Pickler._mkref": [
+  "jsonpickle.pickler.Pickler._log_ref"
+ ],
+ "jsonpickle.pickler.Pickler._pop": [
+  "jsonpickle.pickler.Pickler.reset"
+ ],
+ "jsonpickle.pickler.Pickler._ref_obj_instance": [
+  "jsonpickle.pickler.Pickler._flatten_obj_instance",
+  "jsonpickle.pickler.Pickler._getref",
+  "jsonpickle.pickler.Pickler._max_reached",
+  "jsonpickle.pickler.Pickler._mkref",
+  "jsonpickle.pickler._in_cycle"
+ ],
+ "jsonpickle.pickler.Pickler.flatten": [
+  "jsonpickle.pickler.Pickler._determine_sort_keys",
+  "jsonpickle.pickler.Pickler._flatten",
+  "jsonpickle.pickler.Pickler._sort_attrs",
+  "jsonpickle.pickler.Pickler.reset"
+ ],
+ "jsonpickle.pickler._in_cycle": [
+  "jsonpickle.util.is_enum",
+  "jsonpickle.util.is_primitive"
+ ],
+ "jsonpickle.pickler._mktyperef": [
+  "jsonpickle.util.importable_name"
+ ],
+ "jsonpickle.pickler.encode": [
+  "jsonpickle.pickler.Pickler.__init__"
+ ],
+ "jsonpickle.tags_pd": [
+  "jsonpickle.tags_pd.get_smallest_unique_substrings"
+ ],
+ "jsonpickle.tags_pd.all_subclasses": [
+  "jsonpickle.tags_pd.all_subclasses"
+ ],
+ "jsonpickle.tags_pd.get_all_pandas_dtype_strings": [
+  "jsonpickle.tags_pd.all_subclasses"
+ ],
+ "jsonpickle.tags_pd.get_smallest_unique_substrings": [
+  "jsonpickle.tags_pd.split_letters_numbers_brackets"
+ ],
+ "jsonpickle.unpickler.Unpickler": [
+  "jsonpickle.unpickler._passthrough"
+ ],
+ "jsonpickle.unpickler.Unpickler.__init__": [
+  "jsonpickle.unpickler.Unpickler.reset"
+ ],
+ "jsonpickle.unpickler.Unpickler._loadfactory": [
+  "jsonpickle.unpickler.Unpickler._restore"
+ ],
+ "jsonpickle.unpickler.Unpickler._mkref": [
+  "jsonpickle.unpickler.Unpickler.__init__",
+  "jsonpickle.unpickler.Unpickler._refname"
+ ],
+ "jsonpickle.unpickler.Unpickler._process_missing": [
+  "jsonpickle.errors.ClassNotFoundError.__init__",
+  "jsonpickle.util.is_function"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore": [
+  "jsonpickle.unpickler.Unpickler._restore_tags",
+  "jsonpickle.unpickler._passthrough"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_base64": [
+  "jsonpickle.util.b64decode"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_base85": [
+  "jsonpickle.util.b85decode"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_dict": [
+  "jsonpickle.unpickler.Unpickler.__init__",
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler.Unpickler._restore_pickled_key",
+  "jsonpickle.unpickler._is_json_key",
+  "jsonpickle.unpickler._obj_setvalue",
+  "jsonpickle.util.items"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_from_dict": [
+  "jsonpickle.unpickler.Unpickler.__init__",
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler.Unpickler._restore_key_fn",
+  "jsonpickle.unpickler._obj_setattr",
+  "jsonpickle.util.is_dictionary_subclass",
+  "jsonpickle.util.is_noncomplex",
+  "jsonpickle.util.items"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_function": [
+  "jsonpickle.unpickler.loadclass"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_id": [
+  "jsonpickle.unpickler._IDProxy.__init__"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_iterator": [
+  "jsonpickle.unpickler.Unpickler._restore_list"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_key_fn": [
+  "jsonpickle.unpickler.Unpickler._restore_pickled_key",
+  "jsonpickle.unpickler._passthrough"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_list": [
+  "jsonpickle.unpickler.Unpickler.__init__",
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler._obj_setvalue"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_module": [
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler._loadmodule"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_object": [
+  "jsonpickle.handlers.Registry.get",
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler.Unpickler._process_missing",
+  "jsonpickle.unpickler.Unpickler._restore_object_instance",
+  "jsonpickle.unpickler.Unpickler._swapref",
+  "jsonpickle.unpickler._Proxy.__init__",
+  "jsonpickle.unpickler._Proxy.reset",
+  "jsonpickle.unpickler.loadclass"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_object_instance": [
+  "jsonpickle.unpickler.Unpickler._loadfactory",
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler.Unpickler._process_missing",
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler.Unpickler._restore_object_instance_variables",
+  "jsonpickle.unpickler.Unpickler._swapref",
+  "jsonpickle.unpickler._Proxy.__init__",
+  "jsonpickle.unpickler._Proxy.reset",
+  "jsonpickle.unpickler._safe_hasattr",
+  "jsonpickle.unpickler.getargs",
+  "jsonpickle.unpickler.has_tag",
+  "jsonpickle.unpickler.make_blank_classic"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_object_instance_variables": [
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler.Unpickler._restore_from_dict",
+  "jsonpickle.unpickler.Unpickler._restore_state",
+  "jsonpickle.unpickler.has_tag"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_pickled_key": [
+  "jsonpickle.unpickler._is_json_key",
+  "jsonpickle.unpickler.decode"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_reduce": [
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler.Unpickler._swapref",
+  "jsonpickle.unpickler._Proxy.__init__",
+  "jsonpickle.unpickler._Proxy.reset"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_repr": [
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler.loadrepr"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_repr_safe": [
+  "jsonpickle.unpickler.Unpickler._mkref",
+  "jsonpickle.unpickler._loadmodule"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_set": [
+  "jsonpickle.unpickler.Unpickler._restore"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_state": [
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler.Unpickler._restore_from_dict"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_tags": [
+  "jsonpickle.unpickler.Unpickler._restore_base64",
+  "jsonpickle.unpickler.Unpickler._restore_base85",
+  "jsonpickle.unpickler.Unpickler._restore_dict",
+  "jsonpickle.unpickler.Unpickler._restore_function",
+  "jsonpickle.unpickler.Unpickler._restore_id",
+  "jsonpickle.unpickler.Unpickler._restore_iterator",
+  "jsonpickle.unpickler.Unpickler._restore_list",
+  "jsonpickle.unpickler.Unpickler._restore_module",
+  "jsonpickle.unpickler.Unpickler._restore_object",
+  "jsonpickle.unpickler.Unpickler._restore_reduce",
+  "jsonpickle.unpickler.Unpickler._restore_repr",
+  "jsonpickle.unpickler.Unpickler._restore_repr_safe",
+  "jsonpickle.unpickler.Unpickler._restore_set",
+  "jsonpickle.unpickler.Unpickler._restore_tuple",
+  "jsonpickle.unpickler.Unpickler._restore_type",
+  "jsonpickle.unpickler._passthrough"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_tuple": [
+  "jsonpickle.unpickler.Unpickler._restore"
+ ],
+ "jsonpickle.unpickler.Unpickler._restore_type": [
+  "jsonpickle.unpickler.loadclass"
+ ],
+ "jsonpickle.unpickler.Unpickler._swap_proxies": [
+  "jsonpickle.unpickler.Unpickler.__init__"
+ ],
+ "jsonpickle.unpickler.Unpickler._swapref": [
+  "jsonpickle.unpickler.Unpickler._refname"
+ ],
+ "jsonpickle.unpickler.Unpickler.register_classes": [
+  "jsonpickle.unpickler.Unpickler.__init__",
+  "jsonpickle.unpickler.Unpickler.register_classes",
+  "jsonpickle.util.importable_name"
+ ],
+ "jsonpickle.unpickler.Unpickler.restore": [
+  "jsonpickle.unpickler.Unpickler._restore",
+  "jsonpickle.unpickler.Unpickler._swap_proxies",
+  "jsonpickle.unpickler.Unpickler.register_classes",
+  "jsonpickle.unpickler.Unpickler.reset"
+ ],
+ "jsonpickle.unpickler.decode": [
+  "jsonpickle.unpickler.Unpickler.__init__",
+  "jsonpickle.util.is_function"
+ ],
+ "jsonpickle.unpickler.getargs": [
+  "jsonpickle.unpickler.has_tag",
+  "jsonpickle.unpickler.loadclass"
+ ],
+ "jsonpickle.unpickler.loadclass": [
+  "jsonpickle.util.untranslate_module_name"
+ ],
+ "jsonpickle.util": [
+  "jsonpickle.util.itemgetter"
+ ],
+ "jsonpickle.util.has_method": [
+  "jsonpickle.util.is_type"
+ ],
+ "jsonpickle.util.has_reduce": [
+  "jsonpickle.util.has_reduce",
+  "jsonpickle.util.in_dict",
+  "jsonpickle.util.in_slots",
+  "jsonpickle.util.is_noncomplex",
+  "jsonpickle.util.is_reducible",
+  "jsonpickle.util.is_type"
+ ],
+ "jsonpickle.util.importable_name": [
+  "jsonpickle.util.translate_module_name"
+ ],
+ "jsonpickle.util.is_module_function": [
+  "jsonpickle.util.is_cython_function"
+ ],
+ "jsonpickle.util.is_picklable": [
+  "jsonpickle.util.is_function",
+  "jsonpickle.util.is_module_function"
+ ],
+ "jsonpickle.util.is_reducible": [
+  "jsonpickle.util.is_collections",
+  "jsonpickle.util.is_dictionary_subclass",
+  "jsonpickle.util.is_list_like",
+  "jsonpickle.util.is_reducible_sequence_subclass",
+  "jsonpickle.util.is_type"
+ ],
+ "jsonpickle.util.is_sequence_subclass": [
+  "jsonpickle.util.is_sequence"
+ ],
+ "jsonpickle.util.untranslate_module_name": [
+  "jsonpickle.util._0_9_6_compat_untranslate"
+ ],
+ "jsonpickle.version": [
+  "jsonpickle.version._get_version"
+ ]
+}

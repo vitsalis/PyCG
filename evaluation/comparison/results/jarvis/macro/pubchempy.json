@@ -1,0 +1,405 @@
+{
+ "<builtin>.KeyError": [],
+ "<builtin>.OSError": [],
+ "<builtin>.ValueError": [],
+ "<builtin>.all": [],
+ "<builtin>.classmethod": [],
+ "<builtin>.delattr": [],
+ "<builtin>.dict": [],
+ "<builtin>.dict.get": [],
+ "<builtin>.dict.items": [],
+ "<builtin>.dict.values": [],
+ "<builtin>.filter": [],
+ "<builtin>.float": [],
+ "<builtin>.frozenset": [],
+ "<builtin>.getattr": [],
+ "<builtin>.hasattr": [],
+ "<builtin>.int": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.len": [],
+ "<builtin>.list": [],
+ "<builtin>.open": [],
+ "<builtin>.print": [],
+ "<builtin>.property": [],
+ "<builtin>.set": [],
+ "<builtin>.setattr": [],
+ "<builtin>.sorted": [],
+ "<builtin>.str": [],
+ "<builtin>.str.encode": [],
+ "<builtin>.str.join": [],
+ "<builtin>.str.replace": [],
+ "<builtin>.super": [],
+ "<builtin>.type": [],
+ "<builtin>.zip": [],
+ "itertools.zip_longest": [],
+ "pubchempy": [
+  "<builtin>.print"
+ ],
+ "pubchempy.Assay": [
+  "<builtin>.classmethod",
+  "<builtin>.property"
+ ],
+ "pubchempy.Assay.__eq__": [
+  "<builtin>.isinstance",
+  "<builtin>.type"
+ ],
+ "pubchempy.Assay.__init__": [],
+ "pubchempy.Assay.from_aid": [
+  "pubchempy.Assay.__init__",
+  "pubchempy.request"
+ ],
+ "pubchempy.Assay.to_dict": [
+  "<builtin>.getattr",
+  "<builtin>.isinstance"
+ ],
+ "pubchempy.Atom": [
+  "<builtin>.property",
+  "pubchempy.deprecated",
+  "pubchempy.deprecated.deco"
+ ],
+ "pubchempy.Atom.__contains__": [
+  "<builtin>.getattr"
+ ],
+ "pubchempy.Atom.__eq__": [
+  "<builtin>.isinstance",
+  "<builtin>.type"
+ ],
+ "pubchempy.Atom.__getitem__": [
+  "<builtin>.KeyError",
+  "<builtin>.getattr"
+ ],
+ "pubchempy.Atom.__init__": [],
+ "pubchempy.Atom.__setitem__": [
+  "<builtin>.setattr"
+ ],
+ "pubchempy.Atom.element": [
+  "<builtin>.str"
+ ],
+ "pubchempy.Atom.to_dict": [
+  "<builtin>.getattr"
+ ],
+ "pubchempy.BadRequestError": [],
+ "pubchempy.Bond": [
+  "pubchempy.deprecated",
+  "pubchempy.deprecated.deco"
+ ],
+ "pubchempy.Bond.__contains__": [
+  "<builtin>.getattr"
+ ],
+ "pubchempy.Bond.__delitem__": [
+  "<builtin>.KeyError",
+  "<builtin>.delattr",
+  "<builtin>.hasattr"
+ ],
+ "pubchempy.Bond.__eq__": [
+  "<builtin>.isinstance",
+  "<builtin>.type"
+ ],
+ "pubchempy.Bond.__getitem__": [
+  "<builtin>.KeyError",
+  "<builtin>.getattr"
+ ],
+ "pubchempy.Bond.__init__": [],
+ "pubchempy.Bond.__setitem__": [
+  "<builtin>.setattr"
+ ],
+ "pubchempy.BondType": [],
+ "pubchempy.Compound": [
+  "<builtin>.classmethod",
+  "<builtin>.property",
+  "pubchempy.deprecated",
+  "pubchempy.deprecated.deco",
+  "pubchempy.memoized_property"
+ ],
+ "pubchempy.Compound.__eq__": [
+  "<builtin>.isinstance",
+  "<builtin>.type"
+ ],
+ "pubchempy.Compound.__init__": [],
+ "pubchempy.Compound._setup_atoms": [
+  "<builtin>.len",
+  "<builtin>.zip",
+  "itertools.zip_longest",
+  "pubchempy.Atom.__init__"
+ ],
+ "pubchempy.Compound._setup_bonds": [
+  "<builtin>.frozenset",
+  "<builtin>.len",
+  "<builtin>.zip",
+  "pubchempy.Bond.__init__"
+ ],
+ "pubchempy.Compound.aids": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.Compound.atoms": [
+  "<builtin>.dict.values",
+  "<builtin>.sorted"
+ ],
+ "pubchempy.Compound.bonds": [
+  "<builtin>.dict.values",
+  "<builtin>.sorted"
+ ],
+ "pubchempy.Compound.cactvs_fingerprint": [
+  "<builtin>.int"
+ ],
+ "pubchempy.Compound.canonical_smiles": [],
+ "pubchempy.Compound.complexity": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.conformer_id_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.conformer_rmsd_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.connectivity_smiles": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.effective_rotor_count_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.exact_mass": [
+  "<builtin>.float",
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.feature_selfoverlap_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.fingerprint": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.from_cid": [
+  "pubchempy.Compound.__init__",
+  "pubchempy.request"
+ ],
+ "pubchempy.Compound.h_bond_acceptor_count": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.h_bond_donor_count": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.inchi": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.inchikey": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.isomeric_smiles": [],
+ "pubchempy.Compound.iupac_name": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.mmff94_energy_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.mmff94_partial_charges_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.molecular_formula": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.molecular_weight": [
+  "<builtin>.float",
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.monoisotopic_mass": [
+  "<builtin>.float",
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.multipoles_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.pharmacophore_features_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.rotatable_bond_count": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.shape_fingerprint_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.shape_selfoverlap_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.sids": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.Compound.smiles": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.synonyms": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.Compound.to_dict": [
+  "<builtin>.getattr",
+  "<builtin>.isinstance"
+ ],
+ "pubchempy.Compound.to_series": [
+  "pubchempy.Compound.to_dict"
+ ],
+ "pubchempy.Compound.tpsa": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.volume_3d": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.Compound.xlogp": [
+  "pubchempy._parse_prop"
+ ],
+ "pubchempy.CompoundIdType": [],
+ "pubchempy.CoordinateType": [],
+ "pubchempy.MethodNotAllowedError": [],
+ "pubchempy.NotFoundError": [],
+ "pubchempy.ProjectCategory": [],
+ "pubchempy.PubChemHTTPError": [],
+ "pubchempy.PubChemHTTPError.__init__": [
+  "<builtin>.super"
+ ],
+ "pubchempy.PubChemPyDeprecationWarning": [],
+ "pubchempy.PubChemPyError": [],
+ "pubchempy.ResponseParseError": [],
+ "pubchempy.ServerBusyError": [],
+ "pubchempy.ServerError": [],
+ "pubchempy.Substance": [
+  "<builtin>.classmethod",
+  "<builtin>.property",
+  "pubchempy.memoized_property"
+ ],
+ "pubchempy.Substance.__eq__": [
+  "<builtin>.isinstance",
+  "<builtin>.type"
+ ],
+ "pubchempy.Substance.__init__": [],
+ "pubchempy.Substance.aids": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.Substance.cids": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.Substance.deposited_compound": [
+  "pubchempy.Compound.__init__"
+ ],
+ "pubchempy.Substance.from_sid": [
+  "pubchempy.Substance.__init__",
+  "pubchempy.request"
+ ],
+ "pubchempy.Substance.standardized_compound": [
+  "pubchempy.Compound.from_cid"
+ ],
+ "pubchempy.Substance.to_dict": [
+  "<builtin>.getattr",
+  "<builtin>.isinstance"
+ ],
+ "pubchempy.Substance.to_series": [
+  "pubchempy.Substance.to_dict"
+ ],
+ "pubchempy.TimeoutError": [],
+ "pubchempy.UnimplementedError": [],
+ "pubchempy._parse_prop": [
+  "<builtin>.all",
+  "<builtin>.dict.items",
+  "<builtin>.len",
+  "<builtin>.list"
+ ],
+ "pubchempy.compounds_to_frame": [
+  "<builtin>.isinstance",
+  "<builtin>.set"
+ ],
+ "pubchempy.create_http_error": [
+  "<builtin>.dict",
+  "<builtin>.dict.get"
+ ],
+ "pubchempy.deprecated": [],
+ "pubchempy.deprecated.deco": [],
+ "pubchempy.deprecated.deco.wrapped": [
+  "pubchempy.Atom.__contains__",
+  "pubchempy.Atom.__getitem__",
+  "pubchempy.Atom.__setitem__",
+  "pubchempy.Bond.__contains__",
+  "pubchempy.Bond.__delitem__",
+  "pubchempy.Bond.__getitem__",
+  "pubchempy.Bond.__setitem__",
+  "pubchempy.Compound.canonical_smiles",
+  "pubchempy.Compound.isomeric_smiles"
+ ],
+ "pubchempy.download": [
+  "<builtin>.OSError",
+  "<builtin>.open",
+  "pubchempy.get"
+ ],
+ "pubchempy.get": [
+  "pubchempy.request"
+ ],
+ "pubchempy.get_aids": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.get_all_sources": [
+  "pubchempy.get"
+ ],
+ "pubchempy.get_assays": [
+  "pubchempy.Assay.__init__",
+  "pubchempy.get_json"
+ ],
+ "pubchempy.get_cids": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.get_compounds": [
+  "pubchempy.Compound.__init__",
+  "pubchempy.compounds_to_frame",
+  "pubchempy.get_json"
+ ],
+ "pubchempy.get_json": [
+  "pubchempy.get"
+ ],
+ "pubchempy.get_properties": [
+  "<builtin>.isinstance",
+  "pubchempy.get_json"
+ ],
+ "pubchempy.get_sdf": [
+  "pubchempy.get"
+ ],
+ "pubchempy.get_sids": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.get_substances": [
+  "pubchempy.Substance.__init__",
+  "pubchempy.get_json",
+  "pubchempy.substances_to_frame"
+ ],
+ "pubchempy.get_synonyms": [
+  "pubchempy.get_json"
+ ],
+ "pubchempy.memoized_property": [
+  "<builtin>.property"
+ ],
+ "pubchempy.memoized_property.fget_memoized": [
+  "<builtin>.getattr",
+  "<builtin>.hasattr",
+  "<builtin>.setattr",
+  "pubchempy.Compound.aids",
+  "pubchempy.Compound.sids",
+  "pubchempy.Compound.synonyms",
+  "pubchempy.Substance.aids",
+  "pubchempy.Substance.cids",
+  "pubchempy.Substance.standardized_compound"
+ ],
+ "pubchempy.request": [
+  "<builtin>.ValueError",
+  "<builtin>.filter",
+  "<builtin>.isinstance",
+  "<builtin>.str",
+  "<builtin>.str.encode",
+  "<builtin>.str.join",
+  "<builtin>.str.replace",
+  "pubchempy.create_http_error",
+  "urllib.parse.quote",
+  "urllib.parse.urlencode",
+  "urllib.request.urlopen"
+ ],
+ "pubchempy.substances_to_frame": [
+  "<builtin>.isinstance",
+  "<builtin>.set"
+ ],
+ "urllib.parse.quote": [],
+ "urllib.parse.urlencode": [],
+ "urllib.request.urlopen": []
+}

@@ -1,0 +1,361 @@
+{
+ "<builtin>.IOError": [],
+ "<builtin>.ValueError": [],
+ "<builtin>.callable": [],
+ "<builtin>.classmethod": [],
+ "<builtin>.dict": [],
+ "<builtin>.getattr": [],
+ "<builtin>.globals": [],
+ "<builtin>.hasattr": [],
+ "<builtin>.hash": [],
+ "<builtin>.int": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.len": [],
+ "<builtin>.map": [],
+ "<builtin>.open": [],
+ "<builtin>.print": [],
+ "<builtin>.property": [],
+ "<builtin>.reversed": [],
+ "<builtin>.setattr": [],
+ "<builtin>.staticmethod": [],
+ "<builtin>.str.format": [],
+ "<builtin>.str.join": [],
+ "<builtin>.str.split": [],
+ "<builtin>.super": [],
+ "Connection": [],
+ "append": [],
+ "contextlib.contextmanager": [],
+ "decorator.decorator": [],
+ "extend": [],
+ "fabric": [
+  "fabric._version",
+  "fabric.connection",
+  "fabric.group",
+  "fabric.runners"
+ ],
+ "fabric._version": [
+  "<builtin>.map",
+  "<builtin>.str.join"
+ ],
+ "fabric.config": [
+  "fabric.runners",
+  "fabric.util"
+ ],
+ "fabric.config.Config": [
+  "<builtin>.staticmethod"
+ ],
+ "fabric.config.Config.__init__": [
+  "<builtin>.super",
+  "fabric.config.Config.load_ssh_config",
+  "fabric.config.Config.set_runtime_ssh_path",
+  "paramiko.config.SSHConfig"
+ ],
+ "fabric.config.Config._clone_init_kwargs": [
+  "<builtin>.dict",
+  "<builtin>.super",
+  "paramiko.config.SSHConfig"
+ ],
+ "fabric.config.Config._load_ssh_file": [
+  "<builtin>.len",
+  "<builtin>.open"
+ ],
+ "fabric.config.Config._load_ssh_files": [
+  "<builtin>.IOError",
+  "fabric.config.Config._load_ssh_file"
+ ],
+ "fabric.config.Config.clone": [
+  "<builtin>.getattr",
+  "<builtin>.setattr",
+  "<builtin>.super",
+  "fabric.config.Config.load_ssh_config"
+ ],
+ "fabric.config.Config.global_defaults": [
+  "fabric.util.get_local_user",
+  "invoke.config.merge_dicts"
+ ],
+ "fabric.config.Config.load_ssh_config": [
+  "fabric.config.Config._load_ssh_files"
+ ],
+ "fabric.config.Config.set_runtime_ssh_path": [],
+ "fabric.connection": [
+  "decorator.decorator",
+  "fabric.config",
+  "fabric.transfer",
+  "fabric.tunnels",
+  "invoke.vendor.decorator.decorator"
+ ],
+ "fabric.connection.Connection": [
+  "<builtin>.property",
+  "contextlib.contextmanager",
+  "fabric.connection.opens"
+ ],
+ "fabric.connection.Connection.__eq__": [
+  "<builtin>.isinstance",
+  "fabric.connection.Connection._identity"
+ ],
+ "fabric.connection.Connection.__exit__": [
+  "fabric.connection.Connection.close"
+ ],
+ "fabric.connection.Connection.__hash__": [
+  "<builtin>.hash",
+  "fabric.connection.Connection._identity"
+ ],
+ "fabric.connection.Connection.__init__": [
+  "<builtin>.ValueError",
+  "<builtin>.int",
+  "<builtin>.isinstance",
+  "<builtin>.super",
+  "fabric.config.Config.__init__",
+  "fabric.config.Config.clone",
+  "fabric.connection.Connection.derive_shorthand",
+  "fabric.connection.Connection.get_gateway",
+  "fabric.connection.Connection.resolve_connect_kwargs",
+  "paramiko.client.AutoAddPolicy",
+  "paramiko.client.SSHClient"
+ ],
+ "fabric.connection.Connection.__lt__": [
+  "fabric.connection.Connection._identity"
+ ],
+ "fabric.connection.Connection.__repr__": [
+  "<builtin>.isinstance",
+  "append"
+ ],
+ "fabric.connection.Connection._identity": [],
+ "fabric.connection.Connection.close": [],
+ "fabric.connection.Connection.create_session": [
+  "paramiko.agent.AgentRequestHandler"
+ ],
+ "fabric.connection.Connection.derive_shorthand": [
+  "<builtin>.int"
+ ],
+ "fabric.connection.Connection.forward_local": [
+  "fabric.tunnels.TunnelManager.__init__",
+  "threading.Event"
+ ],
+ "fabric.connection.Connection.forward_remote": [],
+ "fabric.connection.Connection.get": [
+  "fabric.transfer.Transfer.__init__",
+  "fabric.transfer.Transfer.get"
+ ],
+ "fabric.connection.Connection.get_gateway": [
+  "<builtin>.dict",
+  "<builtin>.reversed",
+  "fabric.connection.Connection.__init__",
+  "fabric.connection.Connection.derive_shorthand"
+ ],
+ "fabric.connection.Connection.local": [
+  "<builtin>.super"
+ ],
+ "fabric.connection.Connection.open": [
+  "<builtin>.ValueError",
+  "<builtin>.dict",
+  "<builtin>.str.split",
+  "fabric.connection.Connection.open_gateway"
+ ],
+ "fabric.connection.Connection.open_gateway": [
+  "<builtin>.int",
+  "<builtin>.isinstance",
+  "invoke.vendor.six.StringIO",
+  "paramiko.config.SSHConfig",
+  "paramiko.proxy.ProxyCommand",
+  "six.StringIO"
+ ],
+ "fabric.connection.Connection.put": [
+  "fabric.transfer.Transfer.__init__",
+  "fabric.transfer.Transfer.put"
+ ],
+ "fabric.connection.Connection.resolve_connect_kwargs": [],
+ "fabric.connection.Connection.run": [],
+ "fabric.connection.Connection.sftp": [],
+ "fabric.connection.Connection.sudo": [],
+ "fabric.connection.opens": [
+  "fabric.connection.Connection.create_session",
+  "fabric.connection.Connection.forward_local",
+  "fabric.connection.Connection.forward_remote",
+  "fabric.connection.Connection.run",
+  "fabric.connection.Connection.sftp",
+  "fabric.connection.Connection.sudo"
+ ],
+ "fabric.exceptions": [],
+ "fabric.exceptions.GroupException": [],
+ "fabric.exceptions.GroupException.__init__": [],
+ "fabric.exceptions.NothingToDo": [],
+ "fabric.executor": [
+  "fabric.exceptions",
+  "fabric.util"
+ ],
+ "fabric.executor.ConnectionCall": [],
+ "fabric.executor.ConnectionCall.make_context": [
+  "Connection"
+ ],
+ "fabric.executor.FabExecutor": [],
+ "fabric.executor.FabExecutor.expand_calls": [
+  "<builtin>.isinstance",
+  "append",
+  "extend",
+  "invoke.Call",
+  "invoke.Task"
+ ],
+ "fabric.executor.FabExecutor.parameterize": [
+  "<builtin>.str.format"
+ ],
+ "fabric.group": [
+  "fabric.connection",
+  "fabric.exceptions"
+ ],
+ "fabric.group.Group": [
+  "<builtin>.classmethod"
+ ],
+ "fabric.group.Group.__init__": [
+  "<builtin>.map"
+ ],
+ "fabric.group.Group.from_connections": [
+  "fabric.group.Group.__init__"
+ ],
+ "fabric.group.GroupResult": [
+  "<builtin>.property"
+ ],
+ "fabric.group.GroupResult.__init__": [
+  "<builtin>.super"
+ ],
+ "fabric.group.GroupResult._bifurcate": [
+  "<builtin>.isinstance"
+ ],
+ "fabric.group.GroupResult.failed": [
+  "fabric.group.GroupResult._bifurcate"
+ ],
+ "fabric.group.GroupResult.succeeded": [
+  "fabric.group.GroupResult._bifurcate"
+ ],
+ "fabric.group.SerialGroup": [],
+ "fabric.group.SerialGroup.run": [
+  "fabric.exceptions.GroupException.__init__",
+  "fabric.group.GroupResult.__init__",
+  "fabric.group.SerialGroup.run"
+ ],
+ "fabric.group.ThreadingGroup": [],
+ "fabric.group.ThreadingGroup.run": [
+  "<builtin>.dict",
+  "append",
+  "fabric.exceptions.GroupException.__init__",
+  "fabric.group.GroupResult.__init__",
+  "invoke.util.ExceptionHandlingThread",
+  "invoke.vendor.six.moves.queue.Queue",
+  "six.moves.queue.Queue"
+ ],
+ "fabric.main": [
+  "fabric.executor",
+  "fabric.main.make_program"
+ ],
+ "fabric.main.Fab": [
+  "<builtin>.property"
+ ],
+ "fabric.main.Fab.core_args": [
+  "<builtin>.super",
+  "invoke.Argument"
+ ],
+ "fabric.main.Fab.load_collection": [
+  "<builtin>.super",
+  "invoke.Collection"
+ ],
+ "fabric.main.Fab.no_tasks_given": [
+  "<builtin>.super"
+ ],
+ "fabric.main.Fab.print_version": [
+  "<builtin>.print",
+  "<builtin>.super"
+ ],
+ "fabric.main.Fab.update_config": [
+  "<builtin>.super"
+ ],
+ "fabric.main.make_program": [],
+ "fabric.runners": [],
+ "fabric.runners.Remote": [
+  "<builtin>.property"
+ ],
+ "fabric.runners.Remote.generate_result": [
+  "fabric.runners.Result.__init__"
+ ],
+ "fabric.runners.Remote.start": [
+  "invoke.pty_size"
+ ],
+ "fabric.runners.Remote.stop": [
+  "<builtin>.hasattr"
+ ],
+ "fabric.runners.Result": [],
+ "fabric.runners.Result.__init__": [
+  "<builtin>.super"
+ ],
+ "fabric.transfer": [
+  "fabric.util"
+ ],
+ "fabric.transfer.Result": [],
+ "fabric.transfer.Result.__init__": [],
+ "fabric.transfer.Transfer": [
+  "<builtin>.property"
+ ],
+ "fabric.transfer.Transfer.__init__": [],
+ "fabric.transfer.Transfer.get": [
+  "<builtin>.ValueError",
+  "<builtin>.callable",
+  "<builtin>.hasattr",
+  "fabric.transfer.Result.__init__"
+ ],
+ "fabric.transfer.Transfer.is_remote_dir": [],
+ "fabric.transfer.Transfer.put": [
+  "<builtin>.ValueError",
+  "<builtin>.callable",
+  "<builtin>.getattr",
+  "<builtin>.hasattr",
+  "fabric.transfer.Result.__init__",
+  "fabric.transfer.Transfer.is_remote_dir"
+ ],
+ "fabric.transfer.Transfer.sftp": [
+  "fabric.connection.Connection.sftp"
+ ],
+ "fabric.tunnels": [],
+ "fabric.tunnels.Tunnel": [],
+ "fabric.tunnels.Tunnel.__init__": [
+  "<builtin>.super"
+ ],
+ "fabric.tunnels.Tunnel._run": [
+  "fabric.tunnels.Tunnel.read_and_write"
+ ],
+ "fabric.tunnels.Tunnel.read_and_write": [
+  "<builtin>.len"
+ ],
+ "fabric.tunnels.TunnelManager": [],
+ "fabric.tunnels.TunnelManager.__init__": [
+  "<builtin>.super"
+ ],
+ "fabric.tunnels.TunnelManager._run": [
+  "append",
+  "fabric.tunnels.Tunnel.__init__",
+  "invoke.exceptions.ThreadException",
+  "threading.Event"
+ ],
+ "fabric.util": [
+  "<builtin>.getattr",
+  "<builtin>.globals"
+ ],
+ "fabric.util.get_local_user": [],
+ "invoke.Argument": [],
+ "invoke.Call": [],
+ "invoke.Collection": [],
+ "invoke.Task": [],
+ "invoke.config.merge_dicts": [],
+ "invoke.exceptions.ThreadException": [],
+ "invoke.pty_size": [],
+ "invoke.util.ExceptionHandlingThread": [],
+ "invoke.vendor.decorator.decorator": [],
+ "invoke.vendor.six.StringIO": [],
+ "invoke.vendor.six.moves.queue.Queue": [],
+ "paramiko.agent.AgentRequestHandler": [],
+ "paramiko.client.AutoAddPolicy": [],
+ "paramiko.client.SSHClient": [],
+ "paramiko.config.SSHConfig": [],
+ "paramiko.proxy.ProxyCommand": [],
+ "six.StringIO": [],
+ "six.moves.queue.Queue": [],
+ "threading.Event": []
+}

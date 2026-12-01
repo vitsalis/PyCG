@@ -568,8 +568,8 @@ def test_the_table_scores_each_tool_over_the_items_it_finished(tmp_path):
     assert all(len(line) <= table.LINE_WIDTH for line in caption_lines)
     assert not any(line.endswith("-") for line in caption_lines)
     caption = " ".join(caption_lines)
-    assert "at commit cccccccccc, one run at a time" in caption
-    assert "each under 1,800 s and 16,384 MiB" in caption
+    assert "at commit cccccccccc, each run under 1,800 s and 16,384 MiB" in caption
+    assert "at a time" not in caption
     assert "its precision and recall are over those alone" in caption
     assert "the mean over the 1 packages of the macro-benchmark that every" in caption
     assert "DyPyBench: the projects of the DyPyBench set that the tool" in caption
@@ -645,3 +645,29 @@ def test_the_readme_shows_the_table_of_the_recorded_results():
         assert headings not in readme
         return
     assert table.text(table.load()) in readme
+
+
+def recorded_cells(results, heading):
+    cell = dict(table.COLUMNS)[heading]
+    return [cell(results, tool) for tool in results.run["tools"]]
+
+
+def test_the_readmes_quote_the_recorded_table():
+    if not (table.RESULTS / "run.json").is_file():
+        return
+    results = table.load()
+    assert list(results.run["tools"]) == ["pycg", "pycg-2021", "pyan3", "jarvis"]
+    root = " ".join((EVALUATION.parent / "README.md").read_text().split())
+    for heading in ("Inside P", "Inside R"):
+        pycg, pycg_2021, pyan3, jarvis = recorded_cells(results, heading)
+        assert f"{pycg} against {pycg_2021}, {pyan3} and {jarvis}" in root
+    finished = [cell.split()[0] for cell in recorded_cells(results, "Large finished")]
+    assert finished[0] == "20"
+    assert f"they finish {finished[1]}, {finished[2]} and {finished[3]}" in root
+    by_every_tool = table.scale_packages_finished_by_every_tool(results)
+    named = ", ".join(f"`{package}`" for package in by_every_tool[:-1])
+    readme = " ".join(README.read_text(encoding="utf-8").split())
+    assert (
+        f"finishes only {len(by_every_tool)} of the 20 packages, {named} and "
+        f"`{by_every_tool[-1]}`" in readme
+    )

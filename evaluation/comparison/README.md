@@ -46,7 +46,7 @@ watcher.
 | Runner | One watcher starts every tool, without network, measures its time and peak memory and enforces the limits |
 | Time limit | 1,800 s for one run, the time limit of the evaluation's runs |
 | Memory cap | 16,384 MiB for one run: the resident memory of the tool's processes, sampled by the watcher. The container has 512 MiB more, which the harness needs to outlive a tool that the cap kills |
-| Concurrency | One run at a time |
+| Concurrency | The harness measures a tool one run at a time. In the recorded measurement some tools' runs shared the machine ([Results](#results)) |
 | Scorer | The evaluation's scorer counts the edges of every item, by its own rules |
 
 The time limit and the memory cap are choices of the comparison, not
@@ -88,6 +88,46 @@ be computed from them without a run.
 | Large packages | The packages of the scale set that the tool finishes, of the 20, then the mean time and peak memory over the packages that every tool of the table finishes. A tool is recorded only when it was measured on all 20, at the commit, in the image and under the limits of its benchmark runs |
 | DyPyBench | Recall only, as a trace cannot show precision: the share of the mapped traced edges that the tool's graph has, on the edges whose callee is inside the project and on all of them, over the projects that the tool finishes, out of 47 |
 
+## Results
+
+Measured at commit d654f700c3, each run under 1,800 s and 16,384 MiB. Finished:
+the cases of the micro-benchmark and the packages of the macro-benchmark that
+the tool finishes; its precision and recall are over those alone. Inside and
+outside: the edges of the macro-benchmark, by where the callee is. Seconds and
+peak MiB: the mean over the 53 packages of the macro-benchmark that every tool
+of the table finishes. Large: the packages of the scale set, which has no ground
+truth; its seconds and peak MiB are the mean over the 2 packages that every tool
+of the table finishes. DyPyBench: the projects of the DyPyBench set that the
+tool finishes, and its recall against their traces, on the edges whose callee is
+inside the project and on all mapped edges.
+
+| Tool | Micro finished | Micro P | Micro R | Macro finished | Inside P | Inside R | Outside P | Outside R | Seconds | Peak MiB | Large finished | Large seconds | Large peak MiB | DyPyBench finished | DyPyBench inside R | DyPyBench all R |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `pycg` | 688 of 696 | 0.953 | 0.951 | 60 of 60 | 0.936 | 0.884 | 0.946 | 0.818 | 0.22 | 39 | 20 of 20 | 0.68 | 113 | 47 of 47 | 0.890 | 0.840 |
+| `pycg-2021` | 688 of 696 | 0.881 | 0.595 | 53 of 60 | 0.922 | 0.503 | 0.353 | 0.505 | 7.74 | 95 | 3 of 20 | 2.65 | 46 | 37 of 47 | 0.667 | 0.581 |
+| `pyan3` | 696 of 696 | 0.679 | 0.408 | 59 of 60 | 0.675 | 0.436 | - | 0.000 | 0.46 | 51 | 17 of 20 | 0.53 | 44 | 45 of 47 | 0.762 | 0.271 |
+| `jarvis` | 683 of 696 | 0.827 | 0.549 | 60 of 60 | 0.809 | 0.416 | 0.929 | 0.402 | 0.72 | 63 | 11 of 20 | 1.09 | 76 | 46 of 47 | 0.698 | 0.535 |
+
+The measurement ran on 2026-12-01 on one machine with 16 CPUs and 61 GiB of
+memory. Not every run had the machine to itself:
+
+| Runs | How they ran |
+|---|---|
+| `pycg`, `pyan3` and `jarvis` on the two benchmarks and on the DyPyBench set; `pycg` and `pyan3` on the scale set; the engines ([below](#the-rust-engine-against-the-python-engine)) | One run at a time, alone on the machine |
+| `pycg-2021` on every set; `jarvis` on the scale set | Up to three runs at a time on that machine, each still under 1,800 s and 16,384 MiB |
+
+So the times of `pycg-2021` on every set and of `jarvis` on the scale set
+were measured under that load, and a run of theirs that reached the time
+limit might not have reached it alone. The recorded limits say one run at
+a time: that is what each measuring process did, and they do not show that
+several processes shared the machine.
+
+**The time and memory on the large packages say little.** Every tool
+finishes only 2 of the 20 packages, `cerberus` and `elasticsearch-dsl-py`,
+so the two means are over those alone. Read each tool's finished count,
+and the outcome, time and memory of each of its packages in the recorded
+results ([results/](results/), a file of the scale set per tool).
+
 ## How each tool is invoked
 
 A tool runs at its pin by its documented invocation. It is never changed to
@@ -107,6 +147,19 @@ of the micro- and the macro-benchmark only: the counts of the DyPyBench
 set stay in its `runs.json` and those of the scale set in `scale.json`,
 per run. The seconds of a run are the tool's own: converting its output is
 not timed.
+
+| Tool | Benchmark | Edges that its child script dropped | Edges |
+|---|---|---|---|
+| `pyan3` | micro | an end that the files do not define | 1,746 |
+| `pyan3` | micro | the target is not code: class | 474 |
+| `pyan3` | micro | the target is not code: module | 25 |
+| `pyan3` | micro | the target is not code: name | 112 |
+| `pyan3` | macro | an end that the files do not define | 54,525 |
+| `pyan3` | macro | the target is not code: class | 5,249 |
+| `pyan3` | macro | the target is not code: module | 222 |
+| `pyan3` | macro | the target is not code: name | 4,754 |
+| `jarvis` | micro | the callee is a class of the files | 473 |
+| `jarvis` | macro | the callee is a class of the files | 1,817 |
 
 Both tools give edges to classes, and no ground truth has a class of the
 analysed files as a callee: for a call of a class it names the `__init__`
@@ -206,3 +259,26 @@ are recorded only when they are measured on the same items. The recorded
 results hold, for each engine, its commit and the limits of each set, and
 for each item and engine the outcome, the time, the peak memory and the
 SHA-256 of the call graph.
+
+Recorded with the tools' results, on the same machine, one run at a time
+and alone on it:
+
+| Set | Engine | Finished | Seconds | Peak MiB |
+|---|---|---|---|---|
+| micro | python at e97a0e8503 | 688 of 688 | 104.5 | 26 |
+| micro | rust at e97a0e8503 | 688 of 688 | 16.1 | 20 |
+| micro | now at d654f700c3 | 688 of 688 | 17.4 | 16 |
+| micro | every engine | 688 | | |
+| macro | python at e97a0e8503 | 60 of 60 | 29.6 | 600 |
+| macro | rust at e97a0e8503 | 60 of 60 | 12.3 | 482 |
+| macro | now at d654f700c3 | 60 of 60 | 13.2 | 459 |
+| macro | every engine | 60 | | |
+| scale | python at e97a0e8503 | 19 of 20 | 2,829.7 | 10,687 |
+| scale | rust at e97a0e8503 | 19 of 20 | 923.1 | 8,071 |
+| scale | now at d654f700c3 | 20 of 20 | 161.7 | 5,993 |
+| scale | every engine | 19 | | |
+
+Seconds are summed, and the peak is the largest, over the items of the set
+that every engine finishes; the row "every engine" gives their number. On
+the scale set the memory cap kills both engines of the tag on sympy, which
+the engine of today finishes.

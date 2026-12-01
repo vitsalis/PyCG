@@ -1,0 +1,964 @@
+{
+ "netaddr": [
+  "netaddr.ip.all_matching_cidrs",
+  "netaddr.ip.cidr_abbrev_to_verbose",
+  "netaddr.ip.cidr_exclude",
+  "netaddr.ip.cidr_merge",
+  "netaddr.ip.glob.cidr_to_glob",
+  "netaddr.ip.glob.glob_to_cidrs",
+  "netaddr.ip.glob.glob_to_iprange",
+  "netaddr.ip.glob.glob_to_iptuple",
+  "netaddr.ip.glob.iprange_to_globs",
+  "netaddr.ip.glob.valid_glob",
+  "netaddr.ip.iprange_to_cidrs",
+  "netaddr.ip.iter_iprange",
+  "netaddr.ip.iter_unique_ips",
+  "netaddr.ip.largest_matching_cidr",
+  "netaddr.ip.nmap.iter_nmap_range",
+  "netaddr.ip.nmap.valid_nmap_range",
+  "netaddr.ip.rfc1924.base85_to_ipv6",
+  "netaddr.ip.rfc1924.ipv6_to_base85",
+  "netaddr.ip.smallest_matching_cidr",
+  "netaddr.ip.spanning_cidr",
+  "netaddr.strategy.eui48.valid_str",
+  "netaddr.strategy.eui64.valid_str",
+  "netaddr.strategy.ipv4.expand_partial_address",
+  "netaddr.strategy.ipv4.valid_str",
+  "netaddr.strategy.ipv6.valid_str"
+ ],
+ "netaddr.cli": [
+  "netaddr.cli.main"
+ ],
+ "netaddr.cli.info": [
+  "netaddr.ip.IPNetwork._usable_range",
+  "netaddr.ip.IPNetwork.broadcast",
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last",
+  "netaddr.ip.IPNetwork.netmask",
+  "netaddr.ip.IPNetwork.network"
+ ],
+ "netaddr.cli.main": [
+  "netaddr.cli.info",
+  "netaddr.cli.shell"
+ ],
+ "netaddr.cli.shell": [
+  "netaddr.cli.shell.shell"
+ ],
+ "netaddr.contrib.subnet_splitter.SubnetSplitter.__init__": [
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.contrib.subnet_splitter.SubnetSplitter.extract_subnet": [
+  "netaddr.contrib.subnet_splitter.SubnetSplitter.available_subnets",
+  "netaddr.contrib.subnet_splitter.SubnetSplitter.remove_subnet",
+  "netaddr.ip.cidr_exclude",
+  "netaddr.ip.cidr_merge"
+ ],
+ "netaddr.core.DictDotLookup.__init__": [
+  "netaddr.core.DictDotLookup.__init__"
+ ],
+ "netaddr.core.DictDotLookup.__iter__": [
+  "netaddr.core.DictDotLookup.__init__"
+ ],
+ "netaddr.core.Publisher.attach": [
+  "netaddr.core.Publisher.__init__"
+ ],
+ "netaddr.core.Publisher.detach": [
+  "netaddr.core.Publisher.__init__"
+ ],
+ "netaddr.core.Publisher.notify": [
+  "netaddr.core.Publisher.__init__"
+ ],
+ "netaddr.eui.EUI": [
+  "netaddr.eui.EUI._get_dialect",
+  "netaddr.eui.EUI._get_value",
+  "netaddr.eui.EUI._set_dialect",
+  "netaddr.eui.EUI._set_value"
+ ],
+ "netaddr.eui.EUI.__eq__": [
+  "netaddr.eui.EUI.__init__",
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__ge__": [
+  "netaddr.eui.EUI.__init__",
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__getitem__": [
+  "netaddr.eui.EUI._validate_dialect",
+  "netaddr.strategy.eui64.int_to_words"
+ ],
+ "netaddr.eui.EUI.__gt__": [
+  "netaddr.eui.EUI.__init__",
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__hash__": [
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__init__": [
+  "netaddr.eui.BaseIdentifier.__init__"
+ ],
+ "netaddr.eui.EUI.__le__": [
+  "netaddr.eui.EUI.__init__",
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__lt__": [
+  "netaddr.eui.EUI.__init__",
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__ne__": [
+  "netaddr.eui.EUI.__init__",
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__setitem__": [
+  "netaddr.eui.EUI._validate_dialect",
+  "netaddr.strategy.eui64.int_to_words",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.__str__": [
+  "netaddr.eui.EUI._validate_dialect",
+  "netaddr.strategy.eui64.int_to_str",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI._get_dialect": [
+  "netaddr.eui.EUI._validate_dialect"
+ ],
+ "netaddr.eui.EUI._set_dialect": [
+  "netaddr.eui.EUI._validate_dialect"
+ ],
+ "netaddr.eui.EUI._set_value": [
+  "netaddr.strategy.eui64.str_to_int"
+ ],
+ "netaddr.eui.EUI.bin": [
+  "netaddr.strategy.eui64.int_to_bin",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.bits": [
+  "netaddr.strategy.eui64.int_to_bits",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.eui64": [
+  "netaddr.eui.EUI.__init__",
+  "netaddr.eui.EUI.version",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.format": [
+  "netaddr.eui.EUI._validate_dialect",
+  "netaddr.strategy.eui64.int_to_str",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.iab": [
+  "netaddr.eui.EUI.is_iab",
+  "netaddr.eui.IAB.__init__"
+ ],
+ "netaddr.eui.EUI.info": [
+  "netaddr.core.DictDotLookup.__init__",
+  "netaddr.eui.EUI.iab",
+  "netaddr.eui.EUI.is_iab",
+  "netaddr.eui.EUI.oui"
+ ],
+ "netaddr.eui.EUI.ipv6": [
+  "netaddr.eui.EUI.modified_eui64",
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.eui.EUI.ipv6_link_local": [
+  "netaddr.eui.EUI.ipv6"
+ ],
+ "netaddr.eui.EUI.modified_eui64": [
+  "netaddr.eui.EUI.eui64"
+ ],
+ "netaddr.eui.EUI.oui": [
+  "netaddr.eui.OUI.__init__"
+ ],
+ "netaddr.eui.EUI.packed": [
+  "netaddr.strategy.eui64.int_to_packed",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.EUI.words": [
+  "netaddr.strategy.eui64.int_to_words",
+  "netaddr.strategy.eui64.words_to_int"
+ ],
+ "netaddr.eui.IAB.__eq__": [
+  "netaddr.eui.IAB.__init__",
+  "netaddr.eui.IAB.split_iab_mac"
+ ],
+ "netaddr.eui.IAB.__getstate__": [
+  "netaddr.eui.IAB.split_iab_mac"
+ ],
+ "netaddr.eui.IAB.__init__": [
+  "netaddr.compat._open_binary",
+  "netaddr.eui.BaseIdentifier.__init__",
+  "netaddr.eui.IAB._parse_data",
+  "netaddr.eui.IAB.split_iab_mac"
+ ],
+ "netaddr.eui.IAB.__ne__": [
+  "netaddr.eui.IAB.__init__",
+  "netaddr.eui.IAB.split_iab_mac"
+ ],
+ "netaddr.eui.IAB._parse_data": [
+  "netaddr.eui.IAB.__str__"
+ ],
+ "netaddr.eui.IAB.registration": [
+  "netaddr.core.DictDotLookup.__init__"
+ ],
+ "netaddr.eui.OUI.__eq__": [
+  "netaddr.eui.OUI.__init__"
+ ],
+ "netaddr.eui.OUI.__init__": [
+  "netaddr.compat._open_binary",
+  "netaddr.eui.BaseIdentifier.__init__",
+  "netaddr.eui.OUI._parse_data"
+ ],
+ "netaddr.eui.OUI.__ne__": [
+  "netaddr.eui.OUI.__init__"
+ ],
+ "netaddr.eui.OUI._parse_data": [
+  "netaddr.eui.OUI.__setstate__",
+  "netaddr.eui.OUI.__str__"
+ ],
+ "netaddr.eui.OUI.registration": [
+  "netaddr.core.DictDotLookup.__init__"
+ ],
+ "netaddr.eui.ieee": [
+  "netaddr.eui.ieee.create_indices",
+  "netaddr.eui.ieee.load_indices"
+ ],
+ "netaddr.eui.ieee.IABIndexParser.__init__": [
+  "netaddr.core.Publisher.__init__"
+ ],
+ "netaddr.eui.ieee.IABIndexParser.parse": [
+  "netaddr.core.Publisher.notify"
+ ],
+ "netaddr.eui.ieee.OUIIndexParser.__init__": [
+  "netaddr.core.Publisher.__init__"
+ ],
+ "netaddr.eui.ieee.OUIIndexParser.parse": [
+  "netaddr.core.Publisher.notify"
+ ],
+ "netaddr.eui.ieee.create_index_from_registry": [
+  "netaddr.eui.ieee.FileIndexer.__init__"
+ ],
+ "netaddr.eui.ieee.create_indices": [
+  "netaddr.eui.ieee.create_index_from_registry"
+ ],
+ "netaddr.eui.ieee.load_indices": [
+  "netaddr.compat._open_binary",
+  "netaddr.eui.ieee.load_index"
+ ],
+ "netaddr.fbsocket.inet_ntop": [
+  "netaddr.fbsocket._compact_ipv6_tokens",
+  "netaddr.fbsocket.inet_ntoa"
+ ],
+ "netaddr.fbsocket.inet_pton": [
+  "netaddr.fbsocket._inet_pton_af_inet"
+ ],
+ "netaddr.ip": [
+  "netaddr.ip.IPRange.__init__"
+ ],
+ "netaddr.ip.BaseIP": [
+  "netaddr.ip.BaseIP._set_value"
+ ],
+ "netaddr.ip.BaseIP.__eq__": [
+  "netaddr.ip.BaseIP.key"
+ ],
+ "netaddr.ip.BaseIP.__ge__": [
+  "netaddr.ip.BaseIP.sort_key"
+ ],
+ "netaddr.ip.BaseIP.__gt__": [
+  "netaddr.ip.BaseIP.sort_key"
+ ],
+ "netaddr.ip.BaseIP.__hash__": [
+  "netaddr.ip.BaseIP.key"
+ ],
+ "netaddr.ip.BaseIP.__le__": [
+  "netaddr.ip.BaseIP.sort_key"
+ ],
+ "netaddr.ip.BaseIP.__lt__": [
+  "netaddr.ip.BaseIP.sort_key"
+ ],
+ "netaddr.ip.BaseIP.__ne__": [
+  "netaddr.ip.BaseIP.key"
+ ],
+ "netaddr.ip.BaseIP.info": [
+  "netaddr.core.DictDotLookup.__init__",
+  "netaddr.ip.iana.query"
+ ],
+ "netaddr.ip.BaseIP.is_unicast": [
+  "netaddr.ip.BaseIP.is_multicast"
+ ],
+ "netaddr.ip.IPAddress": [
+  "netaddr.ip.IPAddress.__add__"
+ ],
+ "netaddr.ip.IPAddress.__add__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.__and__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.__init__": [
+  "netaddr.ip.BaseIP.__init__",
+  "netaddr.strategy.ipv6.str_to_int"
+ ],
+ "netaddr.ip.IPAddress.__lshift__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.__or__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.__rshift__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.__rsub__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.__str__": [
+  "netaddr.strategy.ipv6.int_to_str"
+ ],
+ "netaddr.ip.IPAddress.__sub__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.__xor__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.bin": [
+  "netaddr.strategy.ipv6.int_to_bin"
+ ],
+ "netaddr.ip.IPAddress.bits": [
+  "netaddr.strategy.ipv6.int_to_bits"
+ ],
+ "netaddr.ip.IPAddress.format": [
+  "netaddr.strategy.ipv6.int_to_str"
+ ],
+ "netaddr.ip.IPAddress.ipv4": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.ipv6": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPAddress.netmask_bits": [
+  "netaddr.ip.IPAddress.is_netmask"
+ ],
+ "netaddr.ip.IPAddress.packed": [
+  "netaddr.strategy.ipv6.int_to_packed"
+ ],
+ "netaddr.ip.IPAddress.reverse_dns": [
+  "netaddr.strategy.ipv6.int_to_arpa"
+ ],
+ "netaddr.ip.IPAddress.to_canonical": [
+  "netaddr.ip.BaseIP.is_ipv4_mapped",
+  "netaddr.ip.IPAddress.ipv4"
+ ],
+ "netaddr.ip.IPAddress.words": [
+  "netaddr.strategy.ipv6.int_to_words"
+ ],
+ "netaddr.ip.IPListMixin.__contains__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPListMixin.__getitem__": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPListMixin.size",
+  "netaddr.ip.iter_iprange"
+ ],
+ "netaddr.ip.IPListMixin.__iter__": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.iter_iprange"
+ ],
+ "netaddr.ip.IPListMixin.__len__": [
+  "netaddr.ip.IPListMixin.size"
+ ],
+ "netaddr.ip.IPNetwork": [
+  "netaddr.ip.IPNetwork._set_prefixlen",
+  "netaddr.ip.IPNetwork.netmask"
+ ],
+ "netaddr.ip.IPNetwork.__contains__": [
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.ip.IPNetwork.__getstate__": [
+  "netaddr.ip.parse_ip_network"
+ ],
+ "netaddr.ip.IPNetwork.__iadd__": [
+  "netaddr.ip.IPListMixin.size",
+  "netaddr.ip.IPNetwork.network"
+ ],
+ "netaddr.ip.IPNetwork.__init__": [
+  "netaddr.ip.BaseIP.__init__",
+  "netaddr.ip.IPNetwork.netmask",
+  "netaddr.ip.parse_ip_network"
+ ],
+ "netaddr.ip.IPNetwork.__isub__": [
+  "netaddr.ip.IPListMixin.size",
+  "netaddr.ip.IPNetwork.network"
+ ],
+ "netaddr.ip.IPNetwork.__str__": [
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.strategy.ipv6.int_to_str"
+ ],
+ "netaddr.ip.IPNetwork._netmask_int": [
+  "netaddr.ip.IPNetwork._hostmask_int"
+ ],
+ "netaddr.ip.IPNetwork._usable_range": [
+  "netaddr.ip.IPListMixin.size",
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last"
+ ],
+ "netaddr.ip.IPNetwork.broadcast": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork._hostmask_int"
+ ],
+ "netaddr.ip.IPNetwork.cidr": [
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork._netmask_int"
+ ],
+ "netaddr.ip.IPNetwork.first": [
+  "netaddr.ip.IPNetwork._hostmask_int"
+ ],
+ "netaddr.ip.IPNetwork.hostmask": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.hostmask"
+ ],
+ "netaddr.ip.IPNetwork.ip": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPNetwork.ipv4": [
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.ip",
+  "netaddr.strategy.ipv4.int_to_str"
+ ],
+ "netaddr.ip.IPNetwork.ipv6": [
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.ip.IPNetwork.iter_hosts": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork._usable_range",
+  "netaddr.ip.iter_iprange"
+ ],
+ "netaddr.ip.IPNetwork.key": [
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last"
+ ],
+ "netaddr.ip.IPNetwork.last": [
+  "netaddr.ip.IPNetwork.hostmask"
+ ],
+ "netaddr.ip.IPNetwork.netmask": [
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPAddress.is_netmask",
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.ip.IPNetwork._hostmask_int",
+  "netaddr.ip.IPNetwork.netmask"
+ ],
+ "netaddr.ip.IPNetwork.network": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork._netmask_int"
+ ],
+ "netaddr.ip.IPNetwork.next": [
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.network"
+ ],
+ "netaddr.ip.IPNetwork.previous": [
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.network"
+ ],
+ "netaddr.ip.IPNetwork.sort_key": [
+  "netaddr.ip.IPNetwork._hostmask_int",
+  "netaddr.ip.IPNetwork.first"
+ ],
+ "netaddr.ip.IPNetwork.subnet": [
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.ip.IPListMixin.size",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.strategy.ipv6.int_to_str"
+ ],
+ "netaddr.ip.IPNetwork.supernet": [
+  "netaddr.ip.IPNetwork.cidr"
+ ],
+ "netaddr.ip.IPRange.__contains__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPRange.__init__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPRange.__setstate__": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.IPRange.cidrs": [
+  "netaddr.ip.iprange_to_cidrs"
+ ],
+ "netaddr.ip.IPRange.key": [
+  "netaddr.ip.IPRange.first",
+  "netaddr.ip.IPRange.last"
+ ],
+ "netaddr.ip.IPRange.sort_key": [
+  "netaddr.ip.IPListMixin.size"
+ ],
+ "netaddr.ip.all_matching_cidrs": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.ip.cidr_abbrev_to_verbose": [
+  "netaddr.ip.cidr_abbrev_to_verbose.classful_prefix"
+ ],
+ "netaddr.ip.cidr_exclude": [
+  "netaddr.ip.cidr_partition"
+ ],
+ "netaddr.ip.cidr_merge": [
+  "netaddr.eui.EUI.version",
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last",
+  "netaddr.ip.iprange_to_cidrs"
+ ],
+ "netaddr.ip.cidr_partition": [
+  "netaddr.eui.EUI.version",
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.cidr",
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last"
+ ],
+ "netaddr.ip.glob.IPGlob": [
+  "netaddr.ip.glob.IPGlob._get_glob",
+  "netaddr.ip.glob.IPGlob._set_glob"
+ ],
+ "netaddr.ip.glob.IPGlob.__getstate__": [
+  "netaddr.ip.IPRange.__getstate__"
+ ],
+ "netaddr.ip.glob.IPGlob.__init__": [
+  "netaddr.ip.IPRange.__init__",
+  "netaddr.ip.glob.glob_to_iptuple",
+  "netaddr.ip.glob.iprange_to_globs"
+ ],
+ "netaddr.ip.glob.IPGlob.__setstate__": [
+  "netaddr.ip.IPRange.__setstate__",
+  "netaddr.ip.glob.glob_to_iptuple",
+  "netaddr.ip.glob.iprange_to_globs"
+ ],
+ "netaddr.ip.glob.IPGlob._set_glob": [
+  "netaddr.ip.glob.glob_to_iptuple",
+  "netaddr.ip.glob.iprange_to_globs"
+ ],
+ "netaddr.ip.glob.cidr_to_glob": [
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.glob.iprange_to_globs"
+ ],
+ "netaddr.ip.glob.glob_to_cidrs": [
+  "netaddr.ip.glob.glob_to_iptuple",
+  "netaddr.ip.iprange_to_cidrs"
+ ],
+ "netaddr.ip.glob.glob_to_iprange": [
+  "netaddr.ip.IPRange.__init__",
+  "netaddr.ip.glob.valid_glob"
+ ],
+ "netaddr.ip.glob.glob_to_iptuple": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.glob.valid_glob"
+ ],
+ "netaddr.ip.glob.iprange_to_globs": [
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.glob.iprange_to_globs._iprange_to_glob",
+  "netaddr.ip.glob.valid_glob",
+  "netaddr.ip.iprange_to_cidrs"
+ ],
+ "netaddr.ip.iana": [
+  "netaddr.ip.iana.load_info"
+ ],
+ "netaddr.ip.iana.DictUpdater.update": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPRange.__init__",
+  "netaddr.ip.IPRange.cidrs",
+  "netaddr.ip.cidr_abbrev_to_verbose"
+ ],
+ "netaddr.ip.iana.IPv4Parser.__init__": [
+  "netaddr.ip.iana.XMLRecordParser.__init__"
+ ],
+ "netaddr.ip.iana.IPv6Parser.__init__": [
+  "netaddr.ip.iana.XMLRecordParser.__init__"
+ ],
+ "netaddr.ip.iana.IPv6UnicastParser.__init__": [
+  "netaddr.ip.iana.XMLRecordParser.__init__"
+ ],
+ "netaddr.ip.iana.MulticastParser.__init__": [
+  "netaddr.ip.iana.XMLRecordParser.__init__"
+ ],
+ "netaddr.ip.iana.MulticastParser.process_record": [
+  "netaddr.ip.iana.MulticastParser.normalise_addr"
+ ],
+ "netaddr.ip.iana.SaxRecordParser.characters": [
+  "netaddr.ip.iana.SaxRecordParser.__init__"
+ ],
+ "netaddr.ip.iana.SaxRecordParser.startElement": [
+  "netaddr.ip.iana.SaxRecordParser.__init__"
+ ],
+ "netaddr.ip.iana.XMLRecordParser.__init__": [
+  "netaddr.core.Publisher.__init__",
+  "netaddr.ip.iana.SaxRecordParser.__init__",
+  "netaddr.ip.iana.XMLRecordParser.__init__",
+  "netaddr.ip.iana.XMLRecordParser.consume_record"
+ ],
+ "netaddr.ip.iana.XMLRecordParser.consume_record": [
+  "netaddr.core.Publisher.notify",
+  "netaddr.ip.iana.XMLRecordParser.process_record"
+ ],
+ "netaddr.ip.iana.load_info": [
+  "netaddr.compat._open_binary",
+  "netaddr.core.Publisher.attach",
+  "netaddr.ip.iana.DictUpdater.__init__",
+  "netaddr.ip.iana.IPv4Parser.__init__",
+  "netaddr.ip.iana.IPv6Parser.__init__",
+  "netaddr.ip.iana.IPv6UnicastParser.__init__",
+  "netaddr.ip.iana.MulticastParser.__init__",
+  "netaddr.ip.iana.XMLRecordParser.parse"
+ ],
+ "netaddr.ip.iana.query": [
+  "netaddr.ip.iana._within_bounds"
+ ],
+ "netaddr.ip.iprange_to_cidrs": [
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last",
+  "netaddr.ip.cidr_partition",
+  "netaddr.ip.spanning_cidr"
+ ],
+ "netaddr.ip.iter_iprange": [
+  "netaddr.eui.EUI.version",
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.iter_unique_ips": [
+  "netaddr.ip.cidr_merge"
+ ],
+ "netaddr.ip.largest_matching_cidr": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.ip.nmap._generate_nmap_octet_ranges": [
+  "netaddr.ip.nmap._nmap_octet_target_values"
+ ],
+ "netaddr.ip.nmap._parse_nmap_target_spec": [
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.nmap._generate_nmap_octet_ranges"
+ ],
+ "netaddr.ip.nmap.iter_nmap_range": [
+  "netaddr.ip.nmap._parse_nmap_target_spec"
+ ],
+ "netaddr.ip.nmap.valid_nmap_range": [
+  "netaddr.ip.IPNetwork.next",
+  "netaddr.ip.nmap._parse_nmap_target_spec"
+ ],
+ "netaddr.ip.parse_ip_network": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPAddress.is_hostmask",
+  "netaddr.ip.IPAddress.is_netmask"
+ ],
+ "netaddr.ip.rfc1924": [
+  "netaddr.ip.rfc1924.chr_range"
+ ],
+ "netaddr.ip.rfc1924.base85_to_ipv6": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPAddress.__str__"
+ ],
+ "netaddr.ip.rfc1924.ipv6_to_base85": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.sets.IPSet": [
+  "netaddr.ip.sets.IPSet.__repr__",
+  "netaddr.ip.sets.IPSet.difference",
+  "netaddr.ip.sets.IPSet.intersection",
+  "netaddr.ip.sets.IPSet.issubset",
+  "netaddr.ip.sets.IPSet.issuperset",
+  "netaddr.ip.sets.IPSet.symmetric_difference",
+  "netaddr.ip.sets.IPSet.union"
+ ],
+ "netaddr.ip.sets.IPSet.__contains__": [
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.ip.sets.IPSet.__gt__": [
+  "netaddr.ip.sets.IPSet.issuperset",
+  "netaddr.ip.sets.IPSet.size"
+ ],
+ "netaddr.ip.sets.IPSet.__init__": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.cidr",
+  "netaddr.ip.cidr_merge",
+  "netaddr.ip.iprange_to_cidrs"
+ ],
+ "netaddr.ip.sets.IPSet.__len__": [
+  "netaddr.ip.sets.IPSet.size"
+ ],
+ "netaddr.ip.sets.IPSet.__lt__": [
+  "netaddr.ip.sets.IPSet.issubset",
+  "netaddr.ip.sets.IPSet.size"
+ ],
+ "netaddr.ip.sets.IPSet.__setstate__": [
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.ip.sets.IPSet._compact_single_network": [
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last",
+  "netaddr.ip.IPRange.first",
+  "netaddr.ip.IPRange.last"
+ ],
+ "netaddr.ip.sets.IPSet.add": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.iprange_to_cidrs",
+  "netaddr.ip.sets.IPSet._compact_single_network",
+  "netaddr.ip.sets.IPSet.compact"
+ ],
+ "netaddr.ip.sets.IPSet.compact": [
+  "netaddr.ip.cidr_merge"
+ ],
+ "netaddr.ip.sets.IPSet.copy": [
+  "netaddr.ip.sets.IPSet.__init__"
+ ],
+ "netaddr.ip.sets.IPSet.difference": [
+  "netaddr.ip.iprange_to_cidrs",
+  "netaddr.ip.sets.IPSet.__init__",
+  "netaddr.ip.sets._iter_merged_ranges",
+  "netaddr.ip.sets._subtract"
+ ],
+ "netaddr.ip.sets.IPSet.intersection": [
+  "netaddr.ip.sets.IPSet.__init__"
+ ],
+ "netaddr.ip.sets.IPSet.iprange": [
+  "netaddr.ip.IPRange.__init__",
+  "netaddr.ip.sets.IPSet.iscontiguous",
+  "netaddr.ip.sets.IPSet.iter_cidrs"
+ ],
+ "netaddr.ip.sets.IPSet.iscontiguous": [
+  "netaddr.ip.sets.IPSet.iter_cidrs"
+ ],
+ "netaddr.ip.sets.IPSet.isdisjoint": [
+  "netaddr.ip.sets.IPSet.intersection"
+ ],
+ "netaddr.ip.sets.IPSet.iter_ipranges": [
+  "netaddr.ip.IPRange.__init__",
+  "netaddr.ip.sets.IPSet.iter_cidrs",
+  "netaddr.ip.sets._iter_merged_ranges"
+ ],
+ "netaddr.ip.sets.IPSet.remove": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.cidr_exclude",
+  "netaddr.ip.iprange_to_cidrs",
+  "netaddr.ip.sets.IPSet.add",
+  "netaddr.ip.sets.IPSet.remove"
+ ],
+ "netaddr.ip.sets.IPSet.symmetric_difference": [
+  "netaddr.ip.iprange_to_cidrs",
+  "netaddr.ip.sets.IPSet.__init__",
+  "netaddr.ip.sets._iter_merged_ranges",
+  "netaddr.ip.sets._subtract"
+ ],
+ "netaddr.ip.sets.IPSet.union": [
+  "netaddr.ip.sets.IPSet.copy"
+ ],
+ "netaddr.ip.sets.IPSet.update": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.cidr_merge",
+  "netaddr.ip.sets.IPSet.add",
+  "netaddr.ip.sets.IPSet.compact"
+ ],
+ "netaddr.ip.sets._iter_merged_ranges": [
+  "netaddr.ip.IPAddress.__init__"
+ ],
+ "netaddr.ip.sets._subtract": [
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last",
+  "netaddr.ip.IPRange.first",
+  "netaddr.ip.IPRange.last"
+ ],
+ "netaddr.ip.smallest_matching_cidr": [
+  "netaddr.ip.IPAddress.__init__",
+  "netaddr.ip.IPNetwork.__init__"
+ ],
+ "netaddr.ip.spanning_cidr": [
+  "netaddr.ip.BaseIP.version",
+  "netaddr.ip.IPAddress.netmask_bits",
+  "netaddr.ip.IPNetwork.__init__",
+  "netaddr.ip.IPNetwork.first",
+  "netaddr.ip.IPNetwork.last",
+  "netaddr.ip.IPNetwork.next"
+ ],
+ "netaddr.strategy.bin_to_int": [
+  "netaddr.strategy.valid_bin"
+ ],
+ "netaddr.strategy.bits_to_int": [
+  "netaddr.strategy.valid_bits"
+ ],
+ "netaddr.strategy.eui48.bin_to_int": [
+  "netaddr.strategy.bin_to_int"
+ ],
+ "netaddr.strategy.eui48.bits_to_int": [
+  "netaddr.strategy.bits_to_int"
+ ],
+ "netaddr.strategy.eui48.int_to_bin": [
+  "netaddr.strategy.int_to_bin"
+ ],
+ "netaddr.strategy.eui48.int_to_bits": [
+  "netaddr.strategy.int_to_bits"
+ ],
+ "netaddr.strategy.eui48.int_to_str": [
+  "netaddr.strategy.eui48.int_to_words"
+ ],
+ "netaddr.strategy.eui48.int_to_words": [
+  "netaddr.strategy.int_to_words"
+ ],
+ "netaddr.strategy.eui48.valid_bin": [
+  "netaddr.strategy.valid_bin"
+ ],
+ "netaddr.strategy.eui48.valid_bits": [
+  "netaddr.strategy.valid_bits"
+ ],
+ "netaddr.strategy.eui48.valid_words": [
+  "netaddr.strategy.valid_words"
+ ],
+ "netaddr.strategy.eui48.words_to_int": [
+  "netaddr.strategy.words_to_int"
+ ],
+ "netaddr.strategy.eui64.bin_to_int": [
+  "netaddr.strategy.bin_to_int"
+ ],
+ "netaddr.strategy.eui64.bits_to_int": [
+  "netaddr.strategy.bits_to_int"
+ ],
+ "netaddr.strategy.eui64.int_to_bin": [
+  "netaddr.strategy.int_to_bin"
+ ],
+ "netaddr.strategy.eui64.int_to_bits": [
+  "netaddr.strategy.int_to_bits"
+ ],
+ "netaddr.strategy.eui64.int_to_packed": [
+  "netaddr.strategy.eui64.int_to_words"
+ ],
+ "netaddr.strategy.eui64.int_to_str": [
+  "netaddr.strategy.eui64.int_to_words"
+ ],
+ "netaddr.strategy.eui64.int_to_words": [
+  "netaddr.strategy.int_to_words"
+ ],
+ "netaddr.strategy.eui64.str_to_int": [
+  "netaddr.strategy.eui64._get_match_result"
+ ],
+ "netaddr.strategy.eui64.valid_bin": [
+  "netaddr.strategy.valid_bin"
+ ],
+ "netaddr.strategy.eui64.valid_bits": [
+  "netaddr.strategy.valid_bits"
+ ],
+ "netaddr.strategy.eui64.valid_str": [
+  "netaddr.strategy.eui64._get_match_result"
+ ],
+ "netaddr.strategy.eui64.valid_words": [
+  "netaddr.strategy.valid_words"
+ ],
+ "netaddr.strategy.eui64.words_to_int": [
+  "netaddr.strategy.words_to_int"
+ ],
+ "netaddr.strategy.int_to_bin": [
+  "netaddr.eui.EUI.bin",
+  "netaddr.ip.IPAddress.bin",
+  "netaddr.strategy.bytes_to_bits"
+ ],
+ "netaddr.strategy.int_to_bits": [
+  "netaddr.strategy.bytes_to_bits",
+  "netaddr.strategy.int_to_words"
+ ],
+ "netaddr.strategy.ipv4": [
+  "netaddr.fbsocket.inet_pton"
+ ],
+ "netaddr.strategy.ipv4.bin_to_int": [
+  "netaddr.strategy.bin_to_int"
+ ],
+ "netaddr.strategy.ipv4.bits_to_int": [
+  "netaddr.strategy.bits_to_int"
+ ],
+ "netaddr.strategy.ipv4.int_to_arpa": [
+  "netaddr.strategy.ipv4.int_to_words"
+ ],
+ "netaddr.strategy.ipv4.int_to_bin": [
+  "netaddr.strategy.int_to_bin"
+ ],
+ "netaddr.strategy.ipv4.int_to_bits": [
+  "netaddr.strategy.int_to_bits"
+ ],
+ "netaddr.strategy.ipv4.valid_bin": [
+  "netaddr.strategy.valid_bin"
+ ],
+ "netaddr.strategy.ipv4.valid_bits": [
+  "netaddr.strategy.valid_bits"
+ ],
+ "netaddr.strategy.ipv4.valid_str": [
+  "netaddr.strategy.ipv4.str_to_int"
+ ],
+ "netaddr.strategy.ipv4.valid_words": [
+  "netaddr.strategy.valid_words"
+ ],
+ "netaddr.strategy.ipv4.words_to_int": [
+  "netaddr.strategy.ipv4.valid_words"
+ ],
+ "netaddr.strategy.ipv6.bin_to_int": [
+  "netaddr.strategy.bin_to_int"
+ ],
+ "netaddr.strategy.ipv6.bits_to_int": [
+  "netaddr.strategy.bits_to_int"
+ ],
+ "netaddr.strategy.ipv6.int_to_arpa": [
+  "netaddr.strategy.ipv6.int_to_str"
+ ],
+ "netaddr.strategy.ipv6.int_to_bin": [
+  "netaddr.strategy.int_to_bin"
+ ],
+ "netaddr.strategy.ipv6.int_to_bits": [
+  "netaddr.strategy.int_to_bits"
+ ],
+ "netaddr.strategy.ipv6.int_to_packed": [
+  "netaddr.strategy.ipv6.int_to_words"
+ ],
+ "netaddr.strategy.ipv6.int_to_str": [
+  "netaddr.fbsocket.inet_ntop",
+  "netaddr.strategy.ipv6.int_to_packed"
+ ],
+ "netaddr.strategy.ipv6.int_to_words": [
+  "netaddr.strategy.int_to_words"
+ ],
+ "netaddr.strategy.ipv6.str_to_int": [
+  "netaddr.fbsocket.inet_pton",
+  "netaddr.strategy.ipv6.packed_to_int"
+ ],
+ "netaddr.strategy.ipv6.valid_bin": [
+  "netaddr.strategy.valid_bin"
+ ],
+ "netaddr.strategy.ipv6.valid_bits": [
+  "netaddr.strategy.valid_bits"
+ ],
+ "netaddr.strategy.ipv6.valid_str": [
+  "netaddr.fbsocket.inet_pton"
+ ],
+ "netaddr.strategy.ipv6.valid_words": [
+  "netaddr.strategy.valid_words"
+ ],
+ "netaddr.strategy.ipv6.words_to_int": [
+  "netaddr.strategy.words_to_int"
+ ],
+ "netaddr.strategy.words_to_int": [
+  "netaddr.strategy.valid_words"
+ ]
+}

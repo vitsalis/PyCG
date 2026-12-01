@@ -1,0 +1,639 @@
+{
+ "<builtin>.NotImplementedError": [],
+ "<builtin>.RuntimeError": [],
+ "<builtin>.TypeError": [],
+ "<builtin>.ValueError": [],
+ "<builtin>.any": [],
+ "<builtin>.callable": [],
+ "<builtin>.dict": [],
+ "<builtin>.dict.values": [],
+ "<builtin>.enumerate": [],
+ "<builtin>.getattr": [],
+ "<builtin>.hasattr": [],
+ "<builtin>.hash": [],
+ "<builtin>.int": [],
+ "<builtin>.isinstance": [],
+ "<builtin>.len": [],
+ "<builtin>.list": [],
+ "<builtin>.print": [],
+ "<builtin>.range": [],
+ "<builtin>.repr": [],
+ "<builtin>.set": [],
+ "<builtin>.slice": [],
+ "<builtin>.sorted": [],
+ "<builtin>.staticmethod": [],
+ "<builtin>.str": [],
+ "<builtin>.str.join": [],
+ "<builtin>.sum": [],
+ "<builtin>.super": [],
+ "<builtin>.tuple": [],
+ "<builtin>.type": [],
+ "<builtin>.zip": [],
+ "EinopsError": [],
+ "RearrangeMixin": [],
+ "ReduceMixin": [],
+ "append": [],
+ "collections.OrderedDict": [],
+ "dataclasses.field": [],
+ "einops": [
+  "einops.einops",
+  "einops.packing"
+ ],
+ "einops.EinopsError": [],
+ "einops._backends": [],
+ "einops._backends.AbstractBackend": [],
+ "einops._backends.AbstractBackend.add_axes": [
+  "<builtin>.tuple",
+  "einops._backends.AbstractBackend.add_axis",
+  "einops._backends.AbstractBackend.tile"
+ ],
+ "einops._backends.AbstractBackend.add_axis": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.arange": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.concat": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.create_symbol": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.einsum": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.eval_symbol": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.from_numpy": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.is_appropriate_type": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.is_float_type": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.layers": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.reduce": [
+  "<builtin>.getattr"
+ ],
+ "einops._backends.AbstractBackend.stack_on_zeroth_dimension": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.tile": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.AbstractBackend.to_numpy": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops._backends.CupyBackend": [],
+ "einops._backends.CupyBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.HashableTuple": [],
+ "einops._backends.HashableTuple.__init__": [],
+ "einops._backends.HashableTuple.__len__": [
+  "<builtin>.len"
+ ],
+ "einops._backends.JaxBackend": [],
+ "einops._backends.JaxBackend.__init__": [
+  "<builtin>.super"
+ ],
+ "einops._backends.MLXBackend": [],
+ "einops._backends.MLXBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.NumpyBackend": [],
+ "einops._backends.NumpyBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.OneFlowBackend": [],
+ "einops._backends.OneFlowBackend.add_axes": [
+  "einops._backends.OneFlowBackend.add_axis"
+ ],
+ "einops._backends.OneFlowBackend.add_axis": [],
+ "einops._backends.OneFlowBackend.from_numpy": [
+  "einops._backends.OneFlowBackend.is_float_type"
+ ],
+ "einops._backends.OneFlowBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.OneFlowBackend.is_float_type": [],
+ "einops._backends.OneFlowBackend.layers": [
+  "einops.layers.oneflow"
+ ],
+ "einops._backends.OneFlowBackend.reduce": [
+  "<builtin>.NotImplementedError",
+  "<builtin>.getattr",
+  "<builtin>.sorted"
+ ],
+ "einops._backends.PaddleBackend": [],
+ "einops._backends.PaddleBackend.add_axes": [
+  "einops._backends.PaddleBackend.add_axis"
+ ],
+ "einops._backends.PaddleBackend.add_axis": [],
+ "einops._backends.PaddleBackend.layers": [
+  "einops.layers.paddle"
+ ],
+ "einops._backends.PaddleBackend.reduce": [
+  "<builtin>.len",
+  "<builtin>.super"
+ ],
+ "einops._backends.PaddleBackend.shape": [
+  "<builtin>.tuple"
+ ],
+ "einops._backends.PyTensorBackend": [],
+ "einops._backends.PyTensorBackend.create_symbol": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.PyTensorBackend.eval_symbol": [
+  "<builtin>.dict"
+ ],
+ "einops._backends.PyTensorBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.PyTensorBackend.shape": [
+  "<builtin>.tuple",
+  "<builtin>.zip"
+ ],
+ "einops._backends.TFKerasBackend": [],
+ "einops._backends.TFKerasBackend.layers": [
+  "einops.layers.keras"
+ ],
+ "einops._backends.TFKerasBackend.reduce": [
+  "<builtin>.getattr"
+ ],
+ "einops._backends.TFKerasBackend.shape": [
+  "<builtin>.tuple",
+  "einops._backends.HashableTuple.__init__"
+ ],
+ "einops._backends.TensorflowBackend": [],
+ "einops._backends.TensorflowBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.TensorflowBackend.layers": [
+  "einops.layers.tensorflow"
+ ],
+ "einops._backends.TensorflowBackend.reduce": [
+  "<builtin>.getattr"
+ ],
+ "einops._backends.TensorflowBackend.shape": [
+  "<builtin>.enumerate",
+  "<builtin>.hash",
+  "<builtin>.int",
+  "<builtin>.tuple",
+  "einops._backends.HashableTuple.__init__"
+ ],
+ "einops._backends.TinygradBackend": [],
+ "einops._backends.TinygradBackend.concat": [
+  "<builtin>.len"
+ ],
+ "einops._backends.TinygradBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.TinygradBackend.reduce": [
+  "<builtin>.getattr",
+  "<builtin>.sorted"
+ ],
+ "einops._backends.TorchBackend": [],
+ "einops._backends.TorchBackend.__init__": [
+  "einops._torch_specific"
+ ],
+ "einops._backends.TorchBackend.add_axes": [
+  "einops._backends.TorchBackend.add_axis"
+ ],
+ "einops._backends.TorchBackend.add_axis": [],
+ "einops._backends.TorchBackend.from_numpy": [
+  "einops._backends.TorchBackend.is_float_type"
+ ],
+ "einops._backends.TorchBackend.is_appropriate_type": [
+  "<builtin>.isinstance"
+ ],
+ "einops._backends.TorchBackend.is_float_type": [],
+ "einops._backends.TorchBackend.layers": [
+  "einops.layers.torch"
+ ],
+ "einops._backends.TorchBackend.reduce": [
+  "<builtin>.NotImplementedError",
+  "<builtin>.getattr",
+  "<builtin>.sorted"
+ ],
+ "einops._backends.UnknownSize": [],
+ "einops._backends.UnknownSize.__hash__": [
+  "<builtin>.hash"
+ ],
+ "einops._backends.get_backend": [
+  "<builtin>.RuntimeError",
+  "<builtin>.list",
+  "<builtin>.print",
+  "<builtin>.type",
+  "append"
+ ],
+ "einops._torch_specific": [
+  "einops._torch_specific.allow_ops_in_compiled_graph",
+  "einops.einops"
+ ],
+ "einops._torch_specific.TorchJitBackend": [
+  "<builtin>.staticmethod"
+ ],
+ "einops._torch_specific.TorchJitBackend.add_axes": [],
+ "einops._torch_specific.TorchJitBackend.reduce": [
+  "<builtin>.NotImplementedError",
+  "<builtin>.sorted"
+ ],
+ "einops._torch_specific.TorchJitBackend.reshape": [],
+ "einops._torch_specific.TorchJitBackend.shape": [],
+ "einops._torch_specific.TorchJitBackend.transpose": [],
+ "einops._torch_specific.allow_ops_in_compiled_graph": [
+  "<builtin>.hasattr",
+  "einops.einops",
+  "einops.packing",
+  "torch._dynamo.allow_in_graph"
+ ],
+ "einops._torch_specific.apply_for_scriptable_torch": [
+  "<builtin>.len",
+  "einops._torch_specific.TorchJitBackend.add_axes",
+  "einops._torch_specific.TorchJitBackend.reduce",
+  "einops._torch_specific.TorchJitBackend.reshape",
+  "einops._torch_specific.TorchJitBackend.shape",
+  "einops._torch_specific.TorchJitBackend.transpose",
+  "einops.einops._reconstruct_from_shape_uncached"
+ ],
+ "einops.array_api": [
+  "einops.einops",
+  "einops.packing"
+ ],
+ "einops.array_api.pack": [
+  "<builtin>.enumerate",
+  "<builtin>.len",
+  "EinopsError",
+  "einops.packing.analyze_pattern"
+ ],
+ "einops.array_api.rearrange": [
+  "einops.array_api.reduce"
+ ],
+ "einops.array_api.reduce": [
+  "<builtin>.TypeError",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.tuple",
+  "EinopsError",
+  "einops.einops._apply_recipe_array_api",
+  "einops.einops._prepare_transformation_recipe"
+ ],
+ "einops.array_api.repeat": [
+  "einops.array_api.reduce"
+ ],
+ "einops.array_api.unpack": [
+  "<builtin>.RuntimeError",
+  "<builtin>.enumerate",
+  "<builtin>.len",
+  "<builtin>.range",
+  "<builtin>.slice",
+  "<builtin>.sum",
+  "EinopsError",
+  "einops.packing.analyze_pattern",
+  "einops.packing.prod"
+ ],
+ "einops.einops": [
+  "einops._backends",
+  "einops.parsing",
+  "typing.TypeVar",
+  "typing.overload"
+ ],
+ "einops.einops.TransformRecipe": [],
+ "einops.einops.TransformRecipe.__init__": [],
+ "einops.einops._apply_recipe": [
+  "<builtin>.len",
+  "einops.einops._reconstruct_from_shape_uncached",
+  "einops.einops._reduce_axes"
+ ],
+ "einops.einops._apply_recipe_array_api": [
+  "<builtin>.callable",
+  "<builtin>.getattr",
+  "<builtin>.len",
+  "<builtin>.list",
+  "<builtin>.tuple"
+ ],
+ "einops.einops._compactify_pattern_for_einsum": [
+  "<builtin>.RuntimeError",
+  "<builtin>.ValueError",
+  "<builtin>.len",
+  "EinopsError",
+  "append",
+  "einops.einops._validate_einsum_axis_name",
+  "einops.parsing.ParsedExpression.__init__"
+ ],
+ "einops.einops._enumerate_directions": [
+  "<builtin>.enumerate",
+  "<builtin>.len",
+  "append",
+  "einops._backends.get_backend"
+ ],
+ "einops.einops._optimize_transformation": [
+  "<builtin>.len",
+  "<builtin>.range",
+  "<builtin>.sorted",
+  "<builtin>.sum",
+  "<builtin>.tuple",
+  "einops.einops._optimize_transformation.build_mapping"
+ ],
+ "einops.einops._optimize_transformation.build_mapping": [
+  "<builtin>.dict.values",
+  "<builtin>.len",
+  "<builtin>.list",
+  "<builtin>.range",
+  "<builtin>.sum"
+ ],
+ "einops.einops._prepare_recipes_for_all_dims": [
+  "<builtin>.len",
+  "<builtin>.range",
+  "einops.einops._prepare_transformation_recipe",
+  "einops.parsing.ParsedExpression.__init__"
+ ],
+ "einops.einops._prepare_transformation_recipe": [
+  "<builtin>.callable",
+  "<builtin>.enumerate",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.list",
+  "<builtin>.range",
+  "<builtin>.str",
+  "EinopsError",
+  "append",
+  "collections.OrderedDict",
+  "einops.einops.TransformRecipe.__init__",
+  "einops.parsing.ParsedExpression.__init__",
+  "einops.parsing.ParsedExpression.check_axis_name",
+  "extend"
+ ],
+ "einops.einops._product": [],
+ "einops.einops._reconstruct_from_shape_uncached": [
+  "<builtin>.enumerate",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.list",
+  "<builtin>.range",
+  "EinopsError",
+  "einops.einops._product"
+ ],
+ "einops.einops._reduce_axes": [
+  "<builtin>.NotImplementedError",
+  "<builtin>.callable",
+  "<builtin>.tuple"
+ ],
+ "einops.einops._validate_einsum_axis_name": [
+  "<builtin>.NotImplementedError",
+  "<builtin>.RuntimeError",
+  "<builtin>.isinstance",
+  "<builtin>.len"
+ ],
+ "einops.einops.asnumpy": [
+  "einops._backends.get_backend"
+ ],
+ "einops.einops.parse_shape": [
+  "<builtin>.RuntimeError",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.zip",
+  "einops._backends.get_backend",
+  "einops.parsing.ParsedExpression.__init__",
+  "einops.parsing.ParsedExpression.has_composed_axes"
+ ],
+ "einops.experimental": [],
+ "einops.experimental.indexing": [],
+ "einops.layers": [
+  "einops",
+  "einops.einops"
+ ],
+ "einops.layers.RearrangeMixin": [],
+ "einops.layers.RearrangeMixin.__init__": [
+  "<builtin>.super",
+  "<builtin>.tuple",
+  "einops.layers.RearrangeMixin.multirecipe"
+ ],
+ "einops.layers.RearrangeMixin.__repr__": [
+  "<builtin>.repr"
+ ],
+ "einops.layers.RearrangeMixin.__setstate__": [
+  "einops.layers.RearrangeMixin.__init__"
+ ],
+ "einops.layers.RearrangeMixin._apply_recipe": [
+  "<builtin>.len",
+  "einops._backends.get_backend",
+  "einops.layers.RearrangeMixin._apply_recipe"
+ ],
+ "einops.layers.RearrangeMixin.multirecipe": [
+  "<builtin>.tuple",
+  "einops.einops._prepare_recipes_for_all_dims"
+ ],
+ "einops.layers.ReduceMixin": [],
+ "einops.layers.ReduceMixin.__init__": [
+  "<builtin>.super",
+  "<builtin>.tuple",
+  "einops.layers.ReduceMixin.multirecipe"
+ ],
+ "einops.layers.ReduceMixin.__setstate__": [
+  "einops.layers.ReduceMixin.__init__"
+ ],
+ "einops.layers.ReduceMixin._apply_recipe": [
+  "<builtin>.len",
+  "einops._backends.get_backend",
+  "einops.layers.ReduceMixin._apply_recipe"
+ ],
+ "einops.layers.ReduceMixin.multirecipe": [
+  "<builtin>.tuple",
+  "einops.einops._prepare_recipes_for_all_dims"
+ ],
+ "einops.layers._einmix": [
+  "einops",
+  "einops.einops",
+  "einops.parsing"
+ ],
+ "einops.layers._einmix._EinmixDebugger": [],
+ "einops.layers._einmix._EinmixMixin": [],
+ "einops.layers._einmix._EinmixMixin.__init__": [
+  "<builtin>.super",
+  "einops.layers._einmix._EinmixMixin.initialize_einmix"
+ ],
+ "einops.layers._einmix._EinmixMixin.__repr__": [
+  "<builtin>.repr"
+ ],
+ "einops.layers._einmix._EinmixMixin._create_parameters": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops.layers._einmix._EinmixMixin._create_rearrange_layers": [
+  "<builtin>.NotImplementedError"
+ ],
+ "einops.layers._einmix._EinmixMixin.initialize_einmix": [
+  "<builtin>.any",
+  "<builtin>.isinstance",
+  "<builtin>.len",
+  "<builtin>.set",
+  "<builtin>.sorted",
+  "<builtin>.str.join",
+  "<builtin>.zip",
+  "append",
+  "einops.einops._product",
+  "einops.layers._einmix._EinmixMixin._create_parameters",
+  "einops.layers._einmix._EinmixMixin._create_rearrange_layers",
+  "einops.layers._einmix._EinmixMixin.initialize_einmix.write_flat_remapped",
+  "einops.layers._einmix._report_axes",
+  "einops.layers.flax.EinMix._create_parameters",
+  "einops.layers.flax.EinMix._create_rearrange_layers",
+  "einops.parsing.ParsedExpression.__init__"
+ ],
+ "einops.layers._einmix._EinmixMixin.initialize_einmix.write_flat_remapped": [
+  "<builtin>.isinstance",
+  "append",
+  "extend"
+ ],
+ "einops.layers._einmix._report_axes": [
+  "<builtin>.len"
+ ],
+ "einops.layers.flax": [
+  "einops.layers._einmix"
+ ],
+ "einops.layers.flax.EinMix": [
+  "dataclasses.field"
+ ],
+ "einops.layers.flax.EinMix._create_parameters": [],
+ "einops.layers.flax.EinMix._create_rearrange_layers": [
+  "typing.cast"
+ ],
+ "einops.layers.flax.EinMix.setup": [
+  "einops.layers._einmix._EinmixMixin.initialize_einmix"
+ ],
+ "einops.layers.flax.Rearrange": [
+  "dataclasses.field"
+ ],
+ "einops.layers.flax.Rearrange.setup": [
+  "RearrangeMixin"
+ ],
+ "einops.layers.flax.Reduce": [
+  "dataclasses.field"
+ ],
+ "einops.layers.flax.Reduce.setup": [
+  "ReduceMixin"
+ ],
+ "einops.layers.keras": [
+  "einops.layers.tensorflow"
+ ],
+ "einops.layers.oneflow": [
+  "einops.layers._einmix"
+ ],
+ "einops.layers.oneflow.EinMix": [],
+ "einops.layers.oneflow.EinMix._create_rearrange_layers": [
+  "typing.cast"
+ ],
+ "einops.layers.oneflow.Rearrange": [],
+ "einops.layers.oneflow.Reduce": [],
+ "einops.layers.paddle": [
+  "einops.layers._einmix"
+ ],
+ "einops.layers.paddle.EinMix": [],
+ "einops.layers.paddle.EinMix._create_rearrange_layers": [
+  "typing.cast"
+ ],
+ "einops.layers.paddle.Rearrange": [],
+ "einops.layers.paddle.Reduce": [],
+ "einops.layers.tensorflow": [
+  "einops.layers._einmix"
+ ],
+ "einops.layers.tensorflow.EinMix": [],
+ "einops.layers.tensorflow.EinMix._create_rearrange_layers": [
+  "typing.cast"
+ ],
+ "einops.layers.tensorflow.Rearrange": [],
+ "einops.layers.tensorflow.Reduce": [],
+ "einops.layers.torch": [
+  "einops._torch_specific",
+  "einops.layers._einmix"
+ ],
+ "einops.layers.torch.EinMix": [],
+ "einops.layers.torch.EinMix._create_rearrange_layers": [
+  "typing.cast"
+ ],
+ "einops.layers.torch.Rearrange": [],
+ "einops.layers.torch.Rearrange.forward": [
+  "einops._torch_specific.apply_for_scriptable_torch"
+ ],
+ "einops.layers.torch.Reduce": [],
+ "einops.layers.torch.Reduce.forward": [
+  "einops._torch_specific.apply_for_scriptable_torch"
+ ],
+ "einops.packing": [
+  "einops",
+  "einops._backends",
+  "einops.parsing",
+  "functools.lru_cache",
+  "typing.TypeVar"
+ ],
+ "einops.packing.analyze_pattern": [
+  "<builtin>.len",
+  "<builtin>.set",
+  "einops.parsing.ParsedExpression.check_axis_name_return_reason"
+ ],
+ "einops.packing.pack": [
+  "<builtin>.enumerate",
+  "<builtin>.len",
+  "einops._backends.get_backend",
+  "einops.packing.analyze_pattern"
+ ],
+ "einops.packing.prod": [],
+ "einops.packing.unpack": [
+  "<builtin>.enumerate",
+  "<builtin>.int",
+  "<builtin>.len",
+  "<builtin>.range",
+  "<builtin>.slice",
+  "<builtin>.sum",
+  "einops._backends.get_backend",
+  "einops.packing.analyze_pattern",
+  "einops.packing.prod"
+ ],
+ "einops.parsing": [
+  "einops"
+ ],
+ "einops.parsing.AnonymousAxis": [],
+ "einops.parsing.AnonymousAxis.__init__": [
+  "<builtin>.int"
+ ],
+ "einops.parsing.AnonymousAxis.__repr__": [
+  "<builtin>.str"
+ ],
+ "einops.parsing.ParsedExpression": [
+  "<builtin>.staticmethod"
+ ],
+ "einops.parsing.ParsedExpression.__init__": [
+  "<builtin>.set",
+  "einops.parsing.ParsedExpression.__init__.add_axis_name"
+ ],
+ "einops.parsing.ParsedExpression.__init__.add_axis_name": [
+  "<builtin>.int",
+  "append",
+  "einops.parsing.AnonymousAxis.__init__",
+  "einops.parsing.ParsedExpression.check_axis_name_return_reason"
+ ],
+ "einops.parsing.ParsedExpression.check_axis_name": [
+  "einops.parsing.ParsedExpression.check_axis_name_return_reason"
+ ],
+ "einops.parsing.ParsedExpression.check_axis_name_return_reason": [],
+ "einops.parsing.ParsedExpression.flat_axes_order": [
+  "<builtin>.isinstance",
+  "append"
+ ],
+ "einops.parsing.ParsedExpression.has_composed_axes": [
+  "<builtin>.isinstance",
+  "<builtin>.len"
+ ],
+ "extend": [],
+ "functools.lru_cache": [],
+ "torch._dynamo.allow_in_graph": [],
+ "typing.TypeVar": [],
+ "typing.cast": [],
+ "typing.overload": []
+}
