@@ -1,11 +1,9 @@
-import ast
 import importlib
 import importlib.util
 import json
 import os
 import re
 import sys
-import warnings
 from pathlib import Path
 
 SOURCE = "src"
@@ -25,6 +23,9 @@ def load_child():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+child = load_child()
 
 
 def native_of(request):
@@ -54,37 +55,9 @@ def benchmark_name(written):
     return renamed, is_benchmark_name
 
 
-def module_name(path, root):
-    parts = list(Path(path).resolve().relative_to(Path(root).resolve()).parts)
-    parts[-1] = parts[-1].removesuffix(".py")
-    if parts[-1] == "__init__" and len(parts) > 1:
-        parts.pop()
-    return ".".join(parts)
-
-
-def add_definitions(node, scope, classes, others):
-    for child in ast.iter_child_nodes(node):
-        if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            name = f"{scope}.{child.name}"
-            (classes if isinstance(child, ast.ClassDef) else others).add(name)
-            add_definitions(child, name, classes, others)
-        else:
-            add_definitions(child, scope, classes, others)
-
-
 def classes_of(files, root):
-    classes, others = set(), set()
-    for path in files:
-        try:
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore", SyntaxWarning)
-                tree = ast.parse(Path(path).read_bytes())
-        except SyntaxError:
-            continue
-        module = module_name(path, root)
-        others.add(module)
-        add_definitions(tree, module, classes, others)
-    return classes - others
+    modules, classes, functions = child.definitions(files, root)
+    return classes - modules - functions
 
 
 def convert(native, request):
@@ -113,4 +86,4 @@ def convert(native, request):
 
 
 if __name__ == "__main__":
-    raise SystemExit(load_child().main(sys.argv, native_of, convert))
+    raise SystemExit(child.main(sys.argv, native_of, convert))

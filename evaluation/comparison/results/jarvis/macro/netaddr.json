@@ -64,24 +64,11 @@
   "<builtin>.RuntimeError",
   "<builtin>.int",
   "<builtin>.str.split",
-  "<builtin>.tuple",
-  "netaddr.contrib.subnet_splitter",
-  "netaddr.core",
-  "netaddr.eui",
-  "netaddr.ip",
-  "netaddr.ip.glob",
-  "netaddr.ip.nmap",
-  "netaddr.ip.rfc1924",
-  "netaddr.ip.sets",
-  "netaddr.strategy.eui48",
-  "netaddr.strategy.eui64",
-  "netaddr.strategy.ipv4",
-  "netaddr.strategy.ipv6"
+  "<builtin>.tuple"
  ],
  "netaddr.cli": [
   "<builtin>.dir",
   "<builtin>.getattr",
-  "netaddr",
   "netaddr.cli.main"
  ],
  "netaddr.cli.info": [
@@ -113,9 +100,7 @@
  ],
  "netaddr.compat._open_binary": [],
  "netaddr.contrib": [],
- "netaddr.contrib.subnet_splitter": [
-  "netaddr.ip"
- ],
+ "netaddr.contrib.subnet_splitter": [],
  "netaddr.contrib.subnet_splitter.SubnetSplitter": [],
  "netaddr.contrib.subnet_splitter.SubnetSplitter.__init__": [
   "<builtin>.set",
@@ -158,13 +143,7 @@
  "netaddr.core.Subscriber.update": [
   "<builtin>.NotImplementedError"
  ],
- "netaddr.eui": [
-  "netaddr.compat",
-  "netaddr.core",
-  "netaddr.ip",
-  "netaddr.strategy.eui48",
-  "netaddr.strategy.eui64"
- ],
+ "netaddr.eui": [],
  "netaddr.eui.BaseIdentifier": [],
  "netaddr.eui.EUI": [
   "<builtin>.property"
@@ -296,8 +275,7 @@
   "<builtin>.super",
   "netaddr.compat._open_binary",
   "netaddr.eui.IAB._parse_data",
-  "netaddr.eui.IAB.split_iab_mac",
-  "netaddr.eui.ieee"
+  "netaddr.eui.IAB.split_iab_mac"
  ],
  "netaddr.eui.IAB.__ne__": [
   "<builtin>.isinstance"
@@ -328,8 +306,7 @@
   "<builtin>.isinstance",
   "<builtin>.super",
   "netaddr.compat._open_binary",
-  "netaddr.eui.OUI._parse_data",
-  "netaddr.eui.ieee"
+  "netaddr.eui.OUI._parse_data"
  ],
  "netaddr.eui.OUI.__ne__": [
   "<builtin>.isinstance"
@@ -345,8 +322,6 @@
   "netaddr.core.DictDotLookup.__init__"
  ],
  "netaddr.eui.ieee": [
-  "netaddr.compat",
-  "netaddr.core",
   "netaddr.eui.ieee.create_indices",
   "netaddr.eui.ieee.load_indices"
  ],
@@ -456,11 +431,8 @@
   "struct.unpack"
  ],
  "netaddr.ip": [
-  "netaddr.core",
   "netaddr.ip.IPNetwork.__init__",
-  "netaddr.ip.IPRange.__init__",
-  "netaddr.strategy.ipv4",
-  "netaddr.strategy.ipv6"
+  "netaddr.ip.IPRange.__init__"
  ],
  "netaddr.ip.BaseIP": [
   "<builtin>.property"
@@ -508,7 +480,6 @@
  ],
  "netaddr.ip.BaseIP.info": [
   "netaddr.core.DictDotLookup.__init__",
-  "netaddr.ip.iana",
   "netaddr.ip.iana.query"
  ],
  "netaddr.ip.BaseIP.is_ipv4_mapped": [],
@@ -778,10 +749,7 @@
   "append",
   "netaddr.ip.IPNetwork.__init__"
  ],
- "netaddr.ip.glob": [
-  "netaddr.core",
-  "netaddr.ip"
- ],
+ "netaddr.ip.glob": [],
  "netaddr.ip.glob.IPGlob": [
   "<builtin>.property"
  ],
@@ -839,9 +807,6 @@
   "<builtin>.len"
  ],
  "netaddr.ip.iana": [
-  "netaddr.compat",
-  "netaddr.core",
-  "netaddr.ip",
   "netaddr.ip.iana.load_info"
  ],
  "netaddr.ip.iana.DictUpdater": [],
@@ -960,10 +925,7 @@
   "netaddr.ip.IPAddress.__init__",
   "netaddr.ip.IPNetwork.__init__"
  ],
- "netaddr.ip.nmap": [
-  "netaddr.core",
-  "netaddr.ip"
- ],
+ "netaddr.ip.nmap": [],
  "netaddr.ip.nmap._generate_nmap_octet_ranges": [
   "<builtin>.TypeError",
   "<builtin>.ValueError",
@@ -1008,8 +970,6 @@
   "<builtin>.dict",
   "<builtin>.range",
   "<builtin>.zip",
-  "netaddr.core",
-  "netaddr.ip",
   "netaddr.ip.rfc1924.chr_range"
  ],
  "netaddr.ip.rfc1924.base85_to_ipv6": [
@@ -1032,9 +992,7 @@
   "append",
   "netaddr.ip.IPAddress.__init__"
  ],
- "netaddr.ip.sets": [
-  "netaddr.ip"
- ],
+ "netaddr.ip.sets": [],
  "netaddr.ip.sets.IPSet": [
   "<builtin>.property"
  ],
@@ -1211,10 +1169,7 @@
   "<builtin>.range",
   "append"
  ],
- "netaddr.strategy.eui48": [
-  "netaddr.core",
-  "netaddr.strategy"
- ],
+ "netaddr.strategy.eui48": [],
  "netaddr.strategy.eui48.bin_to_int": [
   "netaddr.strategy.bin_to_int"
  ],
@@ -1266,10 +1221,7 @@
  "netaddr.strategy.eui48.words_to_int": [
   "netaddr.strategy.words_to_int"
  ],
- "netaddr.strategy.eui64": [
-  "netaddr.core",
-  "netaddr.strategy"
- ],
+ "netaddr.strategy.eui64": [],
  "netaddr.strategy.eui64._get_match_result": [],
  "netaddr.strategy.eui64.bin_to_int": [
   "netaddr.strategy.bin_to_int"
@@ -1347,10 +1299,7 @@
  ],
  "netaddr.strategy.ipv4": [
   "<builtin>.dict",
-  "<builtin>.range",
-  "netaddr.core",
-  "netaddr.fbsocket",
-  "netaddr.strategy"
+  "<builtin>.range"
  ],
  "netaddr.strategy.ipv4.bin_to_int": [
   "netaddr.strategy.bin_to_int"
@@ -1416,10 +1365,7 @@
  "netaddr.strategy.ipv6": [
   "<builtin>.Exception",
   "<builtin>.dict",
-  "<builtin>.range",
-  "netaddr.core",
-  "netaddr.fbsocket",
-  "netaddr.strategy"
+  "<builtin>.range"
  ],
  "netaddr.strategy.ipv6.bin_to_int": [
   "netaddr.strategy.bin_to_int"

@@ -64,36 +64,19 @@
  "functools.partial": [],
  "io.StringIO": [],
  "prometheus_client": [
-  "prometheus_client.exposition",
   "prometheus_client.exposition.start_wsgi_server",
-  "prometheus_client.gc_collector",
-  "prometheus_client.metrics",
   "prometheus_client.metrics.Counter.inc",
   "prometheus_client.metrics.Gauge.__init__",
   "prometheus_client.metrics.Gauge.set",
   "prometheus_client.metrics.Histogram.__init__",
   "prometheus_client.metrics.Histogram.observe",
-  "prometheus_client.metrics.MetricWrapperBase.labels",
-  "prometheus_client.metrics_core",
-  "prometheus_client.platform_collector",
-  "prometheus_client.process_collector",
-  "prometheus_client.registry"
+  "prometheus_client.metrics.MetricWrapperBase.labels"
  ],
- "prometheus_client.aiohttp": [
-  "prometheus_client.aiohttp.exposition"
- ],
- "prometheus_client.aiohttp.exposition": [
-  "prometheus_client.exposition",
-  "prometheus_client.registry"
- ],
- "prometheus_client.asgi": [
-  "prometheus_client.exposition",
-  "prometheus_client.registry"
- ],
+ "prometheus_client.aiohttp": [],
+ "prometheus_client.aiohttp.exposition": [],
+ "prometheus_client.asgi": [],
  "prometheus_client.bridge": [],
- "prometheus_client.bridge.graphite": [
-  "prometheus_client.registry"
- ],
+ "prometheus_client.bridge.graphite": [],
  "prometheus_client.bridge.graphite.GraphiteBridge": [],
  "prometheus_client.bridge.graphite.GraphiteBridge.push": [
   "<builtin>.int",
@@ -115,7 +98,6 @@
  ],
  "prometheus_client.bridge.graphite._sanitize": [],
  "prometheus_client.context_managers": [
-  "prometheus_client.decorator",
   "typing.TypeVar"
  ],
  "prometheus_client.context_managers.ExceptionCounter": [],
@@ -144,12 +126,7 @@
   "timeit.default_timer"
  ],
  "prometheus_client.context_managers.Timer.__init__": [],
- "prometheus_client.core": [
-  "prometheus_client.metrics",
-  "prometheus_client.metrics_core",
-  "prometheus_client.registry",
-  "prometheus_client.samples"
- ],
+ "prometheus_client.core": [],
  "prometheus_client.decorator": [
   "<builtin>.len",
   "prometheus_client.decorator.decorator",
@@ -216,14 +193,8 @@
  ],
  "prometheus_client.decorator.getfullargspec": [],
  "prometheus_client.decorator.getfullargspec.__init__": [],
- "prometheus_client.django": [
-  "prometheus_client.django.exposition"
- ],
- "prometheus_client.django.exposition": [
-  "prometheus_client",
-  "prometheus_client.exposition",
-  "prometheus_client.multiprocess"
- ],
+ "prometheus_client.django": [],
+ "prometheus_client.django.exposition": [],
  "prometheus_client.django.exposition.PrometheusDjangoView": [],
  "prometheus_client.django.exposition.PrometheusDjangoView.get": [
   "<builtin>.int",
@@ -235,12 +206,7 @@
  "prometheus_client.django.exposition.PrometheusDjangoView.options": [
   "django.http.HttpResponse"
  ],
- "prometheus_client.exposition": [
-  "prometheus_client.asgi",
-  "prometheus_client.openmetrics.exposition",
-  "prometheus_client.registry",
-  "prometheus_client.utils"
- ],
+ "prometheus_client.exposition": [],
  "prometheus_client.exposition.MetricsHandler": [
   "<builtin>.classmethod"
  ],
@@ -368,9 +334,7 @@
   "prometheus_client.exposition.generate_latest"
  ],
  "prometheus_client.gc_collector": [
-  "prometheus_client.gc_collector.GCCollector.__init__",
-  "prometheus_client.metrics_core",
-  "prometheus_client.registry"
+  "prometheus_client.gc_collector.GCCollector.__init__"
  ],
  "prometheus_client.gc_collector.GCCollector": [],
  "prometheus_client.gc_collector.GCCollector.__init__": [
@@ -384,14 +348,7 @@
   "prometheus_client.metrics_core.CounterMetricFamily.add_metric"
  ],
  "prometheus_client.metrics": [
-  "prometheus_client.context_managers",
   "prometheus_client.metrics._get_use_created",
-  "prometheus_client.metrics_core",
-  "prometheus_client.registry",
-  "prometheus_client.samples",
-  "prometheus_client.utils",
-  "prometheus_client.validation",
-  "prometheus_client.values",
   "typing.TypeVar"
  ],
  "prometheus_client.metrics.Counter": [],
@@ -622,10 +579,7 @@
   "<builtin>.str.endswith"
  ],
  "prometheus_client.metrics._get_use_created": [],
- "prometheus_client.metrics_core": [
-  "prometheus_client.samples",
-  "prometheus_client.validation"
- ],
+ "prometheus_client.metrics_core": [],
  "prometheus_client.metrics_core.CounterMetricFamily": [],
  "prometheus_client.metrics_core.CounterMetricFamily.__init__": [
   "<builtin>.ValueError",
@@ -777,13 +731,7 @@
   "<builtin>.dict",
   "<builtin>.zip"
  ],
- "prometheus_client.multiprocess": [
-  "prometheus_client.metrics",
-  "prometheus_client.metrics_core",
-  "prometheus_client.mmap_dict",
-  "prometheus_client.samples",
-  "prometheus_client.utils"
- ],
+ "prometheus_client.multiprocess": [],
  "prometheus_client.multiprocess.MultiProcessCollector": [
   "<builtin>.staticmethod"
  ],
@@ -820,10 +768,7 @@
   "prometheus_client.multiprocess.MultiProcessCollector._read_metrics"
  ],
  "prometheus_client.openmetrics": [],
- "prometheus_client.openmetrics.exposition": [
-  "prometheus_client.utils",
-  "prometheus_client.validation"
- ],
+ "prometheus_client.openmetrics.exposition": [],
  "prometheus_client.openmetrics.exposition._compose_exemplar_string": [
   "<builtin>.ValueError",
   "<builtin>.sorted",
@@ -874,12 +819,7 @@
   "prometheus_client.validation._is_valid_legacy_metric_name"
  ],
  "prometheus_client.openmetrics.parser": [
-  "<builtin>.float",
-  "prometheus_client.metrics_core",
-  "prometheus_client.parser",
-  "prometheus_client.samples",
-  "prometheus_client.utils",
-  "prometheus_client.validation"
+  "<builtin>.float"
  ],
  "prometheus_client.openmetrics.parser._check_histogram": [
   "<builtin>.ValueError",
@@ -982,11 +922,7 @@
  "prometheus_client.openmetrics.parser.text_string_to_metric_families": [
   "prometheus_client.openmetrics.parser.text_fd_to_metric_families"
  ],
- "prometheus_client.parser": [
-  "prometheus_client.metrics_core",
-  "prometheus_client.samples",
-  "prometheus_client.validation"
- ],
+ "prometheus_client.parser": [],
  "prometheus_client.parser._is_character_escaped": [],
  "prometheus_client.parser._last_unquoted_char": [
   "<builtin>.len",
@@ -1061,9 +997,7 @@
   "prometheus_client.parser.text_fd_to_metric_families"
  ],
  "prometheus_client.platform_collector": [
-  "prometheus_client.metrics_core",
-  "prometheus_client.platform_collector.PlatformCollector.__init__",
-  "prometheus_client.registry"
+  "prometheus_client.platform_collector.PlatformCollector.__init__"
  ],
  "prometheus_client.platform_collector.PlatformCollector": [
   "<builtin>.staticmethod"
@@ -1081,9 +1015,7 @@
  ],
  "prometheus_client.platform_collector.PlatformCollector._info": [],
  "prometheus_client.process_collector": [
-  "prometheus_client.metrics_core",
-  "prometheus_client.process_collector.ProcessCollector.__init__",
-  "prometheus_client.registry"
+  "prometheus_client.process_collector.ProcessCollector.__init__"
  ],
  "prometheus_client.process_collector.ProcessCollector": [],
  "prometheus_client.process_collector.ProcessCollector.<lambda1>": [],
@@ -1106,7 +1038,6 @@
   "prometheus_client.process_collector.ProcessCollector.<lambda1>"
  ],
  "prometheus_client.registry": [
-  "prometheus_client.metrics_core",
   "prometheus_client.registry.CollectorRegistry.__init__"
  ],
  "prometheus_client.registry.Collector": [],
@@ -1161,12 +1092,8 @@
   "<builtin>.ValueError",
   "<builtin>.int"
  ],
- "prometheus_client.twisted": [
-  "prometheus_client.twisted._exposition"
- ],
- "prometheus_client.twisted._exposition": [
-  "prometheus_client"
- ],
+ "prometheus_client.twisted": [],
+ "prometheus_client.twisted._exposition": [],
  "prometheus_client.twisted._exposition.<lambda1>": [
   "prometheus_client.exposition.make_wsgi_app",
   "twisted.web.wsgi.WSGIResource"
@@ -1217,7 +1144,6 @@
  ],
  "prometheus_client.validation.get_legacy_validation": [],
  "prometheus_client.values": [
-  "prometheus_client.mmap_dict",
   "prometheus_client.values.get_value_class"
  ],
  "prometheus_client.values.MultiProcessValue": [

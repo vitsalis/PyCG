@@ -26,6 +26,7 @@ labels = load("evaluation_labels", EVALUATION / "common" / "labels.py")
 table = load("comparison_table", COMPARISON / "table.py")
 pyan = load("comparison_pyan", COMPARISON / "pyan.py")
 jarvis = load("comparison_jarvis", COMPARISON / "jarvis.py")
+child = load("comparison_child", COMPARISON / "child.py")
 run = measure.run
 
 PYAN_FAKE_ANALYZER = """
@@ -112,7 +113,7 @@ def main():
     with open(os.path.join(root, "seen.json"), "w") as file:
         json.dump(seen, file)
     graph = {
-        "main": ["main.f", "main.A", "<builtin>.print"],
+        "main": ["main.f", "main.A", "<builtin>.print", "package"],
         "main.f": ["<str>.join", "main.A.__init__", "<map>", "<RETURN>.g"],
         "<list>.sort": [],
     }
@@ -298,7 +299,10 @@ def test_jarvis_runs_its_command_line_and_its_names_become_the_benchmarks(tmp_pa
             "main.A.__init__",
         ],
     }
-    assert record["dropped"] == {"the callee is a class of the files": 1}
+    assert record["dropped"] == {
+        "the callee is a class of the files": 1,
+        "the callee is a module of the files": 1,
+    }
     assert (record["renamed"], record["unmapped"]) == (2, 1)
     seen = json.loads((analysed.package / "seen.json").read_text())
     assert seen["arguments"][:3] == [
@@ -403,6 +407,37 @@ def test_the_classes_of_the_files_are_named_as_the_benchmarks_name_them(tmp_path
         "pkg.mod.f.Local",
         "pkg.mod.Guarded",
     }
+
+
+def test_an_edge_to_a_module_of_the_files_is_dropped_for_every_adapted_tool(
+    tmp_path,
+):
+    (tmp_path / "pkg" / "sub").mkdir(parents=True)
+    (tmp_path / "pkg" / "__init__.py").write_text("def sub(): pass\n")
+    (tmp_path / "pkg" / "sub" / "__init__.py").write_text("")
+    (tmp_path / "pkg" / "mod.py").write_text("def f(): pass\n")
+    (tmp_path / "pkg" / "newer.py").write_text("this does not parse (\n")
+    files = sorted(tmp_path.rglob("*.py"))
+    graph = {
+        "pkg": ["pkg.mod", "pkg.mod.f", "pkg.sub", "os"],
+        "pkg.mod": ["pkg", "pkg.newer", "os.path"],
+        "pkg.mod.f": [],
+    }
+    kept, dropped = child.without_module_callees(graph, files, tmp_path)
+    assert kept == {
+        "pkg": ["pkg.mod.f", "pkg.sub", "os"],
+        "pkg.mod": ["os.path"],
+        "pkg.mod.f": [],
+    }
+    assert dropped == 3
+    assert child.without_module_callees(kept, files, tmp_path) == (kept, 0)
+
+
+def test_every_child_script_of_a_tool_goes_through_the_rule_of_child():
+    for name, tool in measure.load_tools().items():
+        if tool.analyse != run.ANALYSE:
+            text = tool.analyse.read_text(encoding="utf-8")
+            assert "main(sys.argv, " in text and "child" in text, name
 
 
 def recorded(directory, dropped_by_tool):

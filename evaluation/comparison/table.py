@@ -14,8 +14,10 @@ SCALE_OUTCOME_FINISHED = "finished"
 USAGE = """usage: python3 -I evaluation/comparison/table.py [RESULTS]
 
 Prints the table of the comparison, a row per tool, from the files that
-`make eval-tools-record` writes (default: evaluation/comparison/results),
-and after it the edges that the tools' child scripts dropped, if any."""
+`make eval-tools-record` writes (default: evaluation/comparison/results).
+After it: each tool's precision and recall inside the package, and its
+largest time and memory, on the macro-benchmark packages that every tool
+finishes; then the edges that the tools' child scripts dropped, if any."""
 
 
 class Results(NamedTuple):
@@ -106,16 +108,46 @@ def macro_recall(edge_set):
     return cell
 
 
-def macro_mean(field, precision):
+def macro_median(field, precision):
     def cell(results, tool):
         runs = results.scores[tool]["macro_runs"]["runs"]
         values = [
             runs[f"macro/{package}"][field]
             for package in results.macro_packages_finished_by_every_tool
         ]
-        return f"{statistics.mean(values):,.{precision}f}" if values else "-"
+        return f"{statistics.median(values):,.{precision}f}" if values else "-"
 
     return cell
+
+
+def macro_largest(field, precision):
+    def cell(results, tool):
+        runs = results.scores[tool]["macro_runs"]["runs"]
+        packages = results.macro_packages_finished_by_every_tool
+        if not packages:
+            return "-"
+        package = max(packages, key=lambda name: runs[f"macro/{name}"][field])
+        return f"{runs[f'macro/{package}'][field]:,.{precision}f} ({package})"
+
+    return cell
+
+
+def macro_count_of_every_tool(results, tool, field):
+    projects = results.scores[tool]["macro"]["projects"]
+    return sum(
+        projects[package][MODE]["inside"][field]
+        for package in results.macro_packages_finished_by_every_tool
+    )
+
+
+def macro_precision_of_every_tool(results, tool):
+    tp, found = (macro_count_of_every_tool(results, tool, f) for f in ("tp", "tool"))
+    return ratio(tp, found)
+
+
+def macro_recall_of_every_tool(results, tool):
+    tp, truth = (macro_count_of_every_tool(results, tool, f) for f in ("tp", "truth"))
+    return ratio(tp, truth)
 
 
 def dypybench(results, tool):
@@ -180,18 +212,6 @@ def scale_finished_of(results, tool):
     return f"{sum(map(scale_finished, records))} of {len(records)}"
 
 
-def scale_mean(field, precision):
-    def cell(results, tool):
-        records = scale_records(results, tool)
-        values = [
-            records[package][field]
-            for package in scale_packages_finished_by_every_tool(results)
-        ]
-        return f"{statistics.mean(values):,.{precision}f}" if values else "-"
-
-    return cell
-
-
 COLUMNS = (
     ("Tool", lambda results, tool: f"`{tool}`"),
     ("Micro finished", finished_of("micro")),
@@ -202,11 +222,9 @@ COLUMNS = (
     ("Inside R", macro_recall("inside")),
     ("Outside P", macro_precision("outside")),
     ("Outside R", macro_recall("outside")),
-    ("Seconds", macro_mean("seconds", 2)),
-    ("Peak MiB", macro_mean("peak_rss_mib", 0)),
+    ("Seconds", macro_median("seconds", 2)),
+    ("Peak MiB", macro_median("peak_rss_mib", 1)),
     ("Large finished", scale_finished_of),
-    ("Large seconds", scale_mean("seconds", 2)),
-    ("Large peak MiB", scale_mean("peak_rss_mib", 0)),
     ("DyPyBench finished", dypybench_finished),
     ("DyPyBench inside R", dypybench_recall("inside")),
     ("DyPyBench all R", dypybench_recall("all")),
@@ -222,13 +240,13 @@ def caption(results):
         "micro-benchmark and the packages of the macro-benchmark that the tool "
         "finishes; its precision and recall are over those alone. Inside and "
         "outside: the edges of the macro-benchmark, by where the callee is. "
-        "Seconds and peak MiB: the mean over the "
+        "Seconds and peak MiB: the median over the "
         f"{len(results.macro_packages_finished_by_every_tool)} packages of the "
         "macro-benchmark that every tool of the table finishes. Large: the "
-        "packages of the scale set, which has no ground truth; its seconds and "
-        "peak MiB are the mean over the "
-        f"{len(scale_packages_finished_by_every_tool(results))} packages that "
-        "every tool of the table finishes. DyPyBench: "
+        "packages of the scale set that the tool finishes; the set has no "
+        "ground truth, and every tool of the table finishes only "
+        f"{len(scale_packages_finished_by_every_tool(results))} of them, too "
+        "few for a time or a memory. DyPyBench: "
         "the projects of the DyPyBench set that the tool finishes, and its "
         "recall against their traces, on the edges whose callee is inside the "
         "project and on all mapped edges."
@@ -241,6 +259,24 @@ def text(results):
     lines.append("|" + "---|" * len(COLUMNS))
     for tool in results.run["tools"]:
         cells = [cell(results, tool) for _, cell in COLUMNS]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+EVERY_TOOL_COLUMNS = (
+    ("Tool", lambda results, tool: f"`{tool}`"),
+    ("Inside P", macro_precision_of_every_tool),
+    ("Inside R", macro_recall_of_every_tool),
+    ("Largest seconds", macro_largest("seconds", 2)),
+    ("Largest peak MiB", macro_largest("peak_rss_mib", 0)),
+)
+
+
+def every_tool_text(results):
+    lines = ["| " + " | ".join(heading for heading, _ in EVERY_TOOL_COLUMNS) + " |"]
+    lines.append("|" + "---|" * len(EVERY_TOOL_COLUMNS))
+    for tool in results.run["tools"]:
+        cells = [cell(results, tool) for _, cell in EVERY_TOOL_COLUMNS]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -287,6 +323,7 @@ def main(argv=None):
         return 1
     results = load(directory)
     print(text(results))
+    print("\n" + every_tool_text(results))
     if dropped(results):
         print("\n" + dropped_text(results))
     return 0

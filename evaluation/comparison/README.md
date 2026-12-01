@@ -17,12 +17,46 @@ still judged by the evaluation alone.
 | `pyan3` | pyan3 2.9.0 (`github.com/Technologicat/pyan`), the wheel of PyPI | `pyan3==2.9.0`, with the SHA-256 of every wheel in `pyan-requirements.txt` | CPython 3.15 of its own image |
 | `jarvis` | JARVIS: the directory `Jarvis/tool/Jarvis` of `github.com/pythonJaRvis/pythonJaRvis.github.io` | Commit `8871b86494a1aec0095686ffa543994a7361af88` of that repository | CPython 3.13 of its own image |
 
-**PyCG 2021 is not the 2021 release unchanged.** It is the 2021 analysis as
-commit `046479e` holds it: the 2021 code ported to run on Python 3.12 to
-3.15, with the small fixes that the port needed. `git diff 8d5dc408 046479e
--- pycg` shows every line of the engine that the port changed. The
-benchmarks hold syntax up to Python 3.14, and the port is what lets the 2021
-analysis run on an interpreter that reads it.
+**PyCG 2021 is not the 2021 release unchanged.** It is the 2021 analysis
+ported to run on Python 3.12 to 3.15, as commit `046479e` holds it. The
+port did more than small fixes: it replaced the release's resolution of
+imports, which hooked into `importlib`, by a resolver over the file system.
+`git diff 8d5dc408 046479e -- pycg` shows every line of the engine that the
+port changed. The benchmarks hold syntax up to Python 3.14, and the port is
+what lets the 2021 analysis run on an interpreter that reads it.
+
+So a result of `pycg-2021` is not always what the release would give.
+Release 0.0.8 (commit `8d5dc408`) and the port were run on five of the
+seven macro-benchmark packages that `pycg-2021` does not finish, with the
+root and the entry points of the comparison, each in a container without
+network, with 4 GiB, hash seed 0 and 240 s:
+
+| Package | Release 0.0.8, Python 3.10 | Port, Python 3.10 | Port, Python 3.14 |
+|---|---|---|---|
+| funcy | Finishes, 615 edges | Finishes, 650 edges | No result in 240 s |
+| mss | Killed at 4 GiB | Killed at 4 GiB | Killed at 4 GiB |
+| itables | `AttributeError` | The same error | The same error |
+| bottle | Killed at 4 GiB | Killed at 4 GiB | Killed at 4 GiB |
+| pgvector | `IndexError` | The same error | The same error |
+
+Four of the five fail under the release as under the port. funcy fails
+only on Python 3.14, the Python of `pycg-2021` in the comparison; on
+Python 3.10 the port finishes it, with a graph that is not the release's.
+On tenacity the release and the port give the same 277 edges on Python
+3.10. more-itertools and pymysql were not run.
+
+```
+git archive 8d5dc408 pycg | tar -x -C TOOL
+docker run --rm --network none --memory 4g --memory-swap 4g \
+    -e PYTHONHASHSEED=0 -v TOOL:/tool:ro -v SOURCE:/src:ro -w /tool \
+    python:3.10-slim timeout 240 \
+    python -m pycg --package /src/ROOT /src/ENTRY... -o /tmp/graph.json
+```
+
+`TOOL` is an empty directory, `SOURCE` the package's directory under
+`evaluation/macro-benchmark/projects/`, `ROOT` its root and the entries
+every `.py` file of its analysed packages, in sorted order; the port is
+`046479e`, and its second run uses `python:3.14-slim`.
 
 **pyan3 and JARVIS are not in this repository.** The build of each tool's
 image fetches it: pip checks every wheel against its hash, and git checks
@@ -84,8 +118,8 @@ be computed from them without a run.
 |---|---|
 | Precision and recall | Over the items that the tool finishes (above) |
 | Names | Edges are compared in normalised names: the 2021 names of the builtin types, the class-body callers and the generator type are renamed to the benchmark's. The gate compares raw names, so PyCG's values here can differ from the evaluation's |
-| Time and memory | The mean over the macro-benchmark packages that every tool of the table finishes, so that every tool is timed on the same packages |
-| Large packages | The packages of the scale set that the tool finishes, of the 20, then the mean time and peak memory over the packages that every tool of the table finishes. A tool is recorded only when it was measured on all 20, at the commit, in the image and under the limits of its benchmark runs |
+| Time and memory | The median over the macro-benchmark packages that every tool of the table finishes, so that every tool is timed on the same packages and one package does not decide the value. A second table gives each tool's largest time and memory on those packages |
+| Large packages | The packages of the scale set that the tool finishes, of the 20. A tool is recorded only when it was measured on all 20, at the commit, in the image and under the limits of its benchmark runs |
 | DyPyBench | Recall only, as a trace cannot show precision: the share of the mapped traced edges that the tool's graph has, on the edges whose callee is inside the project and on all of them, over the projects that the tool finishes, out of 47 |
 
 ## Results
@@ -94,19 +128,60 @@ Measured at commit d654f700c3, each run under 1,800 s and 16,384 MiB. Finished:
 the cases of the micro-benchmark and the packages of the macro-benchmark that
 the tool finishes; its precision and recall are over those alone. Inside and
 outside: the edges of the macro-benchmark, by where the callee is. Seconds and
-peak MiB: the mean over the 53 packages of the macro-benchmark that every tool
-of the table finishes. Large: the packages of the scale set, which has no ground
-truth; its seconds and peak MiB are the mean over the 2 packages that every tool
-of the table finishes. DyPyBench: the projects of the DyPyBench set that the
-tool finishes, and its recall against their traces, on the edges whose callee is
-inside the project and on all mapped edges.
+peak MiB: the median over the 53 packages of the macro-benchmark that every tool
+of the table finishes. Large: the packages of the scale set that the tool
+finishes; the set has no ground truth, and every tool of the table finishes only
+2 of them, too few for a time or a memory. DyPyBench: the projects of the
+DyPyBench set that the tool finishes, and its recall against their traces, on
+the edges whose callee is inside the project and on all mapped edges.
 
-| Tool | Micro finished | Micro P | Micro R | Macro finished | Inside P | Inside R | Outside P | Outside R | Seconds | Peak MiB | Large finished | Large seconds | Large peak MiB | DyPyBench finished | DyPyBench inside R | DyPyBench all R |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `pycg` | 688 of 696 | 0.953 | 0.951 | 60 of 60 | 0.936 | 0.884 | 0.946 | 0.818 | 0.22 | 39 | 20 of 20 | 0.68 | 113 | 47 of 47 | 0.890 | 0.840 |
-| `pycg-2021` | 688 of 696 | 0.881 | 0.595 | 53 of 60 | 0.922 | 0.503 | 0.353 | 0.505 | 7.74 | 95 | 3 of 20 | 2.65 | 46 | 37 of 47 | 0.667 | 0.581 |
-| `pyan3` | 696 of 696 | 0.679 | 0.408 | 59 of 60 | 0.675 | 0.436 | - | 0.000 | 0.46 | 51 | 17 of 20 | 0.53 | 44 | 45 of 47 | 0.762 | 0.271 |
-| `jarvis` | 683 of 696 | 0.827 | 0.549 | 60 of 60 | 0.809 | 0.416 | 0.929 | 0.402 | 0.72 | 63 | 11 of 20 | 1.09 | 76 | 46 of 47 | 0.698 | 0.535 |
+| Tool | Micro finished | Micro P | Micro R | Macro finished | Inside P | Inside R | Outside P | Outside R | Seconds | Peak MiB | Large finished | DyPyBench finished | DyPyBench inside R | DyPyBench all R |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `pycg` | 688 of 696 | 0.953 | 0.951 | 60 of 60 | 0.936 | 0.884 | 0.946 | 0.818 | 0.17 | 29.2 | 20 of 20 | 47 of 47 | 0.890 | 0.840 |
+| `pycg-2021` | 688 of 696 | 0.881 | 0.595 | 53 of 60 | 0.922 | 0.503 | 0.353 | 0.505 | 0.33 | 25.1 | 3 of 20 | 37 of 47 | 0.667 | 0.581 |
+| `pyan3` | 696 of 696 | 0.679 | 0.408 | 59 of 60 | 0.675 | 0.436 | - | 0.000 | 0.23 | 37.3 | 17 of 20 | 45 of 47 | 0.762 | 0.271 |
+| `jarvis` | 683 of 696 | 0.878 | 0.549 | 60 of 60 | 0.947 | 0.416 | 0.929 | 0.402 | 0.28 | 39.2 | 11 of 20 | 46 of 47 | 0.698 | 0.535 |
+
+The same tools on the 53 packages of the macro-benchmark that every one of
+them finishes, with each tool's largest time and memory there:
+
+| Tool | Inside P | Inside R | Largest seconds | Largest peak MiB |
+|---|---|---|---|---|
+| `pycg` | 0.944 | 0.890 | 2.32 (pypinyin) | 459 (pypinyin) |
+| `pycg-2021` | 0.922 | 0.503 | 370.25 (pypinyin) | 3,492 (pypinyin) |
+| `pyan3` | 0.691 | 0.507 | 10.66 (pypinyin) | 713 (pypinyin) |
+| `jarvis` | 0.944 | 0.474 | 20.93 (pypinyin) | 1,148 (pypinyin) |
+
+Three things to read the first table by:
+
+- **Each tool is scored on the items it finishes**, so its rows are not
+  over the same packages: `pycg-2021` is not scored on seven packages that
+  the other tools are scored on. The second table scores every tool on
+  the same 53 packages.
+- **The micro-benchmark's columns count every edge; the macro-benchmark's
+  are split by where the callee is.** A tool that names no callee outside
+  the analysed files, as pyan3, loses those edges in its micro-benchmark
+  recall and in the outside columns, not in the inside ones.
+- **Of the two DyPyBench columns, the first counts only the traced calls
+  whose callee is inside the project**, and the second every mapped call.
+
+**JARVIS runs in its default mode.** It has a flow-sensitive mode,
+`--precision`, which its authors' own script for the micro-benchmark
+passes (`Jarvis/reproducing_RQ12_setup/micro_benchmark/test_All.sh` at the
+pin) and which this comparison does not measure. Flow-sensitivity trades
+recall for precision, so for that mode read JARVIS's precision here as a
+lower bound and its recall as an upper bound.
+
+Seconds and peak MiB are medians, because one package decides the means:
+the second table names each tool's largest value and its package.
+
+**The graphs follow the rules of a later commit than the one that
+measured.** The tools ran once, at the commit that the caption names. The
+rule that an edge to a module is not a call ([How each tool is
+invoked](#how-each-tool-is-invoked)) was then applied to the measured
+graphs without a run, and every tool was scored again with the same
+scorer; the recorded results name both commits. The outcome, the time and
+the peak memory of every run are as measured.
 
 The measurement ran on 2026-12-01 on one machine with 16 CPUs and 61 GiB of
 memory. Not every run had the machine to itself:
@@ -122,11 +197,12 @@ limit might not have reached it alone. The recorded limits say one run at
 a time: that is what each measuring process did, and they do not show that
 several processes shared the machine.
 
-**The time and memory on the large packages say little.** Every tool
+**No time or memory is given for the large packages.** Every tool
 finishes only 2 of the 20 packages, `cerberus` and `elasticsearch-dsl-py`,
-so the two means are over those alone. Read each tool's finished count,
-and the outcome, time and memory of each of its packages in the recorded
-results ([results/](results/), a file of the scale set per tool).
+and a statistic over two packages would say little. Read each tool's
+finished count, and the outcome, time and memory of each of its packages
+in the recorded results ([results/](results/), a file of the scale set
+per tool).
 
 ## How each tool is invoked
 
@@ -159,12 +235,22 @@ not timed.
 | `pyan3` | macro | the target is not code: module | 222 |
 | `pyan3` | macro | the target is not code: name | 4,754 |
 | `jarvis` | micro | the callee is a class of the files | 473 |
+| `jarvis` | micro | the callee is a module of the files | 81 |
 | `jarvis` | macro | the callee is a class of the files | 1,817 |
+| `jarvis` | macro | the callee is a module of the files | 1,489 |
 
 Both tools give edges to classes, and no ground truth has a class of the
 analysed files as a callee: for a call of a class it names the `__init__`
 that runs. These edges are dropped for both tools. Kept, each would count
 against the tool's precision, so the choice favours the two tools.
+
+An import is not a call either: by the benchmarks' rule an import adds no
+edge. JARVIS writes an edge from a module to each module that it imports.
+So for every tool that runs through a child script (`pycg-2021`, `pyan3`,
+`jarvis`), an edge whose callee is a module of the analysed files, and not
+also the name of a function of them, is dropped and counted, as `the
+callee is a module of the files`. PyCG 2021 writes no such edge, and
+pyan3's are already dropped as not code.
 
 ## pyan3
 
@@ -215,7 +301,8 @@ which are the benchmark's but for the builtin types:
 | `<map>.m`; a bare `<map>` (JARVIS's name for a dict) | `<builtin>.dict.m`; `<builtin>.dict` | `renamed` |
 | A name that still holds a marker of the tool (`<RETURN>`, `<**INVALID**>`, a builtin type that is not the first part) | Kept as written. It matches no name of a ground truth, so its edge counts against JARVIS's precision | `unmapped` |
 | An edge to a class of the files that is not also the name of a function or a module. JARVIS links the scope that defines a class to the class (`main` to `main.A` for a `class A` of `main.py`) | Dropped, as pyan3's edges to classes are (above) | `dropped`, class `the callee is a class of the files` |
-| Every other name: a module, `pkg.mod.Class.method`, a lambda `<lambdaN>`, `<builtin>.name` | Kept as written | |
+| An edge to a module of the files that is not also the name of a function. JARVIS links a module to each module that it imports (`main` to `to_import` for an `import to_import` of `main.py`) | Dropped, by the rule for every tool (above) | `dropped`, class `the callee is a module of the files` |
+| Every other name: `pkg.mod.Class.method`, a lambda `<lambdaN>`, `<builtin>.name` | Kept as written | |
 
 Without `--decy` JARVIS reads no code outside the package. Its output still
 names callees outside it: the builtins, and what a module imports and calls

@@ -42,14 +42,10 @@
  "constance": [],
  "constance.LazyConfig": [],
  "constance.LazyConfig._setup": [
-  "constance.base",
   "constance.base.Config.__init__"
  ],
  "constance.admin": [
-  "LazyConfig",
-  "constance.forms",
-  "constance.settings",
-  "constance.utils"
+  "LazyConfig"
  ],
  "constance.admin.Config": [],
  "constance.admin.Config.Meta": [
@@ -105,9 +101,7 @@
   "django.template.response.TemplateResponse",
   "django.utils.translation.gettext_lazy"
  ],
- "constance.apps": [
-  "constance.checks"
- ],
+ "constance.apps": [],
  "constance.apps.ConstanceConfig": [
   "django.utils.translation.gettext_lazy"
  ],
@@ -115,17 +109,10 @@
  "constance.backends.Backend": [
   "abc.abstractmethod"
  ],
- "constance.backends.database": [
-  "constance",
-  "constance.backends",
-  "constance.codecs",
-  "constance.settings",
-  "constance.signals"
- ],
+ "constance.backends.database": [],
  "constance.backends.database.DatabaseBackend": [],
  "constance.backends.database.DatabaseBackend.__init__": [
   "<builtin>.isinstance",
-  "constance.models",
   "django.core.exceptions.ImproperlyConfigured"
  ],
  "constance.backends.database.DatabaseBackend.add_prefix": [],
@@ -164,10 +151,7 @@
   "constance.codecs.dumps",
   "constance.codecs.loads"
  ],
- "constance.backends.memory": [
-  "constance",
-  "constance.signals"
- ],
+ "constance.backends.memory": [],
  "constance.backends.memory.MemoryBackend": [
   "threading.Lock"
  ],
@@ -182,14 +166,7 @@
  ],
  "constance.backends.memory.MemoryBackend.get": [],
  "constance.backends.memory.MemoryBackend.set": [],
- "constance.backends.redisd": [
-  "constance",
-  "constance.backends",
-  "constance.codecs",
-  "constance.settings",
-  "constance.signals",
-  "constance.utils"
- ],
+ "constance.backends.redisd": [],
  "constance.backends.redisd.CachingRedisBackend": [
   "<builtin>.object",
   "threading.RLock"
@@ -282,10 +259,7 @@
   "constance.backends.redisd.RedisBackend.get",
   "constance.codecs.dumps"
  ],
- "constance.base": [
-  "constance.settings",
-  "constance.utils"
- ],
+ "constance.base": [],
  "constance.base.AsyncValueProxy": [],
  "constance.base.AsyncValueProxy.__add__": [
   "constance.base.AsyncValueProxy._get_sync_value"
@@ -423,13 +397,11 @@
   "<builtin>.sorted",
   "append",
   "constance.checks.get_inconsistent_fieldnames",
-  "constance.settings",
   "django.utils.translation.gettext_lazy"
  ],
  "constance.checks.get_inconsistent_fieldnames": [
   "<builtin>.isinstance",
-  "<builtin>.set",
-  "constance.settings"
+  "<builtin>.set"
  ],
  "constance.codecs": [
   "constance.codecs._register_default_types",
@@ -464,14 +436,10 @@
  "constance.codecs.register_type": [
   "<builtin>.ValueError"
  ],
- "constance.context_processors": [
-  "constance"
- ],
+ "constance.context_processors": [],
  "constance.forms": [
   "<builtin>.dict.update",
-  "LazyConfig",
-  "constance.checks",
-  "constance.settings"
+  "LazyConfig"
  ],
  "constance.forms.ConstanceForm": [],
  "constance.forms.ConstanceForm.__init__": [
@@ -506,12 +474,7 @@
  ],
  "constance.management": [],
  "constance.management.commands": [],
- "constance.management.commands.constance": [
-  "constance",
-  "constance.forms",
-  "constance.models",
-  "constance.utils"
- ],
+ "constance.management.commands.constance": [],
  "constance.management.commands.constance.Command": [
   "django.utils.translation.gettext"
  ],
@@ -539,10 +502,7 @@
  "constance.migrations.0002_migrate_from_old_table._migrate_from_old_table": [
   "django.core.management.color.no_style"
  ],
- "constance.migrations.0003_drop_pickle": [
-  "constance.codecs",
-  "constance.settings"
- ],
+ "constance.migrations.0003_drop_pickle": [],
  "constance.migrations.0003_drop_pickle.Migration": [],
  "constance.migrations.0003_drop_pickle.import_module_attr": [
   "<builtin>.getattr",
@@ -569,12 +529,8 @@
   "<builtin>.getattr"
  ],
  "constance.signals": [],
- "constance.test": [
-  "constance.test.unittest"
- ],
- "constance.test.pytest": [
-  "constance"
- ],
+ "constance.test": [],
+ "constance.test.pytest": [],
  "constance.test.pytest.override_config": [],
  "constance.test.pytest.override_config.__enter__": [
   "constance.test.pytest.override_config.enable"
@@ -594,9 +550,7 @@
  "constance.test.pytest.pytest_runtest_call": [
   "constance.test.pytest.override_config.__init__"
  ],
- "constance.test.unittest": [
-  "constance"
- ],
+ "constance.test.unittest": [],
  "constance.test.unittest.override_config": [
   "<builtin>.staticmethod"
  ],
@@ -626,8 +580,7 @@
   "<builtin>.setattr"
  ],
  "constance.utils": [
-  "LazyConfig",
-  "constance.settings"
+  "LazyConfig"
  ],
  "constance.utils.aget_values": [
   "<builtin>.dict"
