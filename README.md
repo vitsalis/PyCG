@@ -45,10 +45,11 @@ On 20 large packages PyCG finishes all 20, each in under 2 minutes and
 
 The [comparison](evaluation/comparison/README.md#results) runs PyCG 2021,
 pyan3 and JARVIS on the same sets under the same limits. On the
-macro-benchmark's edges inside the package, PyCG's precision is 0.936
-against 0.922, 0.675 and 0.809, and its recall 0.884 against 0.503, 0.436
-and 0.416, each tool over the packages it finishes. Of the 20 large
-packages they finish 3, 17 and 11.
+macro-benchmark's edges inside the package, PyCG's recall is 0.884 against
+0.503, 0.436 and 0.416, and its precision 0.936 against 0.922, 0.675 and
+0.947, each tool over the packages it finishes: JARVIS is the more
+precise there, at less than half the recall. Of the 20 large packages
+they finish 3, 17 and 11.
 
 [evaluation/](evaluation/README.md) describes the sets and how they were
 built.

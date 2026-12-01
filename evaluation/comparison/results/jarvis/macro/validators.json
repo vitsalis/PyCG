@@ -45,38 +45,12 @@
  "urllib.parse.unquote": [],
  "urllib.parse.urlsplit": [],
  "uuid.UUID": [],
- "validators": [
-  "validators.between",
-  "validators.card",
-  "validators.country",
-  "validators.cron",
-  "validators.crypto_addresses.bsc_address",
-  "validators.crypto_addresses.btc_address",
-  "validators.crypto_addresses.eth_address",
-  "validators.crypto_addresses.trx_address",
-  "validators.domain",
-  "validators.email",
-  "validators.encoding",
-  "validators.finance",
-  "validators.hashes",
-  "validators.hostname",
-  "validators.i18n",
-  "validators.iban",
-  "validators.ip_address",
-  "validators.length",
-  "validators.mac_address",
-  "validators.slug",
-  "validators.url",
-  "validators.utils",
-  "validators.uuid"
- ],
+ "validators": [],
  "validators._extremes": [],
  "validators._extremes.AbsMax": [],
  "validators._extremes.AbsMin": [],
  "validators.between": [
   "typing.TypeVar",
-  "validators._extremes",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.between.between": [
@@ -84,7 +58,6 @@
   "<builtin>.ValueError"
  ],
  "validators.card": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.card.amex": [
@@ -126,7 +99,6 @@
   "validators.card.card_number"
  ],
  "validators.country": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.country._get_code_type": [
@@ -146,7 +118,6 @@
   "<builtin>.len"
  ],
  "validators.cron": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.cron._validate_cron_component": [
@@ -161,19 +132,12 @@
   "<builtin>.ValueError",
   "validators.cron._validate_cron_component"
  ],
- "validators.crypto_addresses": [
-  "validators.crypto_addresses.bsc_address",
-  "validators.crypto_addresses.btc_address",
-  "validators.crypto_addresses.eth_address",
-  "validators.crypto_addresses.trx_address"
- ],
+ "validators.crypto_addresses": [],
  "validators.crypto_addresses.bsc_address": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.crypto_addresses.bsc_address.bsc_address": [],
  "validators.crypto_addresses.btc_address": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.crypto_addresses.btc_address._decode_base58": [
@@ -191,7 +155,6 @@
   "validators.crypto_addresses.btc_address._validate_old_btc_address"
  ],
  "validators.crypto_addresses.eth_address": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.crypto_addresses.eth_address._validate_eth_checksum_address": [
@@ -203,7 +166,6 @@
   "validators.crypto_addresses.eth_address._validate_eth_checksum_address"
  ],
  "validators.crypto_addresses.trx_address": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.crypto_addresses.trx_address._base58_decode": [
@@ -218,7 +180,6 @@
   "validators.crypto_addresses.trx_address._validate_trx_checksum_address"
  ],
  "validators.domain": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.domain._IanaTLD": [
@@ -238,8 +199,6 @@
   "validators.domain._IanaTLD.check"
  ],
  "validators.email": [
-  "validators.hostname",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.email.email": [
@@ -248,7 +207,6 @@
   "validators.hostname.hostname"
  ],
  "validators.encoding": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.encoding.base16": [],
@@ -256,7 +214,6 @@
  "validators.encoding.base58": [],
  "validators.encoding.base64": [],
  "validators.finance": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.finance._cusip_checksum": [
@@ -284,7 +241,6 @@
   "<builtin>.range"
  ],
  "validators.hashes": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.hashes.md5": [],
@@ -295,9 +251,6 @@
  "validators.hashes.sha512": [],
  "validators.hostname": [
   "functools.lru_cache",
-  "validators.domain",
-  "validators.ip_address",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.hostname._port_regex": [],
@@ -315,15 +268,8 @@
  "validators.hostname.hostname._matches_simple_hostname": [
   "validators.hostname._simple_hostname_regex"
  ],
- "validators.i18n": [
-  "validators.i18n.es",
-  "validators.i18n.fi",
-  "validators.i18n.fr",
-  "validators.i18n.ind",
-  "validators.i18n.ru"
- ],
+ "validators.i18n": [],
  "validators.i18n.es": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.i18n.es._nif_nie_validation": [
@@ -352,7 +298,6 @@
  ],
  "validators.i18n.fi": [
   "functools.lru_cache",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.i18n.fi._business_id_pattern": [],
@@ -373,7 +318,6 @@
  ],
  "validators.i18n.fr": [
   "functools.lru_cache",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.i18n.fr._ssn_pattern": [],
@@ -389,13 +333,11 @@
   "validators.i18n.fr.fr_department"
  ],
  "validators.i18n.ind": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.i18n.ind.ind_aadhar": [],
  "validators.i18n.ind.ind_pan": [],
  "validators.i18n.ru": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.i18n.ru.ru_inn": [
@@ -406,7 +348,6 @@
   "<builtin>.zip"
  ],
  "validators.iban": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.iban._char_value": [
@@ -422,7 +363,6 @@
   "validators.iban._mod_check"
  ],
  "validators.ip_address": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.ip_address._check_private_ip": [
@@ -440,8 +380,6 @@
   "ipaddress.IPv6Network"
  ],
  "validators.length": [
-  "validators.between",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.length.length": [
@@ -451,20 +389,14 @@
   "validators.between.between"
  ],
  "validators.mac_address": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.mac_address.mac_address": [],
  "validators.slug": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.slug.slug": [],
  "validators.uri": [
-  "validators.email",
-  "validators.hostname",
-  "validators.url",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.uri._file_url": [],
@@ -485,8 +417,6 @@
  ],
  "validators.url": [
   "functools.lru_cache",
-  "validators.hostname",
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.url._confirm_ipv6_skip": [],
@@ -588,7 +518,6 @@
   "validators.uuid.uuid"
  ],
  "validators.uuid": [
-  "validators.utils",
   "validators.utils.validator"
  ],
  "validators.uuid.uuid": [

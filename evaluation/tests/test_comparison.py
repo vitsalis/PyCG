@@ -589,19 +589,25 @@ def test_the_table_scores_each_tool_over_the_items_it_finished(tmp_path):
     assert "at commit cccccccccc, each run under 1,800 s and 16,384 MiB" in caption
     assert "at a time" not in caption
     assert "its precision and recall are over those alone" in caption
-    assert "the mean over the 1 packages of the macro-benchmark that every" in caption
+    assert "the median over the 1 packages of the macro-benchmark that" in caption
     assert "DyPyBench: the projects of the DyPyBench set that the tool" in caption
-    assert "the mean over the 1 packages that every tool of the table" in caption
+    assert "every tool of the table finishes only 1 of them" in caption
     assert text.split("\n\n")[1].splitlines() == [
         "| Tool | Micro finished | Micro P | Micro R | Macro finished | Inside P "
         "| Inside R | Outside P | Outside R | Seconds | Peak MiB "
-        "| Large finished | Large seconds | Large peak MiB "
+        "| Large finished "
         "| DyPyBench finished | DyPyBench inside R | DyPyBench all R |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         "| `pycg` | 2 of 3 | 0.889 | 1.000 | 2 of 2 | 0.818 | 0.750 | 0.800 | 0.571 "
-        "| 1.25 | 100 | 2 of 2 | 2.00 | 100 | 1 of 2 | 0.250 | 0.500 |",
+        "| 1.25 | 100.4 | 2 of 2 | 1 of 2 | 0.250 | 0.500 |",
         "| `pycg-2021` | 2 of 3 | 0.500 | 0.476 | 1 of 2 | 0.500 | 0.500 | 0.250 "
-        "| 0.333 | 10.50 | 300 | 1 of 2 | 20.50 | 300 | 1 of 2 | 0.250 | 0.500 |",
+        "| 0.333 | 10.50 | 300.0 | 1 of 2 | 1 of 2 | 0.250 | 0.500 |",
+    ]
+    assert table.every_tool_text(table.load(destination)).splitlines() == [
+        "| Tool | Inside P | Inside R | Largest seconds | Largest peak MiB |",
+        "|---|---|---|---|---|",
+        "| `pycg` | 0.800 | 0.800 | 1.25 (small) | 100 (small) |",
+        "| `pycg-2021` | 0.500 | 0.500 | 10.50 (small) | 300 (small) |",
     ]
 
 
@@ -613,7 +619,10 @@ def test_a_tool_that_finishes_nothing_has_no_precision_and_no_recall(tmp_path):
     rows = table.text(table.load(destination)).splitlines()
     assert rows[-1] == (
         "| `pycg` | 0 of 1 | - | - | 0 of 0 | - | - | - | - | - | - "
-        "| 0 of 2 | - | - | 1 of 2 | 0.250 | 0.500 |"
+        "| 0 of 2 | 1 of 2 | 0.250 | 0.500 |"
+    )
+    assert table.every_tool_text(table.load(destination)).splitlines()[-1] == (
+        "| `pycg` | - | - | - | - |"
     )
 
 
@@ -663,6 +672,37 @@ def test_the_readme_shows_the_table_of_the_recorded_results():
         assert headings not in readme
         return
     assert table.text(table.load()) in readme
+
+
+def test_the_median_is_not_moved_by_one_large_package(tmp_path):
+    out, destination = tmp_path / "out", tmp_path / "record"
+    no_edges = ((0, 0, 0), (0, 0, 0))
+    packages = {
+        "a": ("ok", 1.0, 10.0, *no_edges),
+        "b": ("ok", 2.0, 30.0, *no_edges),
+        "c": ("ok", 300.0, 5000.0, *no_edges),
+    }
+    measured(out, "pycg", {}, packages)
+    measure.record(out, destination, measure.load_tools(), SCALE_PACKAGES)
+    results = table.load(destination)
+    cells = dict(table.COLUMNS)
+    assert cells["Seconds"](results, "pycg") == "2.00"
+    assert cells["Peak MiB"](results, "pycg") == "30.0"
+    assert table.every_tool_text(results).splitlines()[-1] == (
+        "| `pycg` | - | - | 300.00 (c) | 5,000 (c) |"
+    )
+
+
+def test_the_readme_shows_the_packages_that_every_tool_finishes():
+    readme = README.read_text(encoding="utf-8")
+    headings = " | ".join(heading for heading, _ in table.EVERY_TOOL_COLUMNS)
+    if not (table.RESULTS / "run.json").is_file():
+        assert headings not in readme
+        return
+    results = table.load()
+    assert table.every_tool_text(results) in readme
+    common = len(results.macro_packages_finished_by_every_tool)
+    assert f"on the {common} packages of the macro-benchmark that every" in readme
 
 
 def recorded_cells(results, heading):

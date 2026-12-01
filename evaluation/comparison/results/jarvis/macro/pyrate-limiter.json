@@ -44,26 +44,10 @@
  "multiprocessing.RLock": [],
  "operator.attrgetter": [],
  "pathlib.Path": [],
- "pyrate_limiter": [
-  "pyrate_limiter._version",
-  "pyrate_limiter.abstracts",
-  "pyrate_limiter.buckets",
-  "pyrate_limiter.clocks",
-  "pyrate_limiter.limiter",
-  "pyrate_limiter.limiter_factory",
-  "pyrate_limiter.utils"
- ],
+ "pyrate_limiter": [],
  "pyrate_limiter._version": [],
- "pyrate_limiter.abstracts": [
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.abstracts.bucket",
-  "pyrate_limiter.abstracts.rate",
-  "pyrate_limiter.abstracts.store",
-  "pyrate_limiter.abstracts.wrappers"
- ],
- "pyrate_limiter.abstracts.algorithm": [
-  "pyrate_limiter.abstracts.rate"
- ],
+ "pyrate_limiter.abstracts": [],
+ "pyrate_limiter.abstracts.algorithm": [],
  "pyrate_limiter.abstracts.algorithm.Algorithm": [],
  "pyrate_limiter.abstracts.algorithm.Algorithm.max_weight": [],
  "pyrate_limiter.abstracts.algorithm.Decision": [
@@ -141,12 +125,7 @@
   "<builtin>.tuple"
  ],
  "pyrate_limiter.abstracts.algorithm.TokenBucket": [],
- "pyrate_limiter.abstracts.bucket": [
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.abstracts.rate",
-  "pyrate_limiter.clocks",
-  "pyrate_limiter.utils"
- ],
+ "pyrate_limiter.abstracts.bucket": [],
  "pyrate_limiter.abstracts.bucket.AbstractBucket": [
   "<builtin>.property",
   "abc.abstractmethod"
@@ -288,18 +267,11 @@
  ],
  "pyrate_limiter.abstracts.rate.RateItem": [],
  "pyrate_limiter.abstracts.rate.RateItem.__init__": [],
- "pyrate_limiter.abstracts.store": [
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.abstracts.rate",
-  "pyrate_limiter.clocks"
- ],
+ "pyrate_limiter.abstracts.store": [],
  "pyrate_limiter.abstracts.store.StateStore": [
   "abc.abstractmethod"
  ],
- "pyrate_limiter.abstracts.wrappers": [
-  "pyrate_limiter.abstracts.bucket",
-  "pyrate_limiter.abstracts.rate"
- ],
+ "pyrate_limiter.abstracts.wrappers": [],
  "pyrate_limiter.abstracts.wrappers.BucketAsyncWrapper": [
   "<builtin>.property"
  ],
@@ -327,20 +299,9 @@
   "<builtin>.isinstance",
   "inspect.isawaitable"
  ],
- "pyrate_limiter.buckets": [
-  "pyrate_limiter.buckets.in_memory_bucket",
-  "pyrate_limiter.buckets.mp_bucket",
-  "pyrate_limiter.buckets.postgres",
-  "pyrate_limiter.buckets.redis_bucket",
-  "pyrate_limiter.buckets.redis_state",
-  "pyrate_limiter.buckets.sqlite_bucket",
-  "pyrate_limiter.buckets.state_bucket"
- ],
+ "pyrate_limiter.buckets": [],
  "pyrate_limiter.buckets.in_memory_bucket": [
-  "operator.attrgetter",
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.abstracts.bucket",
-  "pyrate_limiter.abstracts.rate"
+  "operator.attrgetter"
  ],
  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket": [],
  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__": [
@@ -352,12 +313,7 @@
  ],
  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.leak": [],
  "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.put": [],
- "pyrate_limiter.buckets.mp_bucket": [
-  "pyrate_limiter.abstracts",
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.buckets",
-  "pyrate_limiter.clocks"
- ],
+ "pyrate_limiter.buckets.mp_bucket": [],
  "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket": [
   "<builtin>.classmethod"
  ],
@@ -370,11 +326,7 @@
   "multiprocessing.RLock",
   "pyrate_limiter.buckets.mp_bucket.MultiprocessBucket.__init__"
  ],
- "pyrate_limiter.buckets.postgres": [
-  "pyrate_limiter.abstracts",
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.clocks"
- ],
+ "pyrate_limiter.buckets.postgres": [],
  "pyrate_limiter.buckets.postgres.PostgresBucket": [
   "contextlib.contextmanager"
  ],
@@ -413,11 +365,7 @@
  "pyrate_limiter.buckets.postgres.advisory_lock_id": [
   "<builtin>.str.encode"
  ],
- "pyrate_limiter.buckets.redis_bucket": [
-  "pyrate_limiter.abstracts",
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.utils"
- ],
+ "pyrate_limiter.buckets.redis_bucket": [],
  "pyrate_limiter.buckets.redis_bucket.LuaScript": [],
  "pyrate_limiter.buckets.redis_bucket.RedisBucket": [
   "<builtin>.classmethod"
@@ -471,12 +419,7 @@
  "pyrate_limiter.buckets.redis_bucket.RedisBucket.put._handle_async": [
   "pyrate_limiter.abstracts.bucket.AbstractBucket._record"
  ],
- "pyrate_limiter.buckets.redis_state": [
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.abstracts.rate",
-  "pyrate_limiter.abstracts.store",
-  "pyrate_limiter.clocks"
- ],
+ "pyrate_limiter.buckets.redis_state": [],
  "pyrate_limiter.buckets.redis_state.RedisStateStore": [
   "<builtin>.staticmethod"
  ],
@@ -521,12 +464,7 @@
   "pyrate_limiter.buckets.redis_state.RedisStateStore.reset._await_reset"
  ],
  "pyrate_limiter.buckets.redis_state.RedisStateStore.reset._await_reset": [],
- "pyrate_limiter.buckets.sqlite_bucket": [
-  "pyrate_limiter.abstracts",
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.clocks",
-  "pyrate_limiter.utils"
- ],
+ "pyrate_limiter.buckets.sqlite_bucket": [],
  "pyrate_limiter.buckets.sqlite_bucket.Queries": [
   "<builtin>.str.strip"
  ],
@@ -572,13 +510,7 @@
  "pyrate_limiter.buckets.sqlite_bucket.SQLiteClock.now": [
   "contextlib.nullcontext"
  ],
- "pyrate_limiter.buckets.state_bucket": [
-  "pyrate_limiter.abstracts.algorithm",
-  "pyrate_limiter.abstracts.bucket",
-  "pyrate_limiter.abstracts.rate",
-  "pyrate_limiter.abstracts.store",
-  "pyrate_limiter.clocks"
- ],
+ "pyrate_limiter.buckets.state_bucket": [],
  "pyrate_limiter.buckets.state_bucket.InMemoryStateStore": [],
  "pyrate_limiter.buckets.state_bucket.InMemoryStateStore.__init__": [
   "threading.RLock"
@@ -657,13 +589,9 @@
   "pyrate_limiter.clocks.AbstractClock._get_wall_ms"
  ],
  "pyrate_limiter.extras": [],
- "pyrate_limiter.extras.aiohttp_limiter": [
-  "pyrate_limiter"
- ],
+ "pyrate_limiter.extras.aiohttp_limiter": [],
  "pyrate_limiter.extras.aiohttp_limiter.RateLimitedSession": [],
- "pyrate_limiter.extras.httpx2_limiter": [
-  "pyrate_limiter"
- ],
+ "pyrate_limiter.extras.httpx2_limiter": [],
  "pyrate_limiter.extras.httpx2_limiter.AsyncRateLimiterTransport": [],
  "pyrate_limiter.extras.httpx2_limiter.AsyncRateLimiterTransport.__init__": [
   "<builtin>.super"
@@ -678,9 +606,7 @@
  "pyrate_limiter.extras.httpx2_limiter.RateLimiterTransport.handle_request": [
   "<builtin>.super"
  ],
- "pyrate_limiter.extras.httpx_limiter": [
-  "pyrate_limiter"
- ],
+ "pyrate_limiter.extras.httpx_limiter": [],
  "pyrate_limiter.extras.httpx_limiter.AsyncRateLimiterTransport": [],
  "pyrate_limiter.extras.httpx_limiter.AsyncRateLimiterTransport.__init__": [
   "<builtin>.super"
@@ -695,9 +621,7 @@
  "pyrate_limiter.extras.httpx_limiter.RateLimiterTransport.handle_request": [
   "<builtin>.super"
  ],
- "pyrate_limiter.extras.requests_limiter": [
-  "pyrate_limiter"
- ],
+ "pyrate_limiter.extras.requests_limiter": [],
  "pyrate_limiter.extras.requests_limiter.RateLimitedRequestsSession": [],
  "pyrate_limiter.extras.requests_limiter.RateLimitedRequestsSession.__init__": [
   "<builtin>.super"
@@ -710,9 +634,7 @@
  ],
  "pyrate_limiter.limiter": [
   "<builtin>.object",
-  "contextlib.contextmanager",
-  "pyrate_limiter.abstracts",
-  "pyrate_limiter.buckets"
+  "contextlib.contextmanager"
  ],
  "pyrate_limiter.limiter.Limiter": [],
  "pyrate_limiter.limiter.Limiter.__exit__": [
@@ -870,9 +792,7 @@
   "append",
   "time.monotonic"
  ],
- "pyrate_limiter.limiter_factory": [
-  "pyrate_limiter"
- ],
+ "pyrate_limiter.limiter_factory": [],
  "pyrate_limiter.limiter_factory.create_inmemory_limiter": [
   "pyrate_limiter.abstracts.rate.Rate.__init__",
   "pyrate_limiter.buckets.in_memory_bucket.InMemoryBucket.__init__",
@@ -894,9 +814,7 @@
  "pyrate_limiter.limiter_factory.init_global_limiter": [
   "pyrate_limiter.limiter.Limiter.__init__"
  ],
- "pyrate_limiter.utils": [
-  "pyrate_limiter.abstracts.rate"
- ],
+ "pyrate_limiter.utils": [],
  "pyrate_limiter.utils.dedicated_sqlite_clock_connection": [
   "pathlib.Path",
   "tempfile.gettempdir"
